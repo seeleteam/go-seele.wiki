@@ -57,9 +57,6 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetInfo","params":[],"id":
 
 ### seele
 提供给公共进行区块链节点及交易操作的RPC合集
-
-***
-
 #### GetInfo
 此方法返回矿机基本账户地址及当前块高度等信息
 
