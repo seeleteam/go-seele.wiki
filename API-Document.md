@@ -16,7 +16,7 @@ JSON-RPC是一种无状态，轻量级的远程过程调用（RPC）协议。该
 默认端口:
 
 | 客户端 | 方式 | 地址 |
-|-------|-------|:------------:|
+|-------|-------|:------------|
 | Go | jsonrpc-2.0 |http://localhost:55027 |
 | Go | http |http://localhost:65027 |
 | Go | websocket |http://localhost:8080 |
@@ -61,7 +61,6 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetInfo","params":[],"id":
 ***
 
 #### GetInfo
-
 此方法返回矿机基本账户地址及当前块高度等信息
 
 | 方式 | 模板|
