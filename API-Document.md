@@ -47,7 +47,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetInfo","params":[],"id":
 
 | [seele](#seele) | [txpool](#txpool) | [download](#download) | [network](#network) | [miner](#miner) | [debug](#debug) |
 |:-------|:-------|:-------|:-------|:-------|:-------|
-| [get_info](#get_info) | [GetBlockTransactionCountByHeight](#GetBlockTransactionCountByHeight) | [GetStatus](#GetStatus) | [GetPeersInfo](#GetPeersInfo) | [Start](#Start) | [GetBlockRlp](#GetBlockRlp) |
+| [GetInfo](#GetInfo) | [GetBlockTransactionCountByHeight](#GetBlockTransactionCountByHeight) | [GetStatus](#GetStatus) | [GetPeersInfo](#GetPeersInfo) | [Start](#Start) | [GetBlockRlp](#GetBlockRlp) |
 | [GetBalance](#GetBalance) | [GetBlockTransactionCountByHash](#GetBlockTransactionCountByHash) |  | [GetPeerCount](#GetPeerCount) | [Stop](#Stop) | [PrintBlock](#PrintBlock) |
 | [AddTx](#AddTx) | [GetTransactionByBlockHeightAndIndex](#GetTransactionByBlockHeightAndIndex) |  | [GetNetworkVersion](#GetNetworkVersion) | [Hashrate](#Hashrate) | [GetTxPoolContent](#GetTxPoolContent) |
 | [GetAccountNonce](#GetAccountNonce) | [GetTransactionByBlockHashAndIndex](#GetTransactionByBlockHashAndIndex) |  | [GetProtocolVersion](#GetProtocolVersion) |  | [GetTxPoolTxCount](#GetTxPoolTxCount) |
