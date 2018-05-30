@@ -60,7 +60,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetInfo","params":[],"id":
 
 ***
 
-#### GetInfo
+#### GetInfo<span id="GetInfo">GetInfo</span>
 此方法返回矿机基本账户地址及当前块高度等信息
 
 | 方式 | 模板|
