@@ -16,7 +16,7 @@
 	&emsp;&emsp;&emsp;&emsp;<b>单节点运行</b>：
 </p>
 <p>
-	&emsp;&emsp;&emsp;&emsp;cmd窗口运行： node start -c 配置文件路径
+	&emsp;&emsp;&emsp;&emsp;cmd窗口运行： node start -c ./config/node1.json
 </p>
 <p>
 	&emsp;&emsp;&emsp;&emsp;默认是会启动miner,不启动metrics，当然也可以在上述命令后面，加上-m "stop"配置不启动miner,加上-t true配置启动metrics。
@@ -36,7 +36,7 @@
 	&emsp;&emsp;&emsp;&emsp;<b>单节点运行</b>：
 </p>
 <p>
-	&emsp;&emsp;&emsp;&emsp;命令窗口运行： ./node start -c 配置文件路径
+	&emsp;&emsp;&emsp;&emsp;命令窗口运行： ./node start -c ./config/node1.json
 </p>
 <p>
 	&emsp;&emsp;&emsp;&emsp;默认是会启动miner,不启动metrics，当然也可以在上述命令后面，加上-m "stop"配置不启动miner，加上-t true配置启动metrics。
