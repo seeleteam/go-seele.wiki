@@ -25,7 +25,7 @@
 	&emsp;&emsp;&emsp;&emsp;<b>多节点运行</b>：
 </p>
 <p>
-	&emsp;&emsp;&emsp;&emsp;cmd窗口1运行： node start -c ./config/node1.json；
+	&emsp;&emsp;&emsp;&emsp;cmd窗口1运行： node start -c ./config/node1.json
 </p>
 <p>
         &emsp;&emsp;&emsp;&emsp;cmd窗口2运行： node start -c ./config/node2.json
@@ -48,7 +48,7 @@
 	&emsp;&emsp;&emsp;&emsp;<b>多节点运行</b>：
 </p>
 <p>
-	&emsp;&emsp;&emsp;&emsp;命令窗口1运行： ./node start -c ./config/node1.json；
+	&emsp;&emsp;&emsp;&emsp;命令窗口1运行： ./node start -c ./config/node1.json
 </p>
 <p>
         &emsp;&emsp;&emsp;&emsp;命令窗口2运行： ./node start -c ./config/node2.json
