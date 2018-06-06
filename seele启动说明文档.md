@@ -287,41 +287,41 @@
 <p>
 
 #### 帮助：
-			运行：client -h
+运行：client -h
 
-			rpc client to interact with node process
+	rpc client to interact with node process
 
-			Usage:
-			  client [command]
+	Usage:
+	  client [command]
 
-			Available Commands:
-			  getbalance              get the balance of an account
-			  getblockbyhash          get block info by block hash
-			  getblockbyheight        get block info by block height
-			  getblockheight          get block height of the chain head
-			  getblockrlp             get block rlp hex by block height
-			  getblocktxcountbyhash   get block transaction count by hash
-			  getblocktxcountbyheight get block transaction count by height
-			  getinfo                 get the miner info
-			  getnetworkversion       get current network version
-			  getpeercount            get count of connected peers
-			  getpeersinfo            get seele peers info
-			  getprotocolversion      get seele protocol version
-			  gettransactionbyhash    get transaction count by hash
-			  gettxbyhashandindex     get transaction by hash and index
-			  gettxbyheightandindex   get transaction by block height and index
-			  gettxpoolcontent        get content of the tx pool
-			  gettxpooltxcount        get the number of all processable transactions contained within the transaction pool
-			  help                    Help about any command
-			  key                     generate a key pair with specified shard number
-			  miner                   miner actions
-			  printblock              get block pretty printed form by block height
-			  savekey                 save the key
-			  sendtx                  send a tx to the miner
+	Available Commands:
+	  getbalance              get the balance of an account
+	  getblockbyhash          get block info by block hash
+	  getblockbyheight        get block info by block height
+	  getblockheight          get block height of the chain head
+	  getblockrlp             get block rlp hex by block height
+	  getblocktxcountbyhash   get block transaction count by hash
+	  getblocktxcountbyheight get block transaction count by height
+	  getinfo                 get the miner info
+	  getnetworkversion       get current network version
+	  getpeercount            get count of connected peers
+	  getpeersinfo            get seele peers info
+	  getprotocolversion      get seele protocol version
+	  gettransactionbyhash    get transaction count by hash
+	  gettxbyhashandindex     get transaction by hash and index
+	  gettxbyheightandindex   get transaction by block height and index
+	  gettxpoolcontent        get content of the tx pool
+	  gettxpooltxcount        get the number of all processable transactions contained within the transaction pool
+	  help                    Help about any command
+	  key                     generate a key pair with specified shard number
+	  miner                   miner actions
+	  printblock              get block pretty printed form by block height
+	  savekey                 save the key
+	  sendtx                  send a tx to the miner
 
-			Flags:
-			  -a, --addr string     rpc address (default "127.0.0.1:55027")
-			  -h, --help            help for client
-			  -w, --wsaddr string   websocket rpc address (default "ws://127.0.0.1:8080/ws")
+	Flags:
+	  -a, --addr string     rpc address (default "127.0.0.1:55027")
+	  -h, --help            help for client
+	  -w, --wsaddr string   websocket rpc address (default "ws://127.0.0.1:8080/ws")
 
-			Use "client [command] --help" for more information about a command.
+	Use "client [command] --help" for more information about a command.
