@@ -92,13 +92,6 @@
 	    "address": "127.0.0.1:8080",
 	    "pattern": "/ws"
 	  },
-	  "metrics": {
-	    "Addr": "127.0.0.1:8086",
-	    "Duration": 10,
-	    "Database": "influxdb",
-	    "Username": "test",
-	    "Password": "test123"
-	  },
 	  "genesis": {
 	    "accounts":{
 	      "0x010171048615cfef6d03e10df133200a4266d3a8856795dd7e8873e300ecfbe4":100,
@@ -194,29 +187,6 @@
 <td>pattern</td>
 <td>请求路径匹配符号</td>
 </tr>
-
-<tr>
-<th rowspan="5">metrics</th>
-<td>Addr</td>
-<td>metrics模块IP地址和端口号</td>
-</tr>
-<tr>
-<td>Duration</td>
-<td>时长</td>
-</tr>    
-<tr>
-<td>Database</td>
-<td>数据库名称</td>
-</tr>       
-<tr>
-<td>Username</td>
-<td>名称</td>
-</tr>   
-<tr>
-<td>Password</td>
-<td>密码</td>
-</tr>  
-
 
 <tr>
 <th rowspan="3">genesis</th>
