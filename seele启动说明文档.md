@@ -232,26 +232,24 @@
 
 
 #### 帮助：
+	运行：node -h
 
+	use "node help [<command>]" for detailed usage
 
-			运行：node -h
+	Usage:
+	  node [command]
 
-			use "node help [<command>]" for detailed usage
+	Available Commands:
+	  help        Help about any command
+	  key         generate a key pair with specified shard number
+	  start       start the node of seele
+	  validatekey validate the private key and generate its public key
 
-			Usage:
-			  node [command]
+	Flags:
+	  -a, --addr string   rpc address (default "127.0.0.1:55027")
+	  -h, --help          help for node
 
-			Available Commands:
-			  help        Help about any command
-			  key         generate a key pair with specified shard number
-			  start       start the node of seele
-			  validatekey validate the private key and generate its public key
-
-			Flags:
-			  -a, --addr string   rpc address (default "127.0.0.1:55027")
-			  -h, --help          help for node
-
-			Use "node [command] --help" for more information about a command.
+	Use "node [command] --help" for more information about a command.
 
 #### 其它：
 <p>
