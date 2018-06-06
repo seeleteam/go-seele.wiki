@@ -19,7 +19,7 @@
 	&emsp;&emsp;&emsp;&emsp;cmd窗口运行： node start -c ./config/node1.json
 </p>
 <p>
-	&emsp;&emsp;&emsp;&emsp;默认是会启动miner,不启动metrics，当然也可以在上述命令后面，加上-m "stop"配置不启动miner,加上-t true配置启动metrics。
+	&emsp;&emsp;&emsp;&emsp;默认是会启动miner,不启动metrics，当然也可以在上述命令后面，加上-m "stop"配置不启动miner，加上-t true配置启动metrics。
 </p>
 <p>
 	&emsp;&emsp;&emsp;&emsp;<b>多节点运行</b>：
@@ -39,7 +39,7 @@
 	&emsp;&emsp;&emsp;&emsp;命令窗口运行： ./node start -c ./config/node1.json
 </p>
 <p>
-	&emsp;&emsp;&emsp;&emsp;默认是会启动miner,不启动metrics，当然也可以在上述命令后面，加上-m "stop"配置不启动miner，加上-t true配置启动metrics。
+	&emsp;&emsp;&emsp;&emsp;默认是会启动miner，不启动metrics，当然也可以在上述命令后面，加上-m "stop"配置不启动miner，加上-t true配置启动metrics。
 </p>
 <p>
 	&emsp;&emsp;注：在seeleteam\go-seele\cmd\node路径下的config文件中，有四个相应的模板配置文件，可以选择其中一个来做node启动案例。
