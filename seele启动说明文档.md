@@ -155,7 +155,7 @@
 </tr>
 <tr>
 <td>networkID</td>
-<td>networkID用于定义网络类型，例如主网络和测试网</td>
+<td>networkID用于定义网络类型；比如1是测试网络，2是主网</td>
 </tr>
 
 
