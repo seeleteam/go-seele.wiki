@@ -59,8 +59,7 @@
 	&emsp;&emsp;当然，你也可以选择自定义配置，不用默认模板配置来启动；自定义配置如下：
 </p>
 
-
-	{
+		{
 	  "basic":{
 	    "name": "seele node1",
 	    "version": "1.0",
@@ -107,6 +106,7 @@
 	    "shard":1
 	  }
 	}
+
 
 <table> <tbody>
 <tr>
