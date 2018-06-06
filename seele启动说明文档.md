@@ -229,7 +229,7 @@
 	&emsp;&emsp;生成公私钥，命令窗口运行： node key
 </p>
 <p>
-	&emsp;&emsp;根据私钥生成公钥，命令窗口运行： node validatekey 私钥
+	&emsp;&emsp;根据私钥生成公钥，命令窗口运行： node validatekey -k 私钥
 </p>
 
 
