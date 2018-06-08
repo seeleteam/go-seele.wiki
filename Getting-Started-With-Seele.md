@@ -1,4 +1,3 @@
-# Getting Started With Seele
 ## Sart Node
 
 #### Preparations: 
