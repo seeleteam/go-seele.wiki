@@ -582,6 +582,79 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetTransactionByHash","pa
 ```
 ***
 
+#### GetPendingTransactions
+此方法获取所有Pending状态的交易
+
+| 方式 | 模板|
+|-------|-------|
+| Go | `txpool.GetPendingTransactions(input interface{}, result *[]map[string]interface{}) error` |
+| RPC | `{"jsonrpc":"2.0","method":"txpool.GetPendingTransactions","params":[string],"id":1}` |
+
+##### Parameters
+none
+
+##### Returns
+
+- `accountNonce`:`unit64` - 账户nonce
+- `amount`:`Int` - 交易金额
+- `from`:`string` - 交易提供方
+- `to`:`string` - 交易接收方
+- `hash`:`string` - 交易hash
+- `payload`:`array` - 交易payload
+- `timestamp`:`string` - 交易时间戳
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetPendingTransactions","params":[""],"id":1}' url
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": [
+        {
+            "accountNonce": 0,
+            "amount": 20000000000,
+            "from": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "hash": "0x033d3e6d8e01260806ee06e4757708b54aca6b2727a8134a06071655388f8ce0",
+            "payload": "",
+            "timestamp": 1527573495023217300,
+            "to": "0x23ddfb54a488f906cdb9cbd257eac5663a4c74ba25619bb902651602a4491be4ce437907fcc567b31be6746a014931f4670ac116c0010e5beb28b0dce2c6eaad"
+        }
+    ]
+    
+}
+```
+***
+
+#### GetReceiptByTxHash
+此方法通过交易hash获取收据
+
+| 方式 | 模板|
+|-------|-------|
+| Go | `txpool.GetReceiptByTxHash(txHash *string, result *map[string]interface{}) error` |
+| RPC | `{"jsonrpc":"2.0","method":"txpool.GetReceiptByTxHash","params":[string],"id":1}` |
+
+##### Parameters
+- `txHash`:`string` - 交易hash
+
+##### Returns
+
+- `result`:`string` - 交易结果
+- `poststate`:`string` - 交易执行后state trie根hash
+- `txhash`:`string` - 交易hash
+- `contract`:`string` - 合约地址
+
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetReceiptByTxHash","params":["0x033d3e6d8e01260806ee06e4757708b54aca6b2727a8134a06071655388f8ce0"],"id":1}' url
+```
+
+***
+
 ### download
 提供给内部进行区块链节同步状态查询的RPC合集
 
