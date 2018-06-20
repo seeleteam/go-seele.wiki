@@ -684,7 +684,7 @@ none
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetInfo","params":[],"id":1}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetStatus","params":[],"id":1}' url
 
 // Result
 {
