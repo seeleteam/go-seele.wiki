@@ -1,7 +1,7 @@
 ## Start Node
 
 - Preparations: 
-  - Install go v1.7 or higher and the [Cgo compiler](https://github.com/golang/go/wiki/cgo). 
+  - Install go v1.7 or higher and the [C compiler](https://gcc.gnu.org/). 
   - Clone go-seele repository to the src\github.com folder in the [GOPATH](https://github.com/golang/go/wiki/SettingGOPATH) directory.
   - Navigate to seeleteam\go-seele\cmd\node in a terminal window, then run go build; first run it,  a node executable object will appear. 
 - Running a Node: 
