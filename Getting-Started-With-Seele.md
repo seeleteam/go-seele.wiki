@@ -202,7 +202,7 @@
 
   - Start metrics: 
 
-    - First you need install [influxdb](https://github.com/influxdata/influxdb), and add your custom module configurations:
+    - First you need install [influxdb](https://github.com/influxdata/influxdb), and add your custom module configurations to the node start configurations:
 
 <a>
 
