@@ -1,63 +1,32 @@
-# seele启动
 ## 启动node节点
 		
-#### 前期准备：
-<p>
-	&emsp;&emsp;安装go1.7或以上版本，安装C编译器。
-</p>
-<p>
-	&emsp;&emsp;进入seeleteam\go-seele\cmd\node下，运行：go build；若是首次运行会出现一个node可执行文件。
-</p>
+- 前期准备：
+  - 安装go1.7或以上版本，安装[Cgo编译器](https://github.com/golang/go/wiki/cgo)。
+  - 下载go-seele代码到[GOPATH](https://github.com/golang/go/wiki/SettingGOPATH)目录下的src\github.com文件夹
+  - 进入seeleteam\go-seele\cmd\node下，运行：go build；若是首次运行会出现一个node可执行文件。
 
-#### 运行node节点：
+- 运行node节点：
+  - windows平台下：
+    - 单节点运行：
+      - cmd窗口运行： node start -c [.\config\node1.json](#node1)
+      - 默认是会启动miner,不启动metrics，当然也可以在上述命令后面，加上-m "stop"配置不启动miner，加上-t true配置启动metrics。
+    - 多节点运行：
+    - cmd窗口1运行： node start -c .\config\node1.json
+    - cmd窗口2运行： node start -c .\config\node2.json
 
-##### &emsp;&emsp;windows平台下：
-<p>
-	&emsp;&emsp;&emsp;&emsp;<b>单节点运行</b>：
-</p>
-<p>
-	&emsp;&emsp;&emsp;&emsp;cmd窗口运行： node start -c <a href="#node1">./config/node1.json</a>
-</p>
-<p>
-	&emsp;&emsp;&emsp;&emsp;默认是会启动miner,不启动metrics，当然也可以在上述命令后面，加上-m "stop"配置不启动miner，加上-t true配置启动metrics。
-</p>
-<p>
-	&emsp;&emsp;&emsp;&emsp;<b>多节点运行</b>：
-</p>
-<p>
-	&emsp;&emsp;&emsp;&emsp;cmd窗口1运行： node start -c ./config/node1.json
-</p>
-<p>
-        &emsp;&emsp;&emsp;&emsp;cmd窗口2运行： node start -c ./config/node2.json
-</p>
+  - linux&mac平台下：
+    - 单节点运行：
+      - 命令窗口运行： ./node start -c ./config/node1.json
+      - 默认是会启动miner，不启动metrics，当然也可以在上述命令后面，加上-m "stop"配置不启动miner，加上-t true配置启动metrics。
+	
+    注：在seeleteam\go-seele\cmd\node路径下的config文件中，有四个相应的模板配置文件，可以选择其中一个来做node启动案例。
+    - 多节点运行：
+      - 命令窗口1运行： ./node start -c ./config/node1.json
+      - 命令窗口2运行： ./node start -c ./config/node2.json
 
-##### &emsp;&emsp;linux&mac平台下：
-<p>
-	&emsp;&emsp;&emsp;&emsp;<b>单节点运行</b>：
-</p>
-<p>
-	&emsp;&emsp;&emsp;&emsp;命令窗口运行： ./node start -c ./config/node1.json
-</p>
-<p>
-	&emsp;&emsp;&emsp;&emsp;默认是会启动miner，不启动metrics，当然也可以在上述命令后面，加上-m "stop"配置不启动miner，加上-t true配置启动metrics。
-</p>
-<p>
-	&emsp;&emsp;注：在seeleteam\go-seele\cmd\node路径下的config文件中，有四个相应的模板配置文件，可以选择其中一个来做node启动案例。
-</p>
-<p>
-	&emsp;&emsp;&emsp;&emsp;<b>多节点运行</b>：
-</p>
-<p>
-	&emsp;&emsp;&emsp;&emsp;命令窗口1运行： ./node start -c ./config/node1.json
-</p>
-<p>
-        &emsp;&emsp;&emsp;&emsp;命令窗口2运行： ./node start -c ./config/node2.json
-</p>
+- 自定义配置：
 
-#### 自定义配置：
-<p>
-	&emsp;&emsp;当然，你也可以选择自定义配置，不用默认模板配置来启动；自定义配置如下：
-</p>
+  当然，你也可以选择自定义配置，不用默认模板配置来启动；自定义配置如下：
 
 <a name="node1">
 
@@ -204,7 +173,10 @@
 </table>
 
 
-#### 帮助：
+- 帮助：
+
+<a name="node2">
+
 	运行：node -h
 
 	use "node help [<command>]" for detailed usage
@@ -223,44 +195,28 @@
 	  -h, --help          help for node
 
 	Use "node [command] --help" for more information about a command.
+</a>
 
-#### 其它：
-<p>
-	&emsp;&emsp;生成公私钥，命令窗口运行： node key
-</p>
-<p>
-	&emsp;&emsp;根据私钥生成公钥，命令窗口运行： node validatekey -k 私钥
-</p>
-
+- 其它：
+  - 生成公私钥，命令窗口运行： node key
+  - 根据私钥生成公钥，命令窗口运行： node validatekey -k 私钥
 
 ## 启动client节点
 		
-#### 前期准备：
-<p>
-	&emsp;&emsp;安装go1.7或以上版本，安装C编译器。
-</p>
-<p>
-	&emsp;&emsp;进入seeleteam\go-seele\cmd\client下, 运行：go build；若是首次运行会出现一个client可执行文件。
-</p>
-<p>
+- 前期准备：
+  - 安装go1.7或以上版本，安装C编译器。
+  - 进入seeleteam\go-seele\cmd\client下, 运行：go build；若是首次运行会出现一个client可执行文件。
 
-#### 运行client节点：
-<p>
-	&emsp;&emsp;windows平台下：
-</p>
-<p>
-	&emsp;&emsp;&emsp;&emsp;cmd窗口运行： client  
-</p>
-<p>
-	&emsp;&emsp;linux&mac平台下：
-</p>
-<p>
-	&emsp;&emsp;&emsp;&emsp;命令窗口运行： ./client  
-</p>
-<p>
+- 运行client节点：
+  - windows平台下：
+    - cmd窗口运行： client  
+    - linux&mac平台下：
+  - 命令窗口运行： ./client  
 
-#### 帮助：
-运行：client -h
+- 帮助：
+  - 运行：client -h
+
+<a name="help">
 
 	rpc client to interact with node process
 
@@ -299,7 +255,7 @@
 
 	Use "client [command] --help" for more information about a command.
 
-
+<a>
 
 | [中文(简体)](https://github.com/seeleteam/go-seele/wiki/seele%E5%90%AF%E5%8A%A8%E8%AF%B4%E6%98%8E%E6%96%87%E6%A1%A3)
 | [English](https://github.com/seeleteam/go-seele/wiki/Getting-Started-With-Seele)
