@@ -19,7 +19,7 @@
       - By default this will start the miner, not metrics. You can add flags -m "stop" to not start the miner, or -t true to start metrics.
     - Running Multiple Nodes：
       - Execute the following command : ./node start -c ./config/node1.json
-      - Execute the following command in another terminal window, run: ./node start -c ./config/node2.json
+      - Execute the following command in another terminal window, run: ./node start -c ./config/node1.json
 
      Note: in the config file under the seeleteam\go-seele\cmd\node path, there are 4 different module configurations that you can choose from to start your node. 
 
