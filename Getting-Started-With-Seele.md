@@ -1,62 +1,31 @@
 ## Start Node
 
-#### Preparations: 
-<p>
-	&emsp;&emsp;Install go v1.7 or higher and the Cgo compiler. 
-</p>
-<p>
-	&emsp;&emsp;Navigate to seeleteam\go-seele\cmd\node in a terminal window, then run go build; first run it,  a node executable object will appear. 
-</p>
+- Preparations: 
+  - Install go v1.7 or higher and the [Cgo compiler](https://github.com/golang/go/wiki/cgo). 
+  - Clone go-seele repository to the src\github.com folder in the [GOPATH](https://github.com/golang/go/wiki/SettingGOPATH) directory.
+  - Navigate to seeleteam\go-seele\cmd\node in a terminal window, then run go build; first run it,  a node executable object will appear. 
+- Running a Node: 
+  - On Windows:
+    - Running a Singular Node：
+      - Execute the following command : node start -c [.\config\node1.json](#node1)
+      - By default this will start the miner, not metrics. You can add flags -m "stop" to not start the miner, or -t true to [start metrics](#metrics).
+    - Running Multiple Nodes：
+      - Execute the following command : node start -c .\config\node1.json
+      - Execute the following command in another terminal window, run: node start -c .\config\node2.json
 
-#### Running a Node: 
+  - On Linux & Mac:
+    - Running a Singular Node：
+      - On terminal, run: .\node start -c .\config\node1.json
+      - By default this will start the miner, not metrics. You can add flags -m "stop" to not start the miner, or -t true to start metrics.
+    - Running Multiple Nodes：
+      - Execute the following command : node start -c .\config\node1.json
+      - Execute the following command in another terminal window, run: node start -c .\config\node2.json
 
-##### &emsp;&emsp;On Windows:
-<p>
-	&emsp;&emsp;&emsp;&emsp;<b>Running a Singular Node</b>：
-</p>
-<p>
-	&emsp;&emsp;&emsp;&emsp;Execute the following command : node start -c <a href="#node1"> ./config/node1.json</a>
-</p>
-<p>
-	&emsp;&emsp;&emsp;&emsp;By default this will start the miner, not metrics. You can add flags -m "stop" to not start the miner, or -t true to <a href="#metrics"> start metrics. </a>
-</p>
-<p>
-	&emsp;&emsp;&emsp;&emsp;<b>Running Multiple Nodes</b>：
-</p>
-<p>
-	&emsp;&emsp;&emsp;&emsp;Execute the following command : node start -c ./config/node1.json
-</p>
-<p>
-        &emsp;&emsp;&emsp;&emsp;Execute the following command in another terminal window, run: node start -c ./config/node2.json
-</p>
+     Note: in the config file under the seeleteam\go-seele\cmd\node path, there are 4 different module configurations that you can choose from to start your node. 
 
-##### &emsp;&emsp;On Linux & Mac:
-<p>
-	&emsp;&emsp;&emsp;&emsp;<b>Running a Singular Node</b>：
-</p>
-<p>
-	&emsp;&emsp;&emsp;&emsp;On terminal, run: ./node start -c ./config/node1.json
-</p>
-<p>
-	&emsp;&emsp;&emsp;&emsp;By default this will start the miner, not metrics. You can add flags -m "stop" to not start the miner, or -t true to start metrics.
-</p>
-<p>
-	&emsp;&emsp;&emsp;&emsp;<b>Running Multiple Nodes</b>：
-</p>
-<p>
-	&emsp;&emsp;&emsp;&emsp;Execute the following command : node start -c ./config/node1.json
-</p>
-<p>
-        &emsp;&emsp;&emsp;&emsp;Execute the following command in another terminal window, run: node start -c ./config/node2.json
-</p>
-<p>
-	&emsp;&emsp;Note: in the config file under the seeleteam\go-seele\cmd\node path, there are 4 different module configurations that you can choose from to start your node. 
-</p>
-
-#### Custom Configurations:
-<p>
-	&emsp;&emsp;You can choose your own custom module configurations and not use the default module configurations to start your node. The custom configurations are below:
-</p>
+- Custom Configurations:
+  
+   You can choose your own custom module configurations and not use the default module configurations to start your node. The custom configurations are below:
 
 <a name="node1">
 
@@ -203,7 +172,9 @@
 </table>
 
 
-#### Help:
+- Help:
+<a name="help1">
+
 	To run：node -h
 
 	use "node help [<command>]" for detailed usage
@@ -222,23 +193,16 @@
 	  -h, --help          help for node
 
 	Use "node [command] --help" for more information about a command.
+</a>
 
-#### Others:
-<p>
-Create key:
-</p>
-<p>
-&emsp;&emsp;To create a public and private key, run in the command window: node key
-</p>
-<p>
-	&emsp;&emsp;To create a public key based on the private key,run in the command window: node validatekey -k PRIVATEKEY, the PRIVATEKEY is your private key
-</p>
+- Others:
+  - Create key:
+    - To create a public and private key, run in the command window: node key
+    - To create a public key based on the private key,run in the command window: node validatekey -k PRIVATEKEY, the PRIVATEKEY is your private key
 
-<a name="metrics">Start metrics: </a>
+  - Start metrics: 
 
-<p>
-	&emsp;&emsp;First you need install <a href="https://github.com/influxdata/influxdb">influxdb</a>, and add your custom module configurations:
-</p>
+    - First you need install [influxdb](https://github.com/influxdata/influxdb), and add your custom module configurations:
 
 <a>
 
@@ -283,29 +247,19 @@ Create key:
 
 ## Create a Client Node:
 		
-#### Preparations:
-<p>
-	&emsp;&emsp;Install go v1.7 or higher and the C compiler. 
-</p>
-<p>
-	&emsp;&emsp;In seeleteam\go-seele\cmd\client, run: go build. If you are running this for the first time, a client executable object will appear.
-</p>
+- Preparations:
+  - Install go v1.7 or higher and the C compiler. 
+  - Navigate to seeleteam\go-seele\cmd\client, then run go build. If you are running this for the first time, a client executable object will appear.
 
-#### Running a Client Node:
-<p>
-	&emsp;&emsp;On Windows:
-</p>
-<p>
-	&emsp;&emsp;&emsp;&emsp;In the command window, run: client
-</p>
-<p>
-	&emsp;&emsp;On Mac & Linux:
-</p>
-<p>
-	&emsp;&emsp;&emsp;&emsp;In the command window, run: ./client  
-</p>
+- Running a Client Node:
+  - On Windows:
+    - In the command window, run: client
+  - On Mac & Linux:
+    - In the command window, run: .\client  
 
-#### Help:
+- Help:
+<a name="help">
+
 	To run：client -h
 
 	rpc client to interact with node process
@@ -344,7 +298,7 @@ Create key:
 	  -w, --wsaddr string   websocket rpc address (default "ws://127.0.0.1:8080/ws")
 
 	Use "client [command] --help" for more information about a command.
-
+</a>
 
 | [中文(简体)](https://github.com/seeleteam/go-seele/wiki/seele%E5%90%AF%E5%8A%A8%E8%AF%B4%E6%98%8E%E6%96%87%E6%A1%A3)
 | [English](https://github.com/seeleteam/go-seele/wiki/Getting-Started-With-Seele)
