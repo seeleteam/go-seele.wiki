@@ -1,11 +1,11 @@
-## Sart Node
+## Start Node
 
 #### Preparations: 
 <p>
 	&emsp;&emsp;Install go v1.7 or higher and the Cgo compiler. 
 </p>
 <p>
-	&emsp;&emsp;In seeleteam\go-seele\cmd\node, open that in a terminal window. Then, execute the following command: go build; first run it,  a node executable object will appear. 
+	&emsp;&emsp;Navigate to seeleteam\go-seele\cmd\node in a terminal window, then run go build; first run it,  a node executable object will appear. 
 </p>
 
 #### Running a Node: 
@@ -237,7 +237,7 @@ Create key:
 <a name="metrics">Start metrics: </a>
 
 <p>
-	&emsp;&emsp;First you need install influxdb, and add your custom module configurations:
+	&emsp;&emsp;First you need install <a href="https://github.com/influxdata/influxdb">influxdb</a>, and add your custom module configurations:
 </p>
 
 <a>
