@@ -169,18 +169,18 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.AddTx","params":[{"Data":{
 
 This method is used to obtain the nonce of the address
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `seele.GetAccountNonce(account *common.Address, nonce *uint64) error` |
 | RPC | `{"jsonrpc":"2.0","method":"seele.GetAccountNonce","params":[string],"id":1}` |
 
 ##### Parameters
 
-- `account`:`string` - 钱包地址
+- `account`:`string` - wallet address
 
 ##### Returns
 
-- `result`:`uint64` - nonce值
+- `result`:`uint64` - nonce
 
 ##### Example
 ```js
@@ -198,9 +198,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetAccountNonce","params":
 
 #### GetBlockHeight
 
-此方法获取最新的区块高度
+This method is used to obtain the latest block height.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `seele.GetBlockHeight(input interface{}, height *uint64) error` |
 | Console | `client.exe getblockheight -a <rpc address>` |
@@ -212,7 +212,7 @@ none
 
 ##### Returns
 
-- `result`:`uint64` - 最新区块高度
+- `result`:`uint64` - latest block height
 
 ##### Example
 ```js
@@ -230,9 +230,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetBlockHeight","params":[
 
 #### GetBlockByHeight
 
-此方法根据区块高度获取区块内容
+This method is used to obtain the block content based on block height
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `seele.GetBlockByHeight(request *GetBlockByHeightRequest, result *map[string]interface{}) error` |
 | Console | `client.exe getblockbyheight --height -1 -f=true -a <rpc address>` |
@@ -240,29 +240,29 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetBlockHeight","params":[
 
 ##### Parameters
 
-- `request`:`GetBlockByHeightRequest` - 参数结构体
-- `height`:`GetBlockByHeightRequest.Height` - 区块高度
-- `fulltx`:`GetBlockByHeightRequest.FullTx` - 是否查询详细交易信息
+- `request`:`GetBlockByHeightRequest` - parameter struct
+- `height`:`GetBlockByHeightRequest.Height` - block height
+- `fulltx`:`GetBlockByHeightRequest.FullTx` - whether to inquire detailed transaction information 
 
 ##### Returns
 
-- `creator`:`string` - 创建人地址
-- `difficulty`:`big.Int` - 区块难度
-- `hash`:`string` - 区块hash值
-- `height`:`unit64` - 区块高度
-- `nonce`:`unit64` - 区块nonce值
-- `parentHash`:`string` - 前置区块hash
-- `stateHash`:`string` - 状态树hash
-- `timestamp`:`big.Int` - 时间戳
-- `totalDifficulty`:`big.Int` - 总难度
-- `transactions`:`array` - 交易数组
-- `accountNonce`:`unit64` - 账户nonce
-- `amount`:`Int` - 交易金额
-- `from`:`string` - 交易提供方
-- `to`:`string` - 交易接收方
-- `hash`:`string` - 交易hash
-- `payload`:`array` - 交易payload
-- `timestamp`:`string` - 交易时间戳
+- `creator`:`string` - creator address
+- `difficulty`:`big.Int` - block difficulty
+- `hash`:`string` - block hash
+- `height`:`unit64` - block height
+- `nonce`:`unit64` - block nonce
+- `parentHash`:`string` - front block hash
+- `stateHash`:`string` - state tree hash
+- `timestamp`:`big.Int` - timestamp
+- `totalDifficulty`:`big.Int` - total difficulty
+- `transactions`:`array` - transaction array
+- `accountNonce`:`unit64` - account nonce
+- `amount`:`Int` - transaction amount
+- `from`:`string` - transaction provider
+- `to`:`string` - transaction receiver
+- `hash`:`string` - transaction hash
+- `payload`:`array` - transaction payload
+- `timestamp`:`string` - transaction timestamp
 
 ##### Example
 ```js
@@ -302,9 +302,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetBlockByHeight","params"
 
 #### GetBlockByHash
 
-此方法根据区块hash获取区块内容
+This method is used to obtain the block content based on block hash.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `seele.GetBlockByHash(request *GetBlockByHashRequest, result *map[string]interface{}) error` |
 | Console | `client.exe getblockbyhash --hash <string> -f=true -a <rpc address>` |
@@ -312,29 +312,29 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetBlockByHeight","params"
 
 ##### Parameters
 
-- `request`:`GetBlockByHashRequest` - 参数结构体
-- `hash`:`GetBlockByHashRequest.HashHex` - 区块hash
-- `fulltx`:`GetBlockByHashRequest.FullTx` - 是否查询详细交易信息
+- `request`:`GetBlockByHashRequest` - parameter struct
+- `hash`:`GetBlockByHashRequest.HashHex` - block hash
+- `fulltx`:`GetBlockByHashRequest.FullTx` - whether to inquire detailed transaction information
 
 ##### Returns
 
-- `creator`:`string` - 创建人地址
-- `difficulty`:`big.Int` - 区块难度
-- `hash`:`string` - 区块hash值
-- `height`:`unit64` - 区块高度
-- `nonce`:`unit64` - 区块nonce值
-- `parentHash`:`string` - 前置区块hash
-- `stateHash`:`string` - 状态树hash
-- `timestamp`:`big.Int` - 时间戳
-- `totalDifficulty`:`big.Int` - 总难度
-- `transactions`:`array` - 交易数组
-- `accountNonce`:`unit64` - 账户nonce
-- `amount`:`Int` - 交易金额
-- `from`:`string` - 交易提供方
-- `to`:`string` - 交易接收方
-- `hash`:`string` - 交易hash
-- `payload`:`array` - 交易payload
-- `timestamp`:`string` - 交易时间戳
+- `creator`:`string` - creator address
+- `difficulty`:`big.Int` - block difficulty
+- `hash`:`string` - block hash
+- `height`:`unit64` - block height
+- `nonce`:`unit64` - block nonce
+- `parentHash`:`string` - front block hash
+- `stateHash`:`string` - state tree hash
+- `timestamp`:`big.Int` - timestamp
+- `totalDifficulty`:`big.Int` - total difficulty
+- `transactions`:`array` - transaction array
+- `accountNonce`:`unit64` - account nonce
+- `amount`:`Int` - transaction amount
+- `from`:`string` - transaction provider
+- `to`:`string` - transaction receiver
+- `hash`:`string` - transaction hash
+- `payload`:`array` - transaction payload
+- `timestamp`:`string` - timestamp
 
 ##### Example
 ```js
@@ -372,15 +372,15 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetBlockByHash","params":[
 ```
 ***
 ### txpool
-提供给内部进行交易池查询操作的RPC合集
+RPC collection provided for internal use for transaction pool inquiry manipulation.
 
 ***
 
 #### GetBlockTransactionCountByHeight
 
-此方法根据区块高度获取其交易池内的交易数量
+This method is used to obtain the number of transactions in transaction pool based on block height.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `txpool.GetBlockTransactionCountByHeight(height *int64, result *int) error` |
 | Console | `client.exe getblocktxcountbyheight --height -1 -a <rpc address>` |
@@ -388,11 +388,11 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetBlockByHash","params":[
 
 ##### Parameters
 
-- `height`:`int64` - 区块高度
+- `height`:`int64` - block height
 
 ##### Returns
 
-- `result`:`int` - 交易数量
+- `result`:`int` - number of transaction
 
 ##### Example
 ```js
@@ -410,9 +410,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetBlockTransactionCountB
 
 #### GetBlockTransactionCountByHash
 
-此方法根据区块hash获取其交易池内的交易数量
+This method is used to obtain the number of transactions in transaction pool based on block hash.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `txpool.GetBlockTransactionCountByHash(blockHash *string, result *int) error` |
 | Console | `client.exe getblocktxcountbyhash --hash <string> -a <rpc address>` |
@@ -420,11 +420,11 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetBlockTransactionCountB
 
 ##### Parameters
 
-- `blockHash`:`string` - 区块hash
+- `blockHash`:`string` - block hash
 
 ##### Returns
 
-- `result`:`int` - 交易数量
+- `result`:`int` - number of transaction
 
 ##### Example
 ```js
@@ -442,9 +442,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetBlockTransactionCountB
 
 #### GetTransactionByBlockHeightAndIndex
 
-此方法根据区块高度和交易索引获取交易内容
+This method is used to obtain the transaction content based on block height and transaction index.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `txpool.GetTransactionByBlockHeightAndIndex(request *GetTxByBlockHeightAndIndexRequest, result *map[string]interface{}) error` |
 | Console | `client.exe gettxbyheightandindex --height -1 --index 0 -a <rpc address>` |
@@ -452,19 +452,19 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetBlockTransactionCountB
 
 ##### Parameters
 
-- `request`:`GetTxByBlockHeightAndIndexRequest` - 参数结构体
-- `height`:`GetTxByBlockHeightAndIndexRequest.Height` - 区块高度
-- `index`:`GetTxByBlockHeightAndIndexRequest.Index` - 交易索引
+- `request`:`GetTxByBlockHeightAndIndexRequest` - parameter struct
+- `height`:`GetTxByBlockHeightAndIndexRequest.Height` - block height
+- `index`:`GetTxByBlockHeightAndIndexRequest.Index` - transaction index
 
 ##### Returns
 
-- `accountNonce`:`unit64` - 账户nonce
-- `amount`:`Int` - 交易金额
-- `from`:`string` - 交易提供方
-- `to`:`string` - 交易接收方
-- `hash`:`string` - 交易hash
-- `payload`:`array` - 交易payload
-- `timestamp`:`string` - 交易时间戳
+- `accountNonce`:`unit64` - account nonce
+- `amount`:`Int` - transaction amount
+- `from`:`string` - transaction provider
+- `to`:`string` - transaction receiver
+- `hash`:`string` - transaction hash
+- `payload`:`array` - transaction payload
+- `timestamp`:`string` - transaction timestamp
 
 ##### Example
 ```js
@@ -490,9 +490,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetTransactionByBlockHeig
 
 #### GetTransactionByBlockHashAndIndex
 
-此方法根据区块hash和交易索引获取交易内容
+This method is used to obtain the transaction content based on block hash and transaction index.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `txpool.GetTransactionByBlockHashAndIndex(request *GetTxByBlockHashAndIndexRequest, result *map[string]interface{}) error` |
 | Console | `client.exe gettxbyhashandindex --hash <string> --index 0 -a <rpc address>` |
@@ -500,19 +500,19 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetTransactionByBlockHeig
 
 ##### Parameters
 
-- `request`:`GetTxByBlockHashAndIndexRequest` - 参数结构体
-- `hash`:`GetTxByBlockHashAndIndexRequest.HashHex` - 区块hash
-- `index`:`GetTxByBlockHeightAndIndexRequest.Index` - 交易索引
+- `request`:`GetTxByBlockHashAndIndexRequest` - parameter struct
+- `hash`:`GetTxByBlockHashAndIndexRequest.HashHex` - block hash
+- `index`:`GetTxByBlockHeightAndIndexRequest.Index` - transaction index
 
 ##### Returns
 
-- `accountNonce`:`unit64` - 账户nonce
-- `amount`:`Int` - 交易金额
-- `from`:`string` - 交易提供方
-- `to`:`string` - 交易接收方
-- `hash`:`string` - 交易hash
-- `payload`:`array` - 交易payload
-- `timestamp`:`string` - 交易时间戳
+- `accountNonce`:`unit64` - account nonce
+- `amount`:`Int` - transaction amount
+- `from`:`string` - transaction provider
+- `to`:`string` - transaction receiver
+- `hash`:`string` - transaction hash
+- `payload`:`array` - transaction payload
+- `timestamp`:`string` - transaction timestamp
 
 ##### Example
 ```js
@@ -538,9 +538,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetTransactionByBlockHash
 
 #### GetTransactionByHash
 
-此方法根据交易hash获取交易内容
+This method is used to obtain the transaction content based on transaction hash.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `txpool.GetTransactionByHash(txHash *string, result *map[string]interface{}) error` |
 | Console | `client.exe gettransactionbyhash --hash <string> -a <rpc address>` |
@@ -548,17 +548,17 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetTransactionByBlockHash
 
 ##### Parameters
 
-- `txHash`:`string` - 交易hash
+- `txHash`:`string` - transaction hash
 
 ##### Returns
 
-- `accountNonce`:`unit64` - 账户nonce
-- `amount`:`Int` - 交易金额
-- `from`:`string` - 交易提供方
-- `to`:`string` - 交易接收方
-- `hash`:`string` - 交易hash
-- `payload`:`array` - 交易payload
-- `timestamp`:`string` - 交易时间戳
+- `accountNonce`:`unit64` - account nonce
+- `amount`:`Int` - transaction amount
+- `from`:`string` - transaction provider
+- `to`:`string` - transaction receiver
+- `hash`:`string` - transaction hash
+- `payload`:`array` - transaction payload
+- `timestamp`:`string` - transaction timestamp
 
 ##### Example
 ```js
@@ -656,15 +656,15 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetReceiptByTxHash","para
 ***
 
 ### download
-提供给内部进行区块链节同步状态查询的RPC合集
+RPC collection provided for internal use for inquiry of blockchain node synchronization state.
 
 ***
 
 #### GetStatus
 
-此方法返回同步信息
+This method returns synchronization information.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `download.GetStatus(input interface{}, info *SyncInfo) error` |
 | RPC | `{"jsonrpc":"2.0","method":"download.GetStatus","params":[],"id":2}` |
@@ -675,11 +675,11 @@ none
 
 ##### Returns
 
-- `Status`:`string` - 同步状态
-- `Duration`:`string` - 同步持续时间(秒)
-- `StartNum`:`uint64` - 同步开始块高度
-- `Amount`:`uint64` - 同步价值
-- `Downloaded`:`uint64` - 同步次数
+- `Status`:`string` - synchronization state
+- `Duration`:`string` - synchronization duration(second)
+- `StartNum`:`uint64` - synchronization initial block height
+- `Amount`:`uint64` - synchronization value
+- `Downloaded`:`uint64` - Synchronization number of times
 
 ##### Example
 ```js
@@ -702,15 +702,15 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetStatus","params":[],"id
 ***
 
 ### network
-提供给内部进行网络节点相关查询的RPC合集
+RPC collection provided for internal use for inquiry of network node information.
 
 ***
 
 #### GetPeersInfo
 
-此方法返回peer节点信息
+This method returns the peer node information.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `network.GetPeersInfo(input interface{}, result *[]p2p.PeerInfo) error` |
 | Console | `client.exe getpeersinfo -a <rpc address>` |
@@ -722,15 +722,15 @@ none
 
 ##### Returns
 
-- `id`:`string` - 节点ID
-- `caps`:`array` - peer节点协议与版本数组
-- `network`:`struct` - 网络访问地址集合
-- `localAddress`:`string` - 本地地址
-- `remoteAddress`:`string` - 远程地址
-- `protocols`:`mao` - 节点集合，key为节点名称
-- `version`:`struct` - 节点协议
-- `difficulty`:`struct` - 节点难度
-- `head`:`struct` - 节点当前区块hash值
+- `id`:`string` - node ID
+- `caps`:`array` - peer node protocol and version array
+- `network`:`struct` - network access address collection
+- `localAddress`:`string` - local address
+- `remoteAddress`:`string` - remote address
+- `protocols`:`mao` - node collection, key is the node name
+- `version`:`struct` - node protocal
+- `difficulty`:`struct` - node difficulty
+- `head`:`struct` - current block hash of the node 
 
 ##### Example
 ```js
@@ -765,9 +765,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"network.GetPeersInfo","params":[
 
 #### GetPeerCount
 
-此方法返回Peer节点数量
+This method returns the peer node quantity.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `network.GetPeerCount(input interface{}, result *int) error` |
 | Console | `client.exe getpeercount -a <rpc address>` |
@@ -779,7 +779,7 @@ none
 
 ##### Returns
 
-- `result`:`int` - Peer节点数量
+- `result`:`int` - Peer note quantity
 
 ##### Example
 ```js
@@ -797,9 +797,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"network.GetPeerCount","params":[
 
 #### GetNetworkVersion
 
-此方法返回网络版本
+This method returns the network version.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `network.GetNetworkVersion(input interface{}, result *uint64) error` |
 | Console | `client.exe getnetworkversion -a <rpc address>` |
@@ -811,7 +811,7 @@ none
 
 ##### Returns
 
-- `result`:`uint64` - 版本号
+- `result`:`uint64` - version number
 
 ##### Example
 ```js
@@ -829,9 +829,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"network.GetNetworkVersion","para
 
 #### GetProtocolVersion
 
-此方法返回协议版本
+This method returns the protocol version.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `network.GetProtocolVersion(input interface{}, result *uint) error` |
 | Console | `client.exe getprotocolversion -a <rpc address>` |
@@ -843,7 +843,7 @@ none
 
 ##### Returns
 
-- `result`:`uint64` - 版本号
+- `result`:`uint64` - version number
 
 ##### Example
 ```js
@@ -859,14 +859,14 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"network.GetProtocolVersion","par
 ```
 ***
 ### miner
-提供给内部进行矿机相关查询操作的RPC合集
+RPC collection provided for internal use for inquiry of miner information.
 ***
 
 #### Start
 
-此方法用于根据传入线程数启动矿机
+This method starts the miner based on number of threads input.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `miner.Start(threads *int, result *string) error` |
 | Console | `client.exe miner --start -t <miner threads num> -a <rpc address>` |
@@ -874,7 +874,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"network.GetProtocolVersion","par
 
 ##### Parameters
 
-- `threads`:`int` - 线程数
+- `threads`:`int` - number of threads
 
 ##### Returns
 
@@ -896,9 +896,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"miner.Start","params":[2],"id":2
 
 #### Stop
 
-此方法用于停止矿机
+This method stops the miner.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `miner.Stop(input *string, result *string) error` |
 | Console | `client.exe miner --stop -a <rpc address>` |
@@ -928,9 +928,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"miner.Stop","params":[],"id":2}'
 
 #### Hashrate
 
-此方法用于获取矿机共识的哈希率
+This method is used to obtain the hashrate of miner consensus.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `miner.Hashrate(input *string, hashrate *uint64) error` |
 | Console | `client.exe miner --gethashrate -a <rpc address>` |
@@ -942,7 +942,7 @@ none
 
 ##### Returns
 
-- `result`:`uint64` - 哈希率
+- `result`:`uint64` - hashrate
 
 ##### Example
 ```js
@@ -958,14 +958,14 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"miner.Hashrate","params":[],"id"
 ```
 ***
 ### debug
-提供给内部进行调试相关的RPC合集
+RPC collection provided for internal use for debugging.
 ***
 
 #### GetBlockRlp
 
-此方法用于根据区块高度获取区块信息的rlp值
+This method is used to obtain rlp value of block information based on block height.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `debug.GetBlockRlp(height *int64, result *string) error` |
 | Console | `client.exe getblockrlp --height -1 -a <rpc address>` |
@@ -973,11 +973,11 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"miner.Hashrate","params":[],"id"
 
 ##### Parameters
 
-- `height`:`int64` - 区块高度
+- `height`:`int64` - block height
 
 ##### Returns
 
-- `result`:`string` - 区块信息的rlp值
+- `result`:`string` - rlp value of block information
 
 ##### Example
 ```js
@@ -995,9 +995,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"debug.GetBlockRlp","params":[-1]
 
 #### PrintBlock
 
-此方法用于根据区块高度打印dump格式的区块信息
+This method is used to print block information in dump format based on block height.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `debug.PrintBlock(height *int64, result *string) error` |
 | Console | `client.exe printblock --height -1 -a <rpc address>` |
@@ -1005,11 +1005,11 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"debug.GetBlockRlp","params":[-1]
 
 ##### Parameters
 
-- `height`:`int64` - 区块高度
+- `height`:`int64` - block height
 
 ##### Returns
 
-- `result`:`string` - 区块信息的dump格式
+- `result`:`string` - dump format of block information
 
 ##### Example
 ```js
@@ -1027,9 +1027,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"debug.PrintBlock","params":[-1],
 
 #### GetTxPoolContent
 
-此方法用于获取交易池内容
+This method is used to obtain the transaction pool content.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `debug.GetTxPoolContent(input interface{}, result *map[string][]map[string]interface{}) error` |
 | Console | `client.exe gettxpoolcontent -a <rpc address>` |
@@ -1041,14 +1041,14 @@ none
 
 ##### Returns
 
-- `result`:`map` - 以地址为key,交易数组为值的map合集
-- `accountNonce`:`unit64` - 账户nonce
-- `amount`:`Int` - 交易金额
-- `from`:`string` - 交易提供方
-- `to`:`string` - 交易接收方
-- `hash`:`string` - 交易hash
-- `payload`:`array` - 交易payload
-- `timestamp`:`string` - 交易时间戳
+- `result`:`map` - map collection in which address as key, transaction as value.
+- `accountNonce`:`unit64` - account nonce
+- `amount`:`Int` - transaction amount
+- `from`:`string` - transaction provider
+- `to`:`string` - transaction receiver
+- `hash`:`string` - transaction hash
+- `payload`:`array` - transaction payload
+- `timestamp`:`string` - transaction timestamp
 
 ##### Example
 ```js
@@ -1087,9 +1087,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"debug.GetTxPoolContent","params"
 
 #### GetTxPoolTxCount
 
-此方法用于获取交易池交易数量
+This method is used to obtain the number of transactions of transaction pool.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `debug.GetTxPoolTxCount(input interface{}, result *uint64) error` |
 | Console | `client.exe gettxpooltxcount -a <rpc address>` |
@@ -1101,7 +1101,7 @@ none
 
 ##### Returns
 
-- `result`:`uint64` - 交易数量
+- `result`:`uint64` - number of transaction
 
 ##### Example
 ```js
