@@ -585,7 +585,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetTransactionByHash","pa
 #### GetPendingTransactions
 This method is used to obtain all the pending state transactions.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `txpool.GetPendingTransactions(input interface{}, result *[]map[string]interface{}) error` |
 | RPC | `{"jsonrpc":"2.0","method":"txpool.GetPendingTransactions","params":[string],"id":1}` |
