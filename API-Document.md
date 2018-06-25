@@ -1,10 +1,10 @@
 # JSON RPC API
-JSON是一种轻量级的数据交换格式。它可以表示数字，字符串，有序的值序列以及名称/值对的集合。
+JSON is a lightweight data exchange format. It can represent numbers, strings, ordered value sequences and key-value pairs.
 
-JSON-RPC是一种无状态，轻量级的远程过程调用（RPC）协议。该规范主要定义了几种数据结构和围绕它们的处理规则。JSON-RPC是传输不可知的，因为它可以在进程、套接字、HTTP或者不同的消息传递环境中使用。它使用JSON（RFC 4627）作为数据格式。
+JSON-RPC is a stateless, lightweight Remote Procedure Call(RPC) protocol. It defines several data structures and relevant rules to handle them. JSON-RON is transmission-agnostic, because it can be used in situations like process, socket, HTTP or different message transmission environment. It uses JSON(RFC 4627) as data format.
 
-## JSON-RPC 支持
-| 方式 | 是否支持 |
+## JSON-RPC Support
+| Type | Support or Not |
 |-------|:------------:|
 | JSON-RPC 1.0 | &#x2713; |
 | JSON-RPC 2.0 | &#x2713; |
@@ -12,38 +12,38 @@ JSON-RPC是一种无状态，轻量级的远程过程调用（RPC）协议。该
 | HTTP | &#x2713; |
 | WS | &#x2713; |
 
-## JSON-RPC 端口
-默认端口:
+## JSON-RPC Port
+Default port:
 
-| 客户端 | 方式 | 地址 |
+| Client | Type | Address |
 |-------|-------|:------------|
 | Go | jsonrpc-2.0 |http://localhost:55027 |
 | Go | http |http://localhost:65027 |
 | Go | websocket |http://localhost:8080 |
 
-## JSON-RPC 示例
-目前提供三种方式的访问调用：直接调用go源码的方法、客户端访问及Http形式的访问，示例如下:
-- GO方法调用
+## JSON-RPC Example
+Currently three measures are supported to access: directly call methods in go, client access and HTTP access.
+- GO methods call
 ```bash
 seele.GetInfo(input interface{}, info *MinerInfo) error
 ```
-- 客户端调用
+- Client call
 ```bash
 client.exe getinfo -a 127.0.0.1:55027
 ```
-- RPC调用
+- RPC call
 ```bash
 curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetInfo","params":[],"id":1}' localhost:55027
 ```
 
-## JSON-RPC 列表
-目前存在以下几种不同命名空间的RPC：
-- `seele`:节点数据操作及获取
-- `txpool`:交易池管理
-- `download`:块同步处理
-- `network`:连接管理
-- `miner`:矿机操作
-- `debug`:节点调试
+## JSON-RPC List
+At present, there are several RPCs with different namespaces：
+- `seele`:node data manipulation and procurement / acquisition
+- `txpool`:transaction pool management
+- `download`:block synchronization processing
+- `network`:connection management
+- `miner`:miner manipulation
+- `debug`:node debugging
 
 | [seele](#seele) | [txpool](#txpool) | [download](#download) | [network](#network) | [miner](#miner) | [debug](#debug) |
 |:-------|:-------|:-------|:-------|:-------|:-------|
@@ -56,14 +56,14 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetInfo","params":[],"id":
 | [GetBlockByHash](#GetBlockByHash) |  |  |  |  |  |
 
 ### seele
-提供给公共进行区块链节点及交易操作的RPC合集
+RPC collection provided for public for blockchain node and transaction manipulation 
 
 ***
 
 #### GetInfo
-此方法返回矿机基本账户地址及当前块高度等信息
+The method returns information such as basic account address and current block height of the miner.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `seele.GetInfo(input interface{}, info *MinerInfo) error` |
 | Console | `client.exe getinfo -a <rpc address>` |
@@ -74,9 +74,9 @@ none
 
 ##### Returns
 
-- `Coinbase`:`[]byte` - 节点地址
-- `CurrentBlockHeight`:`uint64` - 当前块高度
-- `HeaderHash`:`[]byte` - 块Hash值
+- `Coinbase`:`[]byte` - node address
+- `CurrentBlockHeight`:`uint64` - current block height
+- `HeaderHash`:`[]byte` - block hash
 
 ##### Example
 ```js
@@ -98,9 +98,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetInfo","params":[],"id":
 
 #### GetBalance
 
-此方法返回所查账户的余额值，如果账户为空返回节点地址余额值
+This method returns the account balance. If it is null then node address balance is returned.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `seele.GetBalance(account *common.Address, result *big.Int) error` |
 | Console | `client.exe getbalance -t 0x<public address> -a <rpc address>` |
@@ -108,11 +108,11 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetInfo","params":[],"id":
 
 ##### Parameters
 
-- `account`:`string` - 钱包地址
+- `account`:`string` - wallet address
 
 ##### Returns
 
-- `result`:`big.Int` - 账户余额
+- `result`:`big.Int` - account balance
 
 ##### Example
 ```js
@@ -130,9 +130,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetBalance","params":["0x2
 
 #### AddTx
 
-此方法提交一个交易到节点
+This method submits a transaction to node.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `seele.AddTx(tx *types.Transaction, result *bool) error` |
 | Console | `client.exe sendtx -a <rpc address> -m 0 -t 0x<public address> -f keyfile --fee 0` |
@@ -140,16 +140,16 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetBalance","params":["0x2
 
 ##### Parameters
 
-- `tx`:`types.Transaction` - 交易结构体
-- `from`:`types.Transaction.Data.From` - 交易来源地址
-- `to`:`types.Transaction.Data.To` - 交易目标地址
-- `amount`:`types.Transaction.Data.Amount` - 交易金额
-- `nonce`:`types.Transaction.Data.AccountNonce` - 交易nonce
-- `fee`:`types.Transaction.Data.Fee` - 交易花费
+- `tx`:`types.Transaction` - transaction struct
+- `from`:`types.Transaction.Data.From` - transaction 'from' address
+- `to`:`types.Transaction.Data.To` - transaction 'to' address
+- `amount`:`types.Transaction.Data.Amount` - transaction amount
+- `nonce`:`types.Transaction.Data.AccountNonce` - transaction nonce
+- `fee`:`types.Transaction.Data.Fee` - transaction fee
 
 ##### Returns
 
-- `result`:`bool` - 提交结果
+- `result`:`bool` - submission result
 
 ##### Example
 ```js
@@ -167,7 +167,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.AddTx","params":[{"Data":{
 
 #### GetAccountNonce
 
-此方法获取地址的nonce值
+This method is used to obtain the nonce of the address
 
 | 方式 | 模板|
 |-------|-------|
