@@ -583,7 +583,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetTransactionByHash","pa
 ***
 
 #### GetPendingTransactions
-此方法获取所有Pending状态的交易
+This method is used to obtain all the pending state transactions.
 
 | 方式 | 模板|
 |-------|-------|
@@ -595,13 +595,13 @@ none
 
 ##### Returns
 
-- `accountNonce`:`unit64` - 账户nonce
-- `amount`:`Int` - 交易金额
-- `from`:`string` - 交易提供方
-- `to`:`string` - 交易接收方
-- `hash`:`string` - 交易hash
-- `payload`:`array` - 交易payload
-- `timestamp`:`string` - 交易时间戳
+- `accountNonce`:`unit64` - account nonce
+- `amount`:`Int` - transaction amount
+- `from`:`string` - transaction provider
+- `to`:`string` - transaction receiver
+- `hash`:`string` - transaction hash
+- `payload`:`array` - transaction payload
+- `timestamp`:`string` - transaction timestamp
 
 ##### Example
 ```js
@@ -629,22 +629,22 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetPendingTransactions","
 ***
 
 #### GetReceiptByTxHash
-此方法通过交易hash获取收据
+This method is used to obtain the receipt content based on transaction hash.
 
-| 方式 | 模板|
+| Type | Template|
 |-------|-------|
 | Go | `txpool.GetReceiptByTxHash(txHash *string, result *map[string]interface{}) error` |
 | RPC | `{"jsonrpc":"2.0","method":"txpool.GetReceiptByTxHash","params":[string],"id":1}` |
 
 ##### Parameters
-- `txHash`:`string` - 交易hash
+- `txHash`:`string` - transaction hash
 
 ##### Returns
 
-- `result`:`string` - 交易结果
-- `poststate`:`string` - 交易执行后state trie根hash
-- `txhash`:`string` - 交易hash
-- `contract`:`string` - 合约地址
+- `result`:`string` - transaction result
+- `poststate`:`string` - state trie root hash after transaction execution
+- `txhash`:`string` - transaction hash
+- `contract`:`string` - contract address
 
 
 ##### Example
