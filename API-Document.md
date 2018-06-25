@@ -56,7 +56,7 @@ At present, there are several RPCs with different namespaces：
 | [GetBlockByHash](#GetBlockByHash) |  |  |  |  |  |
 
 ### seele
-RPC collection provided for public for blockchain node and transaction manipulation 
+RPC collection provided for public for blockchain node and transaction manipulation.
 
 ***
 
@@ -167,7 +167,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.AddTx","params":[{"Data":{
 
 #### GetAccountNonce
 
-This method is used to obtain the nonce of the address
+This method is used to obtain the nonce of the address.
 
 | Type | Template|
 |-------|-------|
@@ -230,7 +230,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetBlockHeight","params":[
 
 #### GetBlockByHeight
 
-This method is used to obtain the block content based on block height
+This method is used to obtain the block content based on block height.
 
 | Type | Template|
 |-------|-------|
