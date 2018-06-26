@@ -47,13 +47,13 @@ At present, there are several RPCs with different namespaces：
 
 | [seele](#seele) | [txpool](#txpool) | [download](#download) | [network](#network) | [miner](#miner) | [debug](#debug) |
 |:-------|:-------|:-------|:-------|:-------|:-------|
-| [GetInfo](#GetInfo) | [GetBlockTransactionCountByHeight](#GetBlockTransactionCountByHeight) | [GetStatus](#GetStatus) | [GetPeersInfo](#GetPeersInfo) | [Start](#Start) | [GetBlockRlp](#GetBlockRlp) |
-| [GetBalance](#GetBalance) | [GetBlockTransactionCountByHash](#GetBlockTransactionCountByHash) |  | [GetPeerCount](#GetPeerCount) | [Stop](#Stop) | [PrintBlock](#PrintBlock) |
-| [AddTx](#AddTx) | [GetTransactionByBlockHeightAndIndex](#GetTransactionByBlockHeightAndIndex) |  | [GetNetworkVersion](#GetNetworkVersion) | [Hashrate](#Hashrate) | [GetTxPoolContent](#GetTxPoolContent) |
-| [GetAccountNonce](#GetAccountNonce) | [GetTransactionByBlockHashAndIndex](#GetTransactionByBlockHashAndIndex) |  | [GetProtocolVersion](#GetProtocolVersion) |  | [GetTxPoolTxCount](#GetTxPoolTxCount) |
-| [GetBlockHeight](#GetBlockHeight) | [GetTransactionByHash](#GetTransactionByHash) |  |  |  |  |
-| [GetBlockByHeight](#GetBlockByHeight) |  |  |  |  |  |
-| [GetBlockByHash](#GetBlockByHash) |  |  |  |  |  |
+| [GetInfo](#getinfo) | [GetBlockTransactionCountByHeight](#getblocktransactioncountbyheight) | [GetStatus](#getstatus) | [GetPeersInfo](#getpeersinfo) | [Start](#start) | [GetBlockRlp](#getblockrlp) |
+| [GetBalance](#getbalance) | [GetBlockTransactionCountByHash](#getblocktransactioncountbyhash) |  | [GetPeerCount](#getpeercount) | [Stop](#stop) | [PrintBlock](#printblock) |
+| [AddTx](#addtx) | [GetTransactionByBlockHeightAndIndex](#gettransactionbyblockheightandindex) |  | [GetNetworkVersion](#getnetworkversion) | [Hashrate](#hashrate) | [GetTxPoolContent](#gettxpoolcontent) |
+| [GetAccountNonce](#getaccountnonce) | [GetTransactionByBlockHashAndIndex](#gettransactionbyblockhashandindex) |  | [GetProtocolVersion](#getprotocolversion) |  | [GetTxPoolTxCount](#gettxpooltxcount) |
+| [GetBlockHeight](#getblockheight) | [GetTransactionByHash](#gettransactionbyhash) |  |  |  |  |
+| [GetBlockByHeight](#getblockbyheight) |  |  |  |  |  |
+| [GetBlockByHash](#getblockbyhash) |  |  |  |  |  |
 
 ### seele
 RPC collection provided for public for blockchain node and transaction manipulation.
