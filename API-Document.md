@@ -629,7 +629,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetPendingTransactions","
 ***
 
 #### GetReceiptByTxHash
-This method is used to obtain the receipt content based on transaction hash.
+This method is used to obtain the receipt contents based on transaction hash.
 
 | Type | Template|
 |-------|-------|
