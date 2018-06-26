@@ -1,27 +1,28 @@
-## Start Node
+## Setting Up a Node
 
 - Preparations: 
   - Install go v1.7 or higher and the [C compiler](https://gcc.gnu.org/). 
   - Clone go-seele repository to the src\github.com folder in the [GOPATH](https://github.com/golang/go/wiki/SettingGOPATH) directory.
-  - Navigate to seeleteam\go-seele\cmd\node in a terminal window, then run go build; first run it,  a node executable object will appear. 
+  - In seeleteam\go-seele\cmd\node, run: go build; if you are running this for the first time a node executable object will appear. 
 - Running a Node: 
   - On Windows:
     - Running a Singular Node：
-      - Execute the following command : node start -c [.\config\node1.json](#node1)
+      - In the cmd window, run: node start -c [.\config\node1.json](#node1)
       - By default this will start the miner, not metrics. You can add flags -m "stop" to not start the miner, or -t true to [start metrics](#metrics).
     - Running Multiple Nodes：
-      - Execute the following command : node start -c .\config\node1.json
-      - Execute the following command in another terminal window, run: node start -c .\config\node2.json
+      - In one cmd window, run: node start -c .\config\node1.json
+      - In a second cmd window, run: node start -c .\config\node2.json
 
   - On Linux & Mac:
     - Running a Singular Node：
       - On terminal, run: ./node start -c ./config/node1.json
       - By default this will start the miner, not metrics. You can add flags -m "stop" to not start the miner, or -t true to start metrics.
-    - Running Multiple Nodes：
-      - Execute the following command : ./node start -c ./config/node1.json
-      - Execute the following command in another terminal window, run: ./node start -c ./config/node2.json
 
      Note: in the config file under the seeleteam\go-seele\cmd\node path, there are 4 different module configurations that you can choose from to start your node. 
+
+    - Running Multiple Nodes：
+      - In one terminal window, run: ./node start -c ./config/node1.json
+      - In another terminal window, run: ./node start -c ./config/node2.json
 
 - Custom Configurations:
   
@@ -196,60 +197,14 @@
 </a>
 
 - Others:
-  - Create key:
-    - To create a public and private key, run in the command window: node key
-    - To create a public key based on the private key,run in the command window: node validatekey -k PRIVATEKEY, the PRIVATEKEY is your private key
-
-  - Start metrics: 
-
-    - First you need install [influxdb](https://github.com/influxdata/influxdb), and add your custom module configurations to the node start configurations:
-
-<a>
-
-	"metrics": {
-	    "address": "127.0.0.1:8086",
-	    "duration": 10,
-	    "database": "influxdb",
-	    "username": "test",
-	    "password": "test123"
-	  }
-
-</a>
-
-<table> <tbody>
-<tr>
-<th>Domain</th>
-<th>Parameter</th>
-<th>Explanation</th>
-</tr>
-<tr>
-<th rowspan="5">metrics</th>
-<td>addres</td>
-<td>Address of Metrics RPC server.</td>
-</tr>
-<tr>
-<td>duration</td>
-<td>Interval of write to influxdb database</td>
-</tr>
-<tr>
-<td>database</td>
-<td>Name of influxdb database</td>
-</tr>
-<tr>
-<td>username</td>
-<td>Username of influxdb database</td>
-</tr>
-<tr>
-<td>password</td>
-<td>Password of influxdb database</td>
-</tr>
-</table>
+  - To create a public and private key, run in the command window: node key
+  - To create a public key based on the private key,run in the command window: node validatekey -k PRIVATEKEY
 
 ## Create a Client Node:
 		
 - Preparations:
   - Install go v1.7 or higher and the C compiler. 
-  - Navigate to seeleteam\go-seele\cmd\client, then run go build. If you are running this for the first time, a client executable object will appear.
+  - In seeleteam\go-seele\cmd\client, run: go build. If you are running this for the first time, a client executable object will appear.
 
 - Running a Client Node:
   - On Windows:
