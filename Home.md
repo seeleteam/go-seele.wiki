@@ -1,4 +1,4 @@
-# Welcome to the go-seele wiki!
+# Welcome to Seele wiki!
 
 **Contents**
 
