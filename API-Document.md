@@ -66,7 +66,7 @@ The method returns information such as basic account address and current block h
 
 | Type | Template|
 |-------|-------|
-| Console | `.\client.exe getinfo -a <rpc address>` |
+| Console | `client.exe getinfo -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"seele.GetInfo","params":[],"id":2}` |
 
 ##### Parameters
@@ -82,7 +82,7 @@ none
 ```js
 Type:Console
 // Request
-.\client.exe getinfo
+client.exe getinfo
 
 // Result
 {
@@ -129,7 +129,7 @@ This method returns the account balance. If it is null then node address balance
 ```js
 Type:Console
 // Request
-.\client.exe getbalance -t 0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21
+client.exe getbalance -t 0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21
 
 // Result
 Account: 0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21
@@ -171,7 +171,7 @@ This method save the private key.
 ```js
 Type:Console
 // Request
-.\client.exe savekey -k 0x52117b49022b246ee3921a7ff6771df065594a0dde555e40d8ce940a3ecfb654
+client.exe savekey -k 0x52117b49022b246ee3921a7ff6771df065594a0dde555e40d8ce940a3ecfb654
 
 ```
 ***
@@ -204,7 +204,7 @@ This method submits a transaction to node.
 ```js
 Type:Console
 // Request
-.\client.exe sendtx -m 0 -t 0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21 -f .\keyfile\shard1-0x0a57a2714e193b7ac50475ce625f2dcfb483d741 --fee 0
+client.exe sendtx -m 0 -t 0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21 -f .\keyfile\shard1-0x0a57a2714e193b7ac50475ce625f2dcfb483d741 --fee 0
 
 // Result:
 got the sender account 0x0a57a2714e193b7ac50475ce625f2dcfb483d741 nonce: 0
@@ -254,7 +254,7 @@ This method is used to obtain the nonce of the address.
 ```js
 Type:Console
 // Request
-.\client.exe getnonce -t 0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21
+client.exe getnonce -t 0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21
 
 // Result
 got account: 0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21 nonce: 0
@@ -293,7 +293,7 @@ none
 ```js
 Type:Console
 // Request
-.\client.exe getblockheight
+client.exe getblockheight
 
 // Result
 12
@@ -350,7 +350,7 @@ This method is used to obtain the block content based on block height.
 ```js
 Type:Console
 // Request
-.\client.exe getblockbyheight --height 1 -f=true
+client.exe getblockbyheight --height 1 -f=true
 
 // Result
 {
@@ -454,7 +454,7 @@ This method is used to obtain the block content based on block hash.
 ```js
 Type:Console
 // Request
-.\client.exe getblockbyhash --hash 0x0000014b43369148eaa0b4b030bb337cb3c5e3d80a6b4bf4da0729cbb9707bc1 -f=true
+client.exe getblockbyhash --hash 0x0000014b43369148eaa0b4b030bb337cb3c5e3d80a6b4bf4da0729cbb9707bc1 -f=true
 
 // Result
 {
@@ -544,7 +544,7 @@ This method is used to obtain the number of transactions in transaction pool bas
 ```js
 Type:Console
 // Request
-.\client.exe getblocktxcountbyheight --height 1
+client.exe getblocktxcountbyheight --height 1
 
 // Result
 1
@@ -583,7 +583,7 @@ This method is used to obtain the number of transactions in transaction pool bas
 ```js
 Type:Console
 // Request
-.\client.exe getblocktxcountbyhash --hash 0x0000014b43369148eaa0b4b030bb337cb3c5e3d80a6b4bf4da0729cbb9707bc1
+client.exe getblocktxcountbyhash --hash 0x0000014b43369148eaa0b4b030bb337cb3c5e3d80a6b4bf4da0729cbb9707bc1
 
 // Result
 1
@@ -630,7 +630,7 @@ This method is used to obtain the transaction content based on block height and 
 ```js
 Type:Console
 // Request
-.\client.exe gettxbyheightandindex --height 1 --index 0
+client.exe gettxbyheightandindex --height 1 --index 0
 
 // Result
 {
@@ -694,7 +694,7 @@ This method is used to obtain the transaction content based on block hash and tr
 ```js
 Type:Console
 // Request
-.\client.exe gettxbyhashandindex --hash 0x0000014b43369148eaa0b4b030bb337cb3c5e3d80a6b4bf4da0729cbb9707bc1 --index 0
+client.exe gettxbyhashandindex --hash 0x0000014b43369148eaa0b4b030bb337cb3c5e3d80a6b4bf4da0729cbb9707bc1 --index 0
 
 // Result
 {
@@ -757,7 +757,7 @@ This method is used to obtain the transaction content based on transaction hash.
 ```js
 Type:Console
 // Request
-.\client.exe gettxbyhash --hash 0xee50a7800c737874fd743844eed0330ba6a2f8521c9093432ecd200da1ed684e
+client.exe gettxbyhash --hash 0xee50a7800c737874fd743844eed0330ba6a2f8521c9093432ecd200da1ed684e
 
 // Result
 {
@@ -863,7 +863,7 @@ This method is used to obtain the receipt contents based on transaction hash.
 ```js
 Type:Console
 // Request
-.\client.exe getreceiptbytxhash --hash 0xee50a7800c737874fd743844eed0330ba6a2f8521c9093432ecd200da1ed684e
+client.exe getreceiptbytxhash --hash 0xee50a7800c737874fd743844eed0330ba6a2f8521c9093432ecd200da1ed684e
 
 // Result
 {
@@ -922,7 +922,7 @@ none
 ```js
 Type:Console
 // Request
-.\client.exe getdownloadstatus
+client.exe getdownloadstatus
 
 // Result
 {
@@ -986,7 +986,7 @@ none
 ```js
 Type:Console
 // Request
-.\client.exe getpeersinfo
+client.exe getpeersinfo
 
 // Result
 [
@@ -1063,7 +1063,7 @@ none
 ```js
 Type:Console
 // Request
-.\client.exe getpeercount
+client.exe getpeercount
 
 // Result
 1
@@ -1102,7 +1102,7 @@ none
 ```js
 Type:Console
 // Request
-.\client.exe getnetworkversion
+client.exe getnetworkversion
 
 // Result
 1
@@ -1141,7 +1141,7 @@ none
 ```js
 Type:Console
 // Request
-.\client.exe getprotocolversion
+client.exe getprotocolversion
 
 // Result
 1
@@ -1183,7 +1183,7 @@ none
 ```js
 Type:Console
 // Request
-.\client.exe miner --start -t 2
+client.exe miner --start -t 2
 
 // Result
 miner start succeed
@@ -1222,7 +1222,7 @@ none
 ```js
 Type:Console
 // Request
-.\client.exe miner --stop
+client.exe miner --stop
 
 // Result
 miner stop succeed
@@ -1261,7 +1261,7 @@ none
 ```js
 Type:Console
 // Request
-.\client.exe miner --gethashrate
+client.exe miner --gethashrate
 
 // Result
 miner hashrate is: 641703
@@ -1300,7 +1300,7 @@ none
 ```js
 Type:Console
 // Request
-.\client.exe miner --getcoinbase
+client.exe miner --getcoinbase
 
 // Result
 "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"
@@ -1339,7 +1339,7 @@ none
 ```js
 Type:Console
 // Request
-.\client.exe miner --getminerthreads
+client.exe miner --getminerthreads
 
 // Result
 2
@@ -1378,7 +1378,7 @@ This method is used to set coin base
 ```js
 Type:Console
 // Request
-.\client.exe setcoinbase -c "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"
+client.exe setcoinbase -c "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"
 
 // Result
 succeed to set miner coinbase
@@ -1416,7 +1416,7 @@ This method is used to set coin base
 ```js
 Type:Console
 // Request
-.\client.exe setminerthreads -t 2
+client.exe setminerthreads -t 2
 
 // Result
 succeed to set miner thread number
@@ -1458,7 +1458,7 @@ This method is used to obtain rlp value of block information based on block heig
 ```js
 Type:Console
 // Request
-.\client.exe getblockrlp heigut 1
+client.exe getblockrlp heigut 1
 
 // Result
 "0xf90131a0000001dad19a48ef0e5d71ea9005298fd333d99e82eb4cf2a13754fc4cb54db0f8afa00000023574f7fc53071d3ea6248dfd14a439c070797c489db06afaea5ad7d290944c10f2cd2159bb432094e3be7e17904c2b4aeb21a0b090559d324b15f0c5ac3d141afcfe89d9a1b5a365908321c451a7ada57b444da0bf573acd9097953c26f3a0a66c8220387ca304f62a945d733a2d099dc871f9cca06f69cf142dc10f626bfb3a3397f2adb5bee6c2868d1a9ea32d8da4d05de173cb8370eec0820185845b331d1e8873dd62f8b938b5ad80f85df85ba0aaeb285ded14751fdbefbcab5d4633b18c4d43551e68daa9ba15ad231d00cd6bf7940000000000000000000000000000000000000000944c10f2cd2159bb432094e3be7e17904c2b4aeb218408f0d1808080845b331d1e80c180"
@@ -1499,7 +1499,7 @@ This method is used to print block information in dump format based on block hei
 ```js
 Type:Console
 // Request
-.\client.exe printblock --height -1
+client.exe printblock --height -1
 
 // Result
 {
@@ -1693,7 +1693,7 @@ This method is used to generate a key pair and print them with hex values.
 ```js
 Type:Console
 // Request
-.\client.exe key
+client.exe key
 
 // Result
 public key:  0xf66b94477311556da1767e267e0a5782045eea61
@@ -1734,7 +1734,7 @@ This method is used to sign the data with your private key.
 ```js
 Type:Console
 // Request
-.\client.exe sign -m 0 -t 0xcb20a956d6391b3389a1f4876f7dc7b805c4c561 --fee 0 -k 0x244942d66ea82f3dc998848c1be563809ed63f156d5a2d36e2aeabf8bc935067
+client.exe sign -m 0 -t 0xcb20a956d6391b3389a1f4876f7dc7b805c4c561 --fee 0 -k 0x244942d66ea82f3dc998848c1be563809ed63f156d5a2d36e2aeabf8bc935067
 
 // Result
 got the sender account 0xcb20a956d6391b3389a1f4876f7dc7b805c4c561 nonce: 0
