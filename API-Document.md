@@ -23,17 +23,18 @@ Default port:
 
 ## JSON-RPC Example
 Currently three measures are supported to access: directly call methods in go, client access and HTTP access.
-- GO methods call
-```bash
-seele.GetInfo(input interface{}, info *MinerInfo) error
-```
+
 - Client call
 ```bash
-client.exe getinfo -a 127.0.0.1:55027
+//On Windows:
+.\client.exe getinfo -a 127.0.0.1:55027
+
+//On Linux & Mac:
+./client getinfo -a 127.0.0.1:55027
 ```
 - RPC call
 ```bash
-curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetInfo","params":[],"id":1}' localhost:55027
+curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetInfo","params":[],"id":1}' localhost:65027
 ```
 
 ## JSON-RPC List
@@ -50,11 +51,11 @@ At present, there are several RPCs with different namespaces：
 | [GetInfo](#getinfo) | [GetBlockTransactionCountByHeight](#getblocktransactioncountbyheight) | [GetStatus](#getstatus) | [GetPeersInfo](#getpeersinfo) | [Start](#start) | [GetBlockRlp](#getblockrlp) |
 | [GetBalance](#getbalance) | [GetBlockTransactionCountByHash](#getblocktransactioncountbyhash) |  | [GetPeerCount](#getpeercount) | [Stop](#stop) | [PrintBlock](#printblock) |
 | [AddTx](#addtx) | [GetTransactionByBlockHeightAndIndex](#gettransactionbyblockheightandindex) |  | [GetNetworkVersion](#getnetworkversion) | [Hashrate](#hashrate) | [GetTxPoolContent](#gettxpoolcontent) |
-| [GetAccountNonce](#getaccountnonce) | [GetTransactionByBlockHashAndIndex](#gettransactionbyblockhashandindex) |  | [GetProtocolVersion](#getprotocolversion) |  | [GetTxPoolTxCount](#gettxpooltxcount) |
-| [GetBlockHeight](#getblockheight) | [GetTransactionByHash](#gettransactionbyhash) |  |  |  |  |
-| [GetBlockByHeight](#getblockbyheight) |  |  |  |  |  |
-| [GetBlockByHash](#getblockbyhash) |  |  |  |  |  |
-
+| [GetAccountNonce](#getaccountnonce) | [GetTransactionByBlockHashAndIndex](#gettransactionbyblockhashandindex) |  | [GetProtocolVersion](#getprotocolversion) | [GetCoinbase](#getcoinbase) | [GetTxPoolTxCount](#gettxpooltxcount) |
+| [GetBlockHeight](#getblockheight) | [GetTransactionByHash](#gettransactionbyhash) |  |  | [GetThreads](#getthreads) | [Key](#key) |
+| [GetBlockByHeight](#getblockbyheight) | [GetPendingTransactions](#getpendingtransactions) |  |  | [SetCoinbase](#setcoinbase) | [Sign](#sign) |
+| [GetBlockByHash](#getblockbyhash) | [GetReceiptByTxHash](#getreceiptbytxhash) |  |  | [SetThreads](#setthreads) |  |
+| [SaveKey](#savekey) |  |  |  |  |  |
 ### seele
 RPC collection provided for public for blockchain node and transaction manipulation.
 
@@ -65,8 +66,7 @@ The method returns information such as basic account address and current block h
 
 | Type | Template|
 |-------|-------|
-| Go | `seele.GetInfo(input interface{}, info *MinerInfo) error` |
-| Console | `client.exe getinfo -a <rpc address>` |
+| Console | `.\client.exe getinfo -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"seele.GetInfo","params":[],"id":2}` |
 
 ##### Parameters
@@ -80,17 +80,29 @@ none
 
 ##### Example
 ```js
+Type:Console
+// Request
+.\client.exe getinfo
+
+// Result
+{
+    "Coinbase": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21",
+    "CurrentBlockHeight": 2,
+    "HeaderHash": "0x0000002380317fac31fb0f8aba7ff99e603507bdd41b9faf07e43b186725bcc4"
+}
+
+Type:RPC
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetInfo","params":[],"id":1}' url
 
 // Result
 {
-  "id":1,
-  "jsonrpc":"2.0",
-  "result": {
-        "Coinbase": "0x23ddfb54a488f906cdb9cbd257eac5663a4c74ba25619bb902651602a4491be4ce437907fcc567b31be6746a014931f4670ac116c0010e5beb28b0dce2c6eaad",
-        "CurrentBlockHeight": 3,
-        "HeaderHash": [ 0, 0, 1, 148, 195, 31, 225, 76, 137, 105, 252, 140, 64, 190, 74, 132, 239, 190, 190, 187, 92, 6, 43, 118, 135, 33, 63, 63, 44, 245, 139, 208 ]
+    "jsonrpc":"2.0",
+    "id":1,
+    "result":{
+        "Coinbase":"0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21",
+        "CurrentBlockHeight":2,
+        "HeaderHash":"0x0000002380317fac31fb0f8aba7ff99e603507bdd41b9faf07e43b186725bcc4"
     }
 }
 ```
@@ -102,7 +114,6 @@ This method returns the account balance. If it is null then node address balance
 
 | Type | Template|
 |-------|-------|
-| Go | `seele.GetBalance(account *common.Address, result *big.Int) error` |
 | Console | `client.exe getbalance -t 0x<public address> -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"seele.GetBalance","params":[string],"id":1}` |
 
@@ -116,15 +127,52 @@ This method returns the account balance. If it is null then node address balance
 
 ##### Example
 ```js
+Type:Console
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetBalance","params":["0x23ddfb54a488f906cdb9cbd257eac5663a4c74ba25619bb902651602a4491be4ce437907fcc567b31be6746a014931f4670ac116c0010e5beb28b0dce2c6eaad"],"id":1}' url
+.\client.exe getbalance -t 0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21
+
+// Result
+Account: 0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21
+Balance: 4.5
+
+
+Type:RPC
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetBalance","params":["0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"],"id":1}' url
 
 // Result
 {
-    "jsonrpc": "2.0",
-    "id": 1,
-    "result": 1800000000000
+    "jsonrpc":"2.0",
+    "id":1,
+    "result":450000000
 }
+```
+***
+
+#### SaveKey
+
+This method save the private key.
+
+| Type | Template|
+|-------|-------|
+| Console | `client.exe savekey -k 0x<privatekey> [-f file] -t 0x<public address>` |
+
+##### Parameters
+
+- `key`:`string` - private key
+- `file`:`string` -  key file (default ".keystore")
+
+
+##### Returns
+
+- none
+
+##### Example
+```js
+Type:Console
+// Request
+.\client.exe savekey -k 0x52117b49022b246ee3921a7ff6771df065594a0dde555e40d8ce940a3ecfb654
+
 ```
 ***
 
@@ -134,7 +182,6 @@ This method submits a transaction to node.
 
 | Type | Template|
 |-------|-------|
-| Go | `seele.AddTx(tx *types.Transaction, result *bool) error` |
 | Console | `client.exe sendtx -a <rpc address> -m 0 -t 0x<public address> -f keyfile --fee 0` |
 | RPC | `{"jsonrpc":"2.0","method":"seele.AddTx","params":[types.Transaction],"id":1}` |
 
@@ -144,8 +191,10 @@ This method submits a transaction to node.
 - `from`:`types.Transaction.Data.From` - transaction 'from' address
 - `to`:`types.Transaction.Data.To` - transaction 'to' address
 - `amount`:`types.Transaction.Data.Amount` - transaction amount
-- `nonce`:`types.Transaction.Data.AccountNonce` - transaction nonce
 - `fee`:`types.Transaction.Data.Fee` - transaction fee
+- `nonce`:`types.Transaction.Data.AccountNonce` - transaction nonce
+- `payload`:`types.Transaction.Data.Payload` - transaction payload
+
 
 ##### Returns
 
@@ -153,8 +202,27 @@ This method submits a transaction to node.
 
 ##### Example
 ```js
+Type:Console
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"seele.AddTx","params":[{"Data":{"From":"0x23ddfb54a488f906cdb9cbd257eac5663a4c74ba25619bb902651602a4491be4ce437907fcc567b31be6746a014931f4670ac116c0010e5beb28b0dce2c6eaad","To":"0x4dd6881d13ab5152127533c5954e4e062eb4bb2dcd93becf4f4e9b1d2d69f1363eea0395e8e76a2716b033d1e3cc8da2bf24811b1e31a86ac8bcacca4c4b29bd","Amount":10,"AccountNonce":1,"Fee":1}}],"id":1}' url
+.\client.exe sendtx -m 0 -t 0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21 -f .\keyfile\shard1-0x0a57a2714e193b7ac50475ce625f2dcfb483d741 --fee 0
+
+// Result:
+got the sender account 0x0a57a2714e193b7ac50475ce625f2dcfb483d741 nonce: 0
+adding the tx succeeded.
+{
+    "accountNonce": 0,
+    "amount": 0,
+    "fee": 0,
+    "from": "0x0a57a2714e193b7ac50475ce625f2dcfb483d741",
+    "hash": "0x0ed7c1d985666d078d1ab9fd34cbd8f87104c82be7a1c2ea981761db9317cf6d",
+    "payload": "",
+    "timestamp": 0,
+    "to": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"
+}
+
+Type:RPC
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"seele.AddTx","params":[{"Data":{"From":"0x0a57a2714e193b7ac50475ce625f2dcfb483d741","To":"0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21","Amount":0,"AccountNonce":0,"Fee":0}}],"id":1}' url
 
 // Result
 {
@@ -171,7 +239,7 @@ This method is used to obtain the nonce of the address.
 
 | Type | Template|
 |-------|-------|
-| Go | `seele.GetAccountNonce(account *common.Address, nonce *uint64) error` |
+| Console | `client.exe getnonce -a <rpc address> -t 0x<public address>` |
 | RPC | `{"jsonrpc":"2.0","method":"seele.GetAccountNonce","params":[string],"id":1}` |
 
 ##### Parameters
@@ -184,8 +252,16 @@ This method is used to obtain the nonce of the address.
 
 ##### Example
 ```js
+Type:Console
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetAccountNonce","params":["0x23ddfb54a488f906cdb9cbd257eac5663a4c74ba25619bb902651602a4491be4ce437907fcc567b31be6746a014931f4670ac116c0010e5beb28b0dce2c6eaad"],"id":1}' url
+.\client.exe getnonce -t 0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21
+
+// Result
+got account: 0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21 nonce: 0
+
+Type:RPC
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetAccountNonce","params":["0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"],"id":1}' url
 
 // Result
 {
@@ -202,7 +278,6 @@ This method is used to obtain the latest block height.
 
 | Type | Template|
 |-------|-------|
-| Go | `seele.GetBlockHeight(input interface{}, height *uint64) error` |
 | Console | `client.exe getblockheight -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"seele.GetBlockHeight","params":[],"id":1}` |
 
@@ -216,6 +291,14 @@ none
 
 ##### Example
 ```js
+Type:Console
+// Request
+.\client.exe getblockheight
+
+// Result
+12
+
+Type:RPC
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetBlockHeight","params":[],"id":1}' url
 
@@ -223,7 +306,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetBlockHeight","params":[
 {
     "jsonrpc": "2.0",
     "id": 1,
-    "result": 283
+    "result": 12
 }
 ```
 ***
@@ -234,7 +317,6 @@ This method is used to obtain the block content based on block height.
 
 | Type | Template|
 |-------|-------|
-| Go | `seele.GetBlockByHeight(request *GetBlockByHeightRequest, result *map[string]interface{}) error` |
 | Console | `client.exe getblockbyheight --height -1 -f=true -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"seele.GetBlockByHeight","params":[GetBlockByHeightRequest],"id":1}` |
 
@@ -266,6 +348,38 @@ This method is used to obtain the block content based on block height.
 
 ##### Example
 ```js
+Type:Console
+// Request
+.\client.exe getblockbyheight --height 1 -f=true
+
+// Result
+{
+    "creator": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21",
+    "difficulty": 8000000,
+    "hash": "0x0000014b43369148eaa0b4b030bb337cb3c5e3d80a6b4bf4da0729cbb9707bc1",
+    "height": 1,
+    "nonce": 13210793202234192000,
+    "parentHash": "0xe31733183a3146570d88b7dd335274b08d7b1771739f2d0382d4c751f364b8b3",
+    "stateHash": "0x25a65f399885aa83ac0767e3dd862addb44fbcafa5bd8c5595e52e4ffee4f04b",
+    "timestamp": 1530069406,
+    "totalDifficulty": 16000000,
+    "transactions": [
+        {
+            "accountNonce": 0,
+            "amount": 150000000,
+            "fee": 0,
+            "from": "0x0000000000000000000000000000000000000000",
+            "hash": "0xee50a7800c737874fd743844eed0330ba6a2f8521c9093432ecd200da1ed684e",
+            "payload": "",
+            "timestamp": 1530069406,
+            "to": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"
+        }
+    ],
+    "txHash": "0xa54e2ac0bc8be6da9e0a00dcd32361c7893da7c88caa432272374496c545d565"
+}
+transaction numbers: 1
+
+Type:RPC
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetBlockByHeight","params":[{"Height":-1,"FullTx":true}],"id":1}' url
 
@@ -274,27 +388,28 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetBlockByHeight","params"
     "jsonrpc": "2.0",
     "id": 1,
     "result": {
-        "creator": "0x23ddfb54a488f906cdb9cbd257eac5663a4c74ba25619bb902651602a4491be4ce437907fcc567b31be6746a014931f4670ac116c0010e5beb28b0dce2c6eaad",
-        "difficulty": 8392676,
-        "hash": "0x0000005680a306b27f58d52fd17b644e6749a70166cbf041cac70aa66de51948",
-        "height": 349,
-        "nonce": 13902168418084607035,
-        "parentHash": "0x000000a22278656e0d9366a851d3b24d8fb127f3ecef8f7db06ff711f71134b4",
-        "stateHash": "0x61835bab15456ffd8c363d8aa32bbd591663d60facf961310d55702f55192eb4",
-        "timestamp": 1527561216,
-        "totalDifficulty": 3226525893,
+        "creator": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21",
+        "difficulty": 7937642,
+        "hash": "0x00000217fd6b4fbe709b7e9392586becf7d9435606ebd441abd14d68ffac0862",
+        "height": 14,
+        "nonce": 12581685447858775870,
+        "parentHash": "0x000000aebd89a90f8815a5c47636dfd2ab3a0a1826c91dbd7139c93b6dcf2c2b",
+        "stateHash": "0x58f197c8659d6368633d7fa5ad8be6c1b5353a611beb8b981b58b868e2872653",
+        "timestamp": 1530069737,
+        "totalDifficulty": 119535666,
         "transactions": [
             {
                 "accountNonce": 0,
-                "amount": 20000000000,
-                "from": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-                "hash": "0xb627c9ea60df186c2b62e48e5bebe1b62297b12f877fe1b5807ec360a5c27b5e",
+                "amount": 150000000,
+                "fee": 0,
+                "from": "0x0000000000000000000000000000000000000000",
+                "hash": "0x0231cf89481f1f3b294b6a9fb5eb7e3a70075c09cc0d43e71262f53510af4013",
                 "payload": "",
-                "timestamp": 1527561216244197600,
-                "to": "0x23ddfb54a488f906cdb9cbd257eac5663a4c74ba25619bb902651602a4491be4ce437907fcc567b31be6746a014931f4670ac116c0010e5beb28b0dce2c6eaad"
+                "timestamp": 1530069737,
+                "to": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"
             }
         ],
-        "txHash": "0x6d1a429affacff430eeb1e12dd7d43b38258dec323f30093ab975be618435cc1"
+        "txHash": "0x4f50446910b283786459f6fad423bf3c68c6003f4aa9fe094bcd01d2af5cf900"
     }
 }
 ```
@@ -306,7 +421,6 @@ This method is used to obtain the block content based on block hash.
 
 | Type | Template|
 |-------|-------|
-| Go | `seele.GetBlockByHash(request *GetBlockByHashRequest, result *map[string]interface{}) error` |
 | Console | `client.exe getblockbyhash --hash <string> -f=true -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"seele.GetBlockByHash","params":[GetBlockByHashRequest],"id":1}` |
 
@@ -338,35 +452,68 @@ This method is used to obtain the block content based on block hash.
 
 ##### Example
 ```js
+Type:Console
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetBlockByHash","params":[{"HashHex":"0x000001cbec6ddf4b3f43ff638b0124970a08322bd3d3c69ebca5da9e3b83579a","FullTx":true}],"id":1}' url
+.\client.exe getblockbyhash --hash 0x0000014b43369148eaa0b4b030bb337cb3c5e3d80a6b4bf4da0729cbb9707bc1 -f=true
+
+// Result
+{
+    "creator": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21",
+    "difficulty": 8000000,
+    "hash": "0x0000014b43369148eaa0b4b030bb337cb3c5e3d80a6b4bf4da0729cbb9707bc1",
+    "height": 1,
+    "nonce": 13210793202234192000,
+    "parentHash": "0xe31733183a3146570d88b7dd335274b08d7b1771739f2d0382d4c751f364b8b3",
+    "stateHash": "0x25a65f399885aa83ac0767e3dd862addb44fbcafa5bd8c5595e52e4ffee4f04b",
+    "timestamp": 1530069406,
+    "totalDifficulty": 16000000,
+    "transactions": [
+        {
+            "accountNonce": 0,
+            "amount": 150000000,
+            "fee": 0,
+            "from": "0x0000000000000000000000000000000000000000",
+            "hash": "0xee50a7800c737874fd743844eed0330ba6a2f8521c9093432ecd200da1ed684e",
+            "payload": "",
+            "timestamp": 1530069406,
+            "to": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"
+        }
+    ],
+    "txHash": "0xa54e2ac0bc8be6da9e0a00dcd32361c7893da7c88caa432272374496c545d565"
+}
+
+
+Type:RPC
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetBlockByHash","params":[{"HashHex":"0x0000014b43369148eaa0b4b030bb337cb3c5e3d80a6b4bf4da0729cbb9707bc1","FullTx":true}],"id":1}' url
 
 // Result
 {
     "jsonrpc": "2.0",
     "id": 1,
     "result": {
-        "creator": "0x23ddfb54a488f906cdb9cbd257eac5663a4c74ba25619bb902651602a4491be4ce437907fcc567b31be6746a014931f4670ac116c0010e5beb28b0dce2c6eaad",
-        "difficulty": 8221932,
-        "hash": "0x000001cbec6ddf4b3f43ff638b0124970a08322bd3d3c69ebca5da9e3b83579a",
-        "height": 487,
-        "nonce": 14473953046803694613,
-        "parentHash": "0x000000ba6cffa9c0632ef44c9c9de901e2c4490110388ebebc1e0788ed74ea74",
-        "stateHash": "0x3d82e53aafce8796b85fea3bf8c8b0c08059937ea3fa7b8fa16aa081b53c9ace",
-        "timestamp": 1527563559,
-        "totalDifficulty": 4368747278,
+        "creator": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21",
+        "difficulty": 8000000,
+        "hash": "0x0000014b43369148eaa0b4b030bb337cb3c5e3d80a6b4bf4da0729cbb9707bc1",
+        "height": 1,
+        "nonce": 13210793202234192073,
+        "parentHash": "0xe31733183a3146570d88b7dd335274b08d7b1771739f2d0382d4c751f364b8b3",
+        "stateHash": "0x25a65f399885aa83ac0767e3dd862addb44fbcafa5bd8c5595e52e4ffee4f04b",
+        "timestamp": 1530069406,
+        "totalDifficulty": 16000000,
         "transactions": [
             {
                 "accountNonce": 0,
-                "amount": 20000000000,
-                "from": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-                "hash": "0x47084753d69f3916296a2d6e519e75319172efb543790a6fc15a9fa32fb545ad",
+                "amount": 150000000,
+                "fee": 0,
+                "from": "0x0000000000000000000000000000000000000000",
+                "hash": "0xee50a7800c737874fd743844eed0330ba6a2f8521c9093432ecd200da1ed684e",
                 "payload": "",
-                "timestamp": 1527563558973477100,
-                "to": "0x23ddfb54a488f906cdb9cbd257eac5663a4c74ba25619bb902651602a4491be4ce437907fcc567b31be6746a014931f4670ac116c0010e5beb28b0dce2c6eaad"
+                "timestamp": 1530069406,
+                "to": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"
             }
         ],
-        "txHash": "0x2adac3badd4866567fb43d5e22ee498bc954c4d72a3d35297005bc6908b65b0a"
+        "txHash": "0xa54e2ac0bc8be6da9e0a00dcd32361c7893da7c88caa432272374496c545d565"
     }
 }
 ```
@@ -382,7 +529,6 @@ This method is used to obtain the number of transactions in transaction pool bas
 
 | Type | Template|
 |-------|-------|
-| Go | `txpool.GetBlockTransactionCountByHeight(height *int64, result *int) error` |
 | Console | `client.exe getblocktxcountbyheight --height -1 -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"txpool.GetBlockTransactionCountByHeight","params":[int64],"id":1}` |
 
@@ -396,8 +542,16 @@ This method is used to obtain the number of transactions in transaction pool bas
 
 ##### Example
 ```js
+Type:Console
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetBlockTransactionCountByHeight","params":[-1],"id":1}' url
+.\client.exe getblocktxcountbyheight --height 1
+
+// Result
+1
+
+Type:RPC
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetBlockTransactionCountByHeight","params":[1],"id":1}' url
 
 // Result
 {
@@ -414,7 +568,6 @@ This method is used to obtain the number of transactions in transaction pool bas
 
 | Type | Template|
 |-------|-------|
-| Go | `txpool.GetBlockTransactionCountByHash(blockHash *string, result *int) error` |
 | Console | `client.exe getblocktxcountbyhash --hash <string> -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"txpool.GetBlockTransactionCountByHash","params":[string],"id":1}` |
 
@@ -428,8 +581,16 @@ This method is used to obtain the number of transactions in transaction pool bas
 
 ##### Example
 ```js
+Type:Console
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetBlockTransactionCountByHash","params":["0x00000079273efb57790f902455c70c54f5ef2200978c157e69e638a0e28b0642"],"id":1}' url
+.\client.exe getblocktxcountbyhash --hash 0x0000014b43369148eaa0b4b030bb337cb3c5e3d80a6b4bf4da0729cbb9707bc1
+
+// Result
+1
+
+Type:RPC
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetBlockTransactionCountByHash","params":["0x0000014b43369148eaa0b4b030bb337cb3c5e3d80a6b4bf4da0729cbb9707bc1"],"id":1}' url
 
 // Result
 {
@@ -446,7 +607,6 @@ This method is used to obtain the transaction content based on block height and 
 
 | Type | Template|
 |-------|-------|
-| Go | `txpool.GetTransactionByBlockHeightAndIndex(request *GetTxByBlockHeightAndIndexRequest, result *map[string]interface{}) error` |
 | Console | `client.exe gettxbyheightandindex --height -1 --index 0 -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"txpool.GetTransactionByBlockHeightAndIndex","params":[GetTxByBlockHeightAndIndexRequest],"id":1}` |
 
@@ -468,8 +628,24 @@ This method is used to obtain the transaction content based on block height and 
 
 ##### Example
 ```js
+Type:Console
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetTransactionByBlockHeightAndIndex","params":[{"Height":100,"Index":0}],"id":1}' url
+.\client.exe gettxbyheightandindex --height 1 --index 0
+
+// Result
+{
+    "accountNonce": 0,
+    "amount": 150000000,
+    "fee": 0,
+    "from": "0x0000000000000000000000000000000000000000",
+    "hash": "0xee50a7800c737874fd743844eed0330ba6a2f8521c9093432ecd200da1ed684e",
+    "payload": "",
+    "timestamp": 1530069406,
+    "to": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"
+}
+Type:RPC
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetTransactionByBlockHeightAndIndex","params":[{"Height":1,"Index":0}],"id":1}' url
 
 // Result
 {
@@ -477,12 +653,13 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetTransactionByBlockHeig
     "id": 1,
     "result": {
         "accountNonce": 0,
-        "amount": 20000000000,
-        "from": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-        "hash": "0xcc4afbc007c3bed1bb981541d524e2eb6531de650971de5663d5d03d60d1299f",
+        "amount": 150000000,
+        "fee": 0,
+        "from": "0x0000000000000000000000000000000000000000",
+        "hash": "0xee50a7800c737874fd743844eed0330ba6a2f8521c9093432ecd200da1ed684e",
         "payload": "",
-        "timestamp": 1527505343072389600,
-        "to": "0x23ddfb54a488f906cdb9cbd257eac5663a4c74ba25619bb902651602a4491be4ce437907fcc567b31be6746a014931f4670ac116c0010e5beb28b0dce2c6eaad"
+        "timestamp": 1530069406,
+        "to": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"
     }
 }
 ```
@@ -494,7 +671,6 @@ This method is used to obtain the transaction content based on block hash and tr
 
 | Type | Template|
 |-------|-------|
-| Go | `txpool.GetTransactionByBlockHashAndIndex(request *GetTxByBlockHashAndIndexRequest, result *map[string]interface{}) error` |
 | Console | `client.exe gettxbyhashandindex --hash <string> --index 0 -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"txpool.GetTransactionByBlockHashAndIndex","params":[GetTxByBlockHashAndIndexRequest],"id":1}` |
 
@@ -516,8 +692,25 @@ This method is used to obtain the transaction content based on block hash and tr
 
 ##### Example
 ```js
+Type:Console
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetTransactionByBlockHashAndIndex","params":[{"HashHex":"0x0000021697c76a6c68fa06d2f03c33c22db11b6b344d457c80d1c83ee82a8837","Index":0}],"id":1}' url
+.\client.exe gettxbyhashandindex --hash 0x0000014b43369148eaa0b4b030bb337cb3c5e3d80a6b4bf4da0729cbb9707bc1 --index 0
+
+// Result
+{
+    "accountNonce": 0,
+    "amount": 150000000,
+    "fee": 0,
+    "from": "0x0000000000000000000000000000000000000000",
+    "hash": "0xee50a7800c737874fd743844eed0330ba6a2f8521c9093432ecd200da1ed684e",
+    "payload": "",
+    "timestamp": 1530069406,
+    "to": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"
+}
+
+Type:RPC
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetTransactionByBlockHashAndIndex","params":[{"HashHex":"0x0000014b43369148eaa0b4b030bb337cb3c5e3d80a6b4bf4da0729cbb9707bc1","Index":0}],"id":1}' url
 
 // Result
 {
@@ -525,12 +718,13 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetTransactionByBlockHash
     "id": 1,
     "result": {
         "accountNonce": 0,
-        "amount": 20000000000,
-        "from": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-        "hash": "0x033d3e6d8e01260806ee06e4757708b54aca6b2727a8134a06071655388f8ce0",
+        "amount": 150000000,
+        "fee": 0,
+        "from": "0x0000000000000000000000000000000000000000",
+        "hash": "0xee50a7800c737874fd743844eed0330ba6a2f8521c9093432ecd200da1ed684e",
         "payload": "",
-        "timestamp": 1527573495023217300,
-        "to": "0x23ddfb54a488f906cdb9cbd257eac5663a4c74ba25619bb902651602a4491be4ce437907fcc567b31be6746a014931f4670ac116c0010e5beb28b0dce2c6eaad"
+        "timestamp": 1530069406,
+        "to": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"
     }
 }
 ```
@@ -542,8 +736,7 @@ This method is used to obtain the transaction content based on transaction hash.
 
 | Type | Template|
 |-------|-------|
-| Go | `txpool.GetTransactionByHash(txHash *string, result *map[string]interface{}) error` |
-| Console | `client.exe gettransactionbyhash --hash <string> -a <rpc address>` |
+| Console | `client.exe gettxbyhash --hash <string> -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"txpool.GetTransactionByHash","params":[string],"id":1}` |
 
 ##### Parameters
@@ -562,8 +755,26 @@ This method is used to obtain the transaction content based on transaction hash.
 
 ##### Example
 ```js
+Type:Console
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetTransactionByHash","params":["0x033d3e6d8e01260806ee06e4757708b54aca6b2727a8134a06071655388f8ce0"],"id":1}' url
+.\client.exe gettxbyhash --hash 0xee50a7800c737874fd743844eed0330ba6a2f8521c9093432ecd200da1ed684e
+
+// Result
+{
+    "accountNonce": 0,
+    "amount": 150000000,
+    "fee": 0,
+    "from": "0x0000000000000000000000000000000000000000",
+    "hash": "0xee50a7800c737874fd743844eed0330ba6a2f8521c9093432ecd200da1ed684e",
+    "payload": "",
+    "status": "block",
+    "timestamp": 1530069406,
+    "to": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"
+}
+
+Type:RPC
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetTransactionByHash","params":["0xee50a7800c737874fd743844eed0330ba6a2f8521c9093432ecd200da1ed684e"],"id":1}' url
 
 // Result
 {
@@ -571,12 +782,14 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetTransactionByHash","pa
     "id": 1,
     "result": {
         "accountNonce": 0,
-        "amount": 20000000000,
-        "from": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-        "hash": "0x033d3e6d8e01260806ee06e4757708b54aca6b2727a8134a06071655388f8ce0",
+        "amount": 150000000,
+        "fee": 0,
+        "from": "0x0000000000000000000000000000000000000000",
+        "hash": "0xee50a7800c737874fd743844eed0330ba6a2f8521c9093432ecd200da1ed684e",
         "payload": "",
-        "timestamp": 1527573495023217300,
-        "to": "0x23ddfb54a488f906cdb9cbd257eac5663a4c74ba25619bb902651602a4491be4ce437907fcc567b31be6746a014931f4670ac116c0010e5beb28b0dce2c6eaad"
+        "status": "block",
+        "timestamp": 1530069406,
+        "to": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"
     }
 }
 ```
@@ -587,7 +800,6 @@ This method is used to obtain all the pending state transactions.
 
 | Type | Template|
 |-------|-------|
-| Go | `txpool.GetPendingTransactions(input interface{}, result *[]map[string]interface{}) error` |
 | RPC | `{"jsonrpc":"2.0","method":"txpool.GetPendingTransactions","params":[string],"id":1}` |
 
 ##### Parameters
@@ -633,7 +845,7 @@ This method is used to obtain the receipt contents based on transaction hash.
 
 | Type | Template|
 |-------|-------|
-| Go | `txpool.GetReceiptByTxHash(txHash *string, result *map[string]interface{}) error` |
+| Console | `client.exe getreceiptbytxhash --hash <string> -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"txpool.GetReceiptByTxHash","params":[string],"id":1}` |
 
 ##### Parameters
@@ -649,8 +861,33 @@ This method is used to obtain the receipt contents based on transaction hash.
 
 ##### Example
 ```js
+Type:Console
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetReceiptByTxHash","params":["0x033d3e6d8e01260806ee06e4757708b54aca6b2727a8134a06071655388f8ce0"],"id":1}' url
+.\client.exe getreceiptbytxhash --hash 0xee50a7800c737874fd743844eed0330ba6a2f8521c9093432ecd200da1ed684e
+
+// Result
+{
+    "contract": "0x",
+    "poststate": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "result": "0x",
+    "txhash": "0xee50a7800c737874fd743844eed0330ba6a2f8521c9093432ecd200da1ed684e"
+}
+
+Type:RPC
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetReceiptByTxHash","params":["0xee50a7800c737874fd743844eed0330ba6a2f8521c9093432ecd200da1ed684e"],"id":1}' url
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "contract": "0x",
+        "poststate": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "result": "0x",
+        "txhash": "0xee50a7800c737874fd743844eed0330ba6a2f8521c9093432ecd200da1ed684e"
+    }
+}
 ```
 
 ***
@@ -666,7 +903,7 @@ This method returns synchronization information.
 
 | Type | Template|
 |-------|-------|
-| Go | `download.GetStatus(input interface{}, info *SyncInfo) error` |
+| Console | `client.exe getdownloadstatus -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"download.GetStatus","params":[],"id":2}` |
 
 ##### Parameters
@@ -683,19 +920,33 @@ none
 
 ##### Example
 ```js
+Type:Console
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetStatus","params":[],"id":1}' url
+.\client.exe getdownloadstatus
+
+// Result
+{
+    "amount": 0,
+    "downloaded": 0,
+    "duration": "",
+    "startNum": 0,
+    "status": "NotSyncing"
+}
+
+Type:RPC
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"download.GetStatus","params":[],"id":1}' url
 
 // Result
 {
     "jsonrpc": "2.0",
-    "id": 2,
+    "id": 1,
     "result": {
-        "Status": "NotSyncing",
-        "Duration": "",
-        "StartNum": 0,
-        "Amount": 0,
-        "Downloaded": 0
+        "amount": 0,
+        "downloaded": 0,
+        "duration": "",
+        "startNum": 0,
+        "status": "NotSyncing"
     }
 }
 ```
@@ -712,7 +963,6 @@ This method returns the peer node information.
 
 | Type | Template|
 |-------|-------|
-| Go | `network.GetPeersInfo(input interface{}, result *[]p2p.PeerInfo) error` |
 | Console | `client.exe getpeersinfo -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"network.GetPeersInfo","params":[],"id":2}` |
 
@@ -734,31 +984,60 @@ none
 
 ##### Example
 ```js
+Type:Console
+// Request
+.\client.exe getpeersinfo
+
+// Result
+[
+    {
+        "caps": [
+            "seele/1"
+        ],
+        "id": "0x0ea2a45ab5a909c309439b0e004c61b7b2a3e831",
+        "network": {
+            "localAddress": "127.0.0.1:39007",
+            "remoteAddress": "127.0.0.1:61137"
+        },
+        "protocols": {
+            "seele": {
+                "difficulty": 8000000,
+                "head": "5ac094fbbb5649b0087dec672820188f3da9f930500c8abe3f782be0416b0a2b",
+                "version": 1
+            }
+        },
+        "shard": 2
+    }
+]
+
+Type:RPC
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"network.GetPeersInfo","params":[],"id":2}' url
 
 // Result
 {
-	"jsonrpc": "2.0",
-	"id": 2,
-	"result": [{
-		"id": "1",
-		"caps": [
-			"1/seele",
-			"2/seele"
-		],
-		"network": {
-			"localAddress": "127.0.0.1:55307",
-			"remoteAddress": "127.0.0.1:55308"
-		},
-		"protocols": {
-			"seele node1": {
-				"version": 1,
-				"difficulty": 18000000,
-				"head": "0x0000005680a306b27f58d52fd17b644e6749a70166cbf041cac70aa66de51948"
-			}
-		}
-	}]
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": [
+        {
+            "id": "0x0ea2a45ab5a909c309439b0e004c61b7b2a3e831",
+            "caps": [
+                "seele/1"
+            ],
+            "network": {
+                "localAddress": "127.0.0.1:39007",
+                "remoteAddress": "127.0.0.1:61137"
+            },
+            "protocols": {
+                "seele": {
+                    "version": 1,
+                    "difficulty": 8000000,
+                    "head": "5ac094fbbb5649b0087dec672820188f3da9f930500c8abe3f782be0416b0a2b"
+                }
+            },
+            "shard": 2
+        }
+    ]
 }
 ```
 ***
@@ -769,7 +1048,6 @@ This method returns the peer node quantity.
 
 | Type | Template|
 |-------|-------|
-| Go | `network.GetPeerCount(input interface{}, result *int) error` |
 | Console | `client.exe getpeercount -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"network.GetPeerCount","params":[],"id":2}` |
 
@@ -783,6 +1061,14 @@ none
 
 ##### Example
 ```js
+Type:Console
+// Request
+.\client.exe getpeercount
+
+// Result
+1
+
+Type:RPC
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"network.GetPeerCount","params":[],"id":2}' url
 
@@ -790,7 +1076,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"network.GetPeerCount","params":[
 {
     "jsonrpc": "2.0",
     "id": 2,
-    "result": 0
+    "result": 1
 }
 ```
 ***
@@ -801,7 +1087,6 @@ This method returns the network version.
 
 | Type | Template|
 |-------|-------|
-| Go | `network.GetNetworkVersion(input interface{}, result *uint64) error` |
 | Console | `client.exe getnetworkversion -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"network.GetNetworkVersion","params":[],"id":2}` |
 
@@ -815,6 +1100,14 @@ none
 
 ##### Example
 ```js
+Type:Console
+// Request
+.\client.exe getnetworkversion
+
+// Result
+1
+
+Type:RPC
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"network.GetNetworkVersion","params":[],"id":2}' url
 
@@ -833,7 +1126,6 @@ This method returns the protocol version.
 
 | Type | Template|
 |-------|-------|
-| Go | `network.GetProtocolVersion(input interface{}, result *uint) error` |
 | Console | `client.exe getprotocolversion -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"network.GetProtocolVersion","params":[],"id":2}` |
 
@@ -847,6 +1139,14 @@ none
 
 ##### Example
 ```js
+Type:Console
+// Request
+.\client.exe getprotocolversion
+
+// Result
+1
+
+Type:RPC
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"network.GetProtocolVersion","params":[],"id":2}' url
 
@@ -868,7 +1168,6 @@ This method starts the miner based on number of threads input.
 
 | Type | Template|
 |-------|-------|
-| Go | `miner.Start(threads *int, result *string) error` |
 | Console | `client.exe miner --start -t <miner threads num> -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"miner.Start","params":[int],"id":2}` |
 
@@ -882,6 +1181,14 @@ none
 
 ##### Example
 ```js
+Type:Console
+// Request
+.\client.exe miner --start -t 2
+
+// Result
+miner start succeed
+
+Type:RPC
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"miner.Start","params":[2],"id":2}' url
 
@@ -900,7 +1207,6 @@ This method stops the miner.
 
 | Type | Template|
 |-------|-------|
-| Go | `miner.Stop(input *string, result *string) error` |
 | Console | `client.exe miner --stop -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"miner.Stop","params":[],"id":2}` |
 
@@ -914,6 +1220,14 @@ none
 
 ##### Example
 ```js
+Type:Console
+// Request
+.\client.exe miner --stop
+
+// Result
+miner stop succeed
+
+Tyle:RPC
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"miner.Stop","params":[],"id":2}' url
 
@@ -932,7 +1246,6 @@ This method is used to obtain the hashrate of miner consensus.
 
 | Type | Template|
 |-------|-------|
-| Go | `miner.Hashrate(input *string, hashrate *uint64) error` |
 | Console | `client.exe miner --gethashrate -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"miner.Hashrate","params":[],"id":2}` |
 
@@ -946,6 +1259,14 @@ none
 
 ##### Example
 ```js
+Type:Console
+// Request
+.\client.exe miner --gethashrate
+
+// Result
+miner hashrate is: 641703
+
+Type:RPC
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"miner.Hashrate","params":[],"id":2}' url
 
@@ -954,6 +1275,161 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"miner.Hashrate","params":[],"id"
     "jsonrpc": "2.0",
     "id": 2,
     "result": 406310
+}
+```
+
+
+#### GetCoinbase
+
+This method is used to obtain the coinbase of miner consensus.
+
+| Type | Template|
+|-------|-------|
+| Console | `client.exe getcoinbase -a <rpc address>` |
+| RPC | `{"jsonrpc":"2.0","method":"miner.GetCoinbase","params":[],"id":2}` |
+
+##### Parameters
+
+none
+
+##### Returns
+
+- `result`:`string` - coinbase
+
+##### Example
+```js
+Type:Console
+// Request
+.\client.exe miner --getcoinbase
+
+// Result
+"0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"
+
+Type:RPC
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"miner.GetCoinbase","params":[],"id":2}' url
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"
+}
+```
+
+
+#### GetThreads
+
+This method is used to obtain the threads of miner consensus.
+
+| Type | Template|
+|-------|-------|
+| Console | `client.exe getminerthreads -a <rpc address>` |
+| RPC | `{"jsonrpc":"2.0","method":"miner.GetThreads","params":[],"id":2}` |
+
+##### Parameters
+
+none
+
+##### Returns
+
+- `result`:`int` - threads
+
+##### Example
+```js
+Type:Console
+// Request
+.\client.exe miner --getminerthreads
+
+// Result
+2
+
+Type:RPC
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"miner.GetThreads","params":[],"id":2}' url
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": 2
+}
+```
+***
+
+#### SetCoinbase
+
+This method is used to set coin base
+
+| Type | Template|
+|-------|-------|
+| Console | `client.exe setcoinbase -c "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21" -a <rpc address>` |
+| RPC | `{"jsonrpc":"2.0","method":"miner.SetCoinbase","params":["string"],"id":2}` |
+
+##### Parameters
+
+- `coinbase`:`string` coinbase of the miner
+
+##### Returns
+
+- none
+
+##### Example
+```js
+Type:Console
+// Request
+.\client.exe setcoinbase -c "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"
+
+// Result
+succeed to set miner coinbase
+
+Type:RPC
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"miner.setcoinbase","params":["0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"],"id":2}' url
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": null
+}
+```
+***
+#### SetThreads
+
+This method is used to set coin base
+
+| Type | Template|
+|-------|-------|
+| Console | `client.exe setminerthreads -t <int> -a <rpc address>` |
+| RPC | `{"jsonrpc":"2.0","method":"miner.SetThreads","params":[int],"id":2}` |
+
+##### Parameters
+
+- `thread`:`int` threads of the miner
+
+##### Returns
+
+- none
+
+##### Example
+```js
+Type:Console
+// Request
+.\client.exe setminerthreads -t 2
+
+// Result
+succeed to set miner thread number
+
+Type:RPC
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"miner.SetThreads","params":[2],"id":2}' url
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": null
 }
 ```
 ***
@@ -967,7 +1443,6 @@ This method is used to obtain rlp value of block information based on block heig
 
 | Type | Template|
 |-------|-------|
-| Go | `debug.GetBlockRlp(height *int64, result *string) error` |
 | Console | `client.exe getblockrlp --height -1 -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"debug.GetBlockRlp","params":[int64],"id":2}` |
 
@@ -981,6 +1456,15 @@ This method is used to obtain rlp value of block information based on block heig
 
 ##### Example
 ```js
+Type:Console
+// Request
+.\client.exe getblockrlp heigut 1
+
+// Result
+"0xf90131a0000001dad19a48ef0e5d71ea9005298fd333d99e82eb4cf2a13754fc4cb54db0f8afa00000023574f7fc53071d3ea6248dfd14a439c070797c489db06afaea5ad7d290944c10f2cd2159bb432094e3be7e17904c2b4aeb21a0b090559d324b15f0c5ac3d141afcfe89d9a1b5a365908321c451a7ada57b444da0bf573acd9097953c26f3a0a66c8220387ca304f62a945d733a2d099dc871f9cca06f69cf142dc10f626bfb3a3397f2adb5bee6c2868d1a9ea32d8da4d05de173cb8370eec0820185845b331d1e8873dd62f8b938b5ad80f85df85ba0aaeb285ded14751fdbefbcab5d4633b18c4d43551e68daa9ba15ad231d00cd6bf7940000000000000000000000000000000000000000944c10f2cd2159bb432094e3be7e17904c2b4aeb218408f0d1808080845b331d1e80c180"
+block size: 308 byte
+
+Type:RPC
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"debug.GetBlockRlp","params":[-1],"id":2}' url
 
@@ -988,7 +1472,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"debug.GetBlockRlp","params":[-1]
 {
     "jsonrpc": "2.0",
     "id": 2,
-    "result": "0xf901bea0000000a805c1de53aff606e374a7e42231b568076ad6ece170feec84cde1344cf8dba00000018d11370dca433d4af02a30251d7b0c51682d6ba2e844647941235be11db84023ddfb54a488f906cdb9cbd257eac5663a4c74ba25619bb902651602a4491be4ce437907fcc567b31be6746a014931f4670ac116c0010e5beb28b0dce2c6eaada05994e666dcf114041f3568aa0d1a568a62df4d1b3bc72c885388dd1001cca9bea0687b0c6ef2c97e5c06fd78acacc38ffd0a7c4f179a662fcddd731b7dcdb8a134a0d192cafa6ea45d6e57521fc5d18fc837e3f77a2e27ab3a5360fc53c1b7b9657b838afeae81bd845b0d200f885890dc38cf9fcfa580f8bef8bca0a2dfe29f9ab98c022c4ce202e671f089c15520f47f4ff99c0293673c0bb21532f896b84000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b84023ddfb54a488f906cdb9cbd257eac5663a4c74ba25619bb902651602a4491be4ce437907fcc567b31be6746a014931f4670ac116c0010e5beb28b0dce2c6eaad8504a817c80080808815331421444fd2d080c28080"
+    "result": "0xf9012fa00000014b43369148eaa0b4b030bb337cb3c5e3d80a6b4bf4da0729cbb9707bc1f8ada0e31733183a3146570d88b7dd335274b08d7b1771739f2d0382d4c751f364b8b3944c10f2cd2159bb432094e3be7e17904c2b4aeb21a025a65f399885aa83ac0767e3dd862addb44fbcafa5bd8c5595e52e4ffee4f04ba0a54e2ac0bc8be6da9e0a00dcd32361c7893da7c88caa432272374496c545d565a0eb53139585dcbc22fe03e9fc574dc538e1257f44ac80dcad915c5193c59af41b837a120001845b33019e88b7562a6c745070c980f85df85ba0ee50a7800c737874fd743844eed0330ba6a2f8521c9093432ecd200da1ed684ef7940000000000000000000000000000000000000000944c10f2cd2159bb432094e3be7e17904c2b4aeb218408f0d1808080845b33019e80c180"
 }
 ```
 ***
@@ -1013,6 +1497,45 @@ This method is used to print block information in dump format based on block hei
 
 ##### Example
 ```js
+Type:Console
+// Request
+.\client.exe printblock --height -1
+
+// Result
+{
+    "Header": {
+        "CreateTimestamp": 1530076587,
+        "Creator": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21",
+        "Difficulty": 7415612,
+        "ExtraData": null,
+        "Height": 402,
+        "Nonce": 13168111950631305000,
+        "PreviousBlockHash": "0x000001df9632899fe30be024a4a61deaa0be07faf1892f2c34f52da504523a02",
+        "ReceiptHash": "0x47a12382fd8a097b6ca3278bac46f9ca66083146384e472b823b43e5949443ae",
+        "StateHash": "0xcaa7a365daff5dc2bc9e2cd1d2cfc5263ed0b6887f4697313b5ac18cad279d7d",
+        "TxHash": "0x74b6e7a673153fa7492cb45bb356321c27d2824a9d4c04e47e200a87c87ce4bd"
+    },
+    "HeaderHash": "0x0000004103346c4697b6f1d21db674d75f07dd8af046ff0136de3c63524dff5d",
+    "Transactions": [
+        {
+            "Data": {
+                "AccountNonce": 0,
+                "Amount": 150000000,
+                "Fee": 0,
+                "From": "0x0000000000000000000000000000000000000000",
+                "Payload": "",
+                "Timestamp": 1530076587,
+                "To": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"
+            },
+            "Hash": "0x6a0d48d71563ed601d5234f2102e4871ef4aee499efa119205cd29a20ff146af",
+            "Signature": {
+                    "Sig": ""
+            }
+        }
+    ]
+}
+
+Type:RPC
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"debug.PrintBlock","params":[-1],"id":2}' url
 
@@ -1020,7 +1543,38 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"debug.PrintBlock","params":[-1],
 {
     "jsonrpc": "2.0",
     "id": 2,
-    "result": "(*types.Block)(0xc0421e9300)({\n HeaderHash: (common.Hash) (len=32 cap=32) \u0000\u0000\u0000C\u007fh\r\ufffdJ}>\ufffd\ufffd\ufffd\ufffd[=P\ufffd\f\ufffd\u0019\ufffd=\ufffd\ufffd1\u0018\t\u0095\r,\n Header: (*types.BlockHeader)(0xc0433dc200)({\n  PreviousBlockHash: (common.Hash) (len=32 cap=32) \u0000\u0000\u0000\u0016\ufffd\ufffd\u001e\u0001\u0013;\ufffd\ufffd}\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u0018\ufffdat4G\b\ufffd\u001e\u0004٨\ufffd,\n  Creator: (common.Address) (len=64 cap=64) {\n   00000000  23 dd fb 54 a4 88 f9 06  cd b9 cb d2 57 ea c5 66  |#..T........W..f|\n   00000010  3a 4c 74 ba 25 61 9b b9  02 65 16 02 a4 49 1b e4  |:Lt.%a...e...I..|\n   00000020  ce 43 79 07 fc c5 67 b3  1b e6 74 6a 01 49 31 f4  |.Cy...g...tj.I1.|\n   00000030  67 0a c1 16 c0 01 0e 5b  eb 28 b0 dc e2 c6 ea ad  |g......[.(......|\n  },\n  StateHash: (common.Hash) (len=32 cap=32) f\ufffdrw\\\ufffd0\ufffdS\ufffd)\ufffdm\t\ufffd\u0012\ufffdٸ\u0019\ufffd\ufffd\ufffd\ufffd\ufffd\u0004\u0011\ufffdֈ\ufffd\ufffd,\n  TxHash: (common.Hash) (len=32 cap=32) \n\ufffd\ufffd\u000b\ufffd\ufffd\ufffd\ufffd~w<b\u0018G\ufffd\u0015K\ufffdc\u0014\ufffd\u001e\ufffd\ufffdp\n\ufffd<޸\ufffdR,\n  ReceiptHash: (common.Hash) (len=32 cap=32) \n2\ufffd\ufffd\ufffd3\ufffd\ufffdP\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdn5\ufffd-\ufffd\u0012\ufffdM\ufffd\ufffd\\Qv\ufffd\u0010c%,\n  Difficulty: (*big.Int)(0xc0432a6180)(9060305),\n  Height: (uint64) 198,\n  CreateTimestamp: (*big.Int)(0xc0432a61a0)(1527587059),\n  Nonce: (uint64) 5489711655080887264,\n  ExtraData: ([]uint8) <nil>\n }),\n Transactions: ([]*types.Transaction) (len=1 cap=1) {\n  (*types.Transaction)(0xc0434ec210)({\n   Hash: (common.Hash) (len=32 cap=32) 0\u0003x4\ufffd\ufffd\bd\u0001\ny˓\ufffd\ufffdM\ufffd\ufffda\ufffdi\ufffd~u\ufffdzO]\ufffd>\u0005\ufffd,\n   Data: (*types.TransactionData)(0xc04219a300)({\n    From: (common.Address) (len=64 cap=64) {\n     00000000  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|\n     00000010  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|\n     00000020  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|\n     00000030  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|\n    },\n    To: (*common.Address)(0xc04200a280)((len=64 cap=64) {\n     00000000  23 dd fb 54 a4 88 f9 06  cd b9 cb d2 57 ea c5 66  |#..T........W..f|\n     00000010  3a 4c 74 ba 25 61 9b b9  02 65 16 02 a4 49 1b e4  |:Lt.%a...e...I..|\n     00000020  ce 43 79 07 fc c5 67 b3  1b e6 74 6a 01 49 31 f4  |.Cy...g...tj.I1.|\n     00000030  67 0a c1 16 c0 01 0e 5b  eb 28 b0 dc e2 c6 ea ad  |g......[.(......|\n    }),\n    Amount: (*big.Int)(0xc04245c660)(20000000000),\n    AccountNonce: (uint64) 0,\n    Fee: (*big.Int)(0xc04245c680)(0),\n    Timestamp: (uint64) 1527587059938658300,\n    Payload: ([]uint8) {\n    }\n   }),\n   Signature: (*crypto.Signature)(0xc042182260)({\n    R: (*big.Int)(<nil>),\n    S: (*big.Int)(<nil>)\n   })\n  })\n }\n})\n"
+    "result": {
+        "HeaderHash": "0x0000005caf32077dff28f174babd29b69959179aa6e41b9520acc26d025b55cf",
+        "Header": {
+            "PreviousBlockHash": "0x0000010c44b787b748146b72244106624648380c86cd9260810342e13dffab53",
+            "Creator": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21",
+            "StateHash": "0x187cef2e05a513027a1f28a607900e8b1e967071cb3c278def8a4a409aa12933",
+            "TxHash": "0xd89a57c23a17356beba342e682822c792ba886f5960b77a971974f9d0d189260",
+            "ReceiptHash": "0x095d6abc9238e0378b55feae3bc6001b6b45fc89fd36cdab57e2369c04241214",
+            "Difficulty": 7448251,
+            "Height": 417,
+            "CreateTimestamp": 1530076705,
+            "Nonce": 17984735537552168760,
+            "ExtraData": null
+        },
+        "Transactions": [
+            {
+                "Hash": "0xecccd49cc4a118751c9b90a38e7ca97068f21a55feac8d37a69e97ae1fde8626",
+                "Data": {
+                    "From": "0x0000000000000000000000000000000000000000",
+                    "To": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21",
+                    "Amount": 150000000,
+                    "AccountNonce": 0,
+                    "Fee": 0,
+                    "Timestamp": 1530076705,
+                    "Payload": ""
+                },
+                "Signature": {
+                    "Sig": ""
+                }
+            }
+        ]
+    }
 }
 ```
 ***
@@ -1031,7 +1585,6 @@ This method is used to obtain the transaction pool content.
 
 | Type | Template|
 |-------|-------|
-| Go | `debug.GetTxPoolContent(input interface{}, result *map[string][]map[string]interface{}) error` |
 | Console | `client.exe gettxpoolcontent -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"debug.GetTxPoolContent","params":[],"id":2}` |
 
@@ -1052,6 +1605,7 @@ none
 
 ##### Example
 ```js
+Type:RPC
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"debug.GetTxPoolContent","params":[],"id":2}' url
 
@@ -1083,7 +1637,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"debug.GetTxPoolContent","params"
     }
 }
 ```
-***
+
 
 #### GetTxPoolTxCount
 
@@ -1091,7 +1645,6 @@ This method is used to obtain the number of transactions of transaction pool.
 
 | Type | Template|
 |-------|-------|
-| Go | `debug.GetTxPoolTxCount(input interface{}, result *uint64) error` |
 | Console | `client.exe gettxpooltxcount -a <rpc address>` |
 | RPC | `{"jsonrpc":"2.0","method":"debug.GetTxPoolTxCount","params":[],"id":2}` |
 
@@ -1105,6 +1658,7 @@ none
 
 ##### Example
 ```js
+Type:RPC
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"debug.GetTxPoolTxCount","params":[],"id":2}' url
 
@@ -1114,4 +1668,89 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"debug.GetTxPoolTxCount","params"
     "id": 2,
     "result": 0
 }
+```
+
+
+
+#### Key
+
+This method is used to generate a key pair and print them with hex values.
+
+| Type | Template|
+|-------|-------|
+| Console | `client.exe key --shard 1 -a <rpc address>` |
+
+##### Parameters
+
+- `shard`:`uint` shard number
+
+##### Returns
+
+- `public key`:`string` - public key
+- `private key`:`string` - private key
+
+##### Example
+```js
+Type:Console
+// Request
+.\client.exe key
+
+// Result
+public key:  0xf66b94477311556da1767e267e0a5782045eea61
+private key: 0x52117b49022b246ee3921a7ff6771df065594a0dde555e40d8ce940a3ecfb654
+```
+
+#### Sign
+
+This method is used to sign the data with your private key.
+
+| Type | Template|
+|-------|-------|
+| Console | `client.exe sign -m 0 -t 0x<public address> -fee 0 -k privatekey -a <rpc address>` |
+
+##### Parameters
+
+- `amount`:`string` the amount of the transferred coins
+- `fee`:`struct` transaction fee
+- `key`:`string`  private key
+- `payload`:`string` transaction payload
+- `to`:`string` public address of the receiver
+
+##### Returns
+
+- `Hash`:`string` transaction hash
+- `Data`:`struct` transaction data
+- `From`:`string`  transaction provider
+- `To`:`string` transaction receiver
+- `Amount`:`string` public address of the receiver
+- `AccountNonce`:`unit64`  account nonce
+- `Fee`:`string` transaction fee
+- `Timestamp`:`string` transaction timestamp
+- `Payload`:`string` transaction payload
+- `Signature`:`string` transaction signature
+- `Sig`:`string` transaction sig
+
+##### Example
+```js
+Type:Console
+// Request
+.\client.exe sign -m 0 -t 0xcb20a956d6391b3389a1f4876f7dc7b805c4c561 --fee 0 -k 0x244942d66ea82f3dc998848c1be563809ed63f156d5a2d36e2aeabf8bc935067
+
+// Result
+got the sender account 0xcb20a956d6391b3389a1f4876f7dc7b805c4c561 nonce: 0
+out: {
+        "Hash": "0xc207490b23c43a4be37e7440260835b1f63b6726a8ab6e18fa70ae840252df0b",
+        "Data": {
+            "From": "0xcb20a956d6391b3389a1f4876f7dc7b805c4c561",
+            "To": "0xcb20a956d6391b3389a1f4876f7dc7b805c4c561",
+            "Amount": 0,
+            "AccountNonce": 0,
+            "Fee": 0,
+            "Timestamp": 0,
+            "Payload": null
+        },
+        "Signature": {
+            "Sig": "SZaxYZynP9zksK2ZJ3FR3qUvnpVtC32aH8xL+VyCB2Iej3dfkez/Cn/aRRHlvIVCNRcFvoc+5RibpPU83MdcAQE="
+        }
+    }
 ```
