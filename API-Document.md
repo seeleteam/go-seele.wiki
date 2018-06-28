@@ -1,10 +1,10 @@
 # JSON RPC API
 JSON is a lightweight data exchange format. It can represent numbers, strings, ordered value sequences and key-value pairs.
 
-JSON-RPC is a stateless, lightweight Remote Procedure Call(RPC) protocol. It defines several data structures and relevant rules to handle them. JSON-RON is transmission-agnostic, because it can be used in situations like process, socket, HTTP or different message transmission environment. It uses JSON(RFC 4627) as data format.
+JSON-RPC is a stateless, lightweight Remote Procedure Call(RPC) protocol. It defines several data structures and the relevant rules to handle them. JSON-RPC is transmission-agnostic, because it can be used in situations like process, socket, HTTP or different message transmission environment. It uses JSON(RFC 4627) as data format.
 
 ## JSON-RPC Support
-| Type | Support or Not |
+| Type | Supported? |
 |-------|:------------:|
 | JSON-RPC 1.0 | &#x2713; |
 | JSON-RPC 2.0 | &#x2713; |
@@ -22,7 +22,7 @@ Default port:
 | Go | websocket |http://localhost:8080 |
 
 ## JSON-RPC Example
-Currently three measures are supported to access: directly call methods in go, client access and HTTP access.
+Currently three measures are supported for access: directly calling methods in go, client access, and HTTP access.
 
 - Client call
 ```bash
@@ -38,7 +38,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetInfo","params":[],"id":
 ```
 
 ## JSON-RPC List
-At present, there are several RPCs with different namespaces：
+Currently, there are several RPCs with different namespaces：
 - `seele`:node data manipulation and procurement / acquisition
 - `txpool`:transaction pool management
 - `download`:block synchronization processing
@@ -110,7 +110,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetInfo","params":[],"id":
 
 #### GetBalance
 
-This method returns the account balance. If it is null then node address balance is returned.
+This method returns the account balance. If it is null, the node address balance is returned.
 
 | Type | Template|
 |-------|-------|
@@ -151,7 +151,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetBalance","params":["0x4
 
 #### SaveKey
 
-This method save the private key.
+This method saves the private key.
 
 | Type | Template|
 |-------|-------|
@@ -178,7 +178,7 @@ client.exe savekey -k 0x52117b49022b246ee3921a7ff6771df065594a0dde555e40d8ce940a
 
 #### AddTx
 
-This method submits a transaction to node.
+This method submits a transaction to the node.
 
 | Type | Template|
 |-------|-------|
@@ -324,7 +324,7 @@ This method is used to obtain the block content based on block height.
 
 - `request`:`GetBlockByHeightRequest` - parameter struct
 - `height`:`GetBlockByHeightRequest.Height` - block height
-- `fulltx`:`GetBlockByHeightRequest.FullTx` - whether to inquire detailed transaction information 
+- `fulltx`:`GetBlockByHeightRequest.FullTx` - whether to include detailed transaction information 
 
 ##### Returns
 
@@ -428,7 +428,7 @@ This method is used to obtain the block content based on block hash.
 
 - `request`:`GetBlockByHashRequest` - parameter struct
 - `hash`:`GetBlockByHashRequest.HashHex` - block hash
-- `fulltx`:`GetBlockByHashRequest.FullTx` - whether to inquire detailed transaction information
+- `fulltx`:`GetBlockByHashRequest.FullTx` - whether to include detailed transaction information
 
 ##### Returns
 
@@ -525,7 +525,7 @@ RPC collection provided for internal use for transaction pool inquiry manipulati
 
 #### GetBlockTransactionCountByHeight
 
-This method is used to obtain the number of transactions in transaction pool based on block height.
+This method is used to obtain the number of transactions in the transaction pool based on block height.
 
 | Type | Template|
 |-------|-------|
@@ -564,7 +564,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetBlockTransactionCountB
 
 #### GetBlockTransactionCountByHash
 
-This method is used to obtain the number of transactions in transaction pool based on block hash.
+This method is used to obtain the number of transactions in the transaction pool based on block hash.
 
 | Type | Template|
 |-------|-------|
@@ -577,7 +577,7 @@ This method is used to obtain the number of transactions in transaction pool bas
 
 ##### Returns
 
-- `result`:`int` - number of transaction
+- `result`:`int` - number of transactions
 
 ##### Example
 ```js
@@ -893,7 +893,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool.GetReceiptByTxHash","para
 ***
 
 ### download
-RPC collection provided for internal use for inquiry of blockchain node synchronization state.
+RPC collection provided for internal inquiry of blockchain node synchronization state.
 
 ***
 
@@ -953,7 +953,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"download.GetStatus","params":[],
 ***
 
 ### network
-RPC collection provided for internal use for inquiry of network node information.
+RPC collection provided for internal inquiry of network node information.
 
 ***
 
@@ -1044,7 +1044,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"network.GetPeersInfo","params":[
 
 #### GetPeerCount
 
-This method returns the peer node quantity.
+This method returns number of peer nodes.
 
 | Type | Template|
 |-------|-------|
@@ -1159,12 +1159,12 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"network.GetProtocolVersion","par
 ```
 ***
 ### miner
-RPC collection provided for internal use for inquiry of miner information.
+RPC collection provided for internal inquiry of miner information.
 ***
 
 #### Start
 
-This method starts the miner based on number of threads input.
+This method starts the miner with an input number of threads.
 
 | Type | Template|
 |-------|-------|
@@ -1359,7 +1359,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"miner.GetThreads","params":[],"i
 
 #### SetCoinbase
 
-This method is used to set coin base
+This method is used to set the coinbase
 
 | Type | Template|
 |-------|-------|
@@ -1397,7 +1397,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"miner.setcoinbase","params":["0x
 ***
 #### SetThreads
 
-This method is used to set coin base
+This method is used to set the number of threads
 
 | Type | Template|
 |-------|-------|
@@ -1434,12 +1434,12 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"miner.SetThreads","params":[2],"
 ```
 ***
 ### debug
-RPC collection provided for internal use for debugging.
+RPC collection provided for internal debugging.
 ***
 
 #### GetBlockRlp
 
-This method is used to obtain rlp value of block information based on block height.
+This method is used to obtain the rlp value of block information based on block height.
 
 | Type | Template|
 |-------|-------|
@@ -1641,7 +1641,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"debug.GetTxPoolContent","params"
 
 #### GetTxPoolTxCount
 
-This method is used to obtain the number of transactions of transaction pool.
+This method is used to obtain the number of transactions in the transaction pool.
 
 | Type | Template|
 |-------|-------|
@@ -1654,7 +1654,7 @@ none
 
 ##### Returns
 
-- `result`:`uint64` - number of transaction
+- `result`:`uint64` - number of transactions
 
 ##### Example
 ```js
@@ -1702,7 +1702,7 @@ private key: 0x52117b49022b246ee3921a7ff6771df065594a0dde555e40d8ce940a3ecfb654
 
 #### Sign
 
-This method is used to sign the data with your private key.
+This method is used to sign data with your private key.
 
 | Type | Template|
 |-------|-------|
