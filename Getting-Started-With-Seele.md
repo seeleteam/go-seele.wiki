@@ -1,8 +1,8 @@
 ## Setting Up a Node
 
 - Preparations: 
-  - Install go v1.7 or higher and the [C compiler](https://gcc.gnu.org/). 
-  - Clone go-seele repository to the src\github.com folder in the [GOPATH](https://github.com/golang/go/wiki/SettingGOPATH) directory.
+  - Install Go v1.7 or higher and the [C compiler](https://gcc.gnu.org/). 
+  - Clone the go-seele repository to the src\github.com folder in the [GOPATH](https://github.com/golang/go/wiki/SettingGOPATH) directory.
   - In seeleteam\go-seele\cmd\node, run: go build; if you are running this for the first time a node executable object will appear. 
 - Running a Node: 
   - On Windows:
