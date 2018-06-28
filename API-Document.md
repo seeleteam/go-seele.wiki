@@ -56,6 +56,7 @@ Currently, there are several RPCs with different namespaces：
 | [GetBlockByHeight](#getblockbyheight) | [GetPendingTransactions](#getpendingtransactions) |  |  | [SetCoinbase](#setcoinbase) | [Sign](#sign) |
 | [GetBlockByHash](#getblockbyhash) | [GetReceiptByTxHash](#getreceiptbytxhash) |  |  | [SetThreads](#setthreads) |  |
 | [SaveKey](#savekey) |  |  |  |  |  |
+| [GetAccountShardNum](#getaccountshardnum) |  |  |  |  |  |
 ### seele
 RPC collection provided for public for blockchain node and transaction manipulation.
 
@@ -108,6 +109,33 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetInfo","params":[],"id":
 ```
 ***
 
+#### GetAccountShardNum
+The method is used to get account shard number with specified account.
+
+| Type | Template|
+|-------|-------|
+| Console | `client.exe getaccountshardnum --account <string> -a <rpc address>` <br>`client.exe getaccountshardnum --privatekey <string> -a <rpc address>` |
+
+##### Parameters
+
+- `account`:`string` - account
+- `privatekey`:`string` - private key
+
+##### Returns
+
+- `shard number`:`int` - shard number
+
+##### Example
+```js
+Type:Console
+// Request
+client.exe getaccountshardnum --privatekey 0xf65e40c6809643b25ce4df33153da2f3338876f181f83d2281c6ac4a987b1479
+
+// Result
+shard number: 1
+
+```
+***
 #### GetBalance
 
 This method returns the account balance. If it is null, the node address balance is returned.
