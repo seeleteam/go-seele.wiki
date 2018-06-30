@@ -269,16 +269,17 @@ make
 ### 2）Modify scan-api Service Configurations
 #### seele_syncer Configurations：
 <a name="seele_syncer">
-{
-	"RpcURL": "0.0.0.0:55026",
-	"WriteLog": true,
-	"LogLevel": "debug",
-	"LogFile": "seele-syncer.log",
-	"DataBaseConnUrl":"127.0.0.1:27017",
-	"DataBaseName":"seele",
-	"SyncInterval":3,
-	"ShardNumber": 2
-}
+
+	{
+		"RpcURL": "0.0.0.0:55026",
+		"WriteLog": true,
+		"LogLevel": "debug",
+		"LogFile": "seele-syncer.log",
+		"DataBaseConnUrl":"127.0.0.1:27017",
+		"DataBaseName":"seele",
+		"SyncInterval":3,
+		"ShardNumber": 2
+	}
 </a>
 <table>  <tbody>
 <tr>
@@ -323,15 +324,16 @@ make
 
 #### scan_server Configurations：
 <a name="scan_server">
-{
-	"GinMode":"debug",
-	"Addr": ":8888", 
-	"WriteLog": true,
-	"LogLevel": "debug",
-	"LogFile": "scan-api.log",
-	"DataBaseConnUrl":"127.0.0.1:27017",
-	"DataBaseName":"seele",
-}
+
+	{
+		"GinMode":"debug",
+		"Addr": ":8888", 
+		"WriteLog": true,
+		"LogLevel": "debug",
+		"LogFile": "scan-api.log",
+		"DataBaseConnUrl":"127.0.0.1:27017",
+		"DataBaseName":"seele"
+	}
 </a>
 <table> <tbody>
 <tr>
@@ -382,7 +384,6 @@ make
 		"DataBaseName":"seele",
 		"ShardCount":20
 	}
-
 </a>
 <table> <tbody>
 <tr>
@@ -625,7 +626,8 @@ const API_URL = 'http://localhost:61001' // dashboard-api server url
 ```
 Modifify the file：`package.json`
 ``` bash
-  "scripts": {
+"scripts": 
+{
   "analyze": "cross-env PORT=8000 ANALYZE=1 BABELRC=1 umi build", // dashboard-port: PORT=8000
   "start": "cross-env PORT=8000 BABELRC=1 COMPILE_ON_DEMAND=none BROWSER=none HOST=0.0.0.0 umi dev", // dashboard-port: PORT=8000
   "lint": "eslint --fix --ext .js src",
