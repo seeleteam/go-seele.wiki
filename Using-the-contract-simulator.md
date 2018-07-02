@@ -1,4 +1,4 @@
-* We recommend that you should prepare a solc compiler before using the contract simulator.
+* We recommend that you should prepare a [solc compiler](https://solidity.readthedocs.io/en/develop/installing-solidity.html)  before using the contract simulator.
 * If you do not want to prepare the solc compiler, it is necessary to prepare a Remix [online](http://remix.ethereum.org/) environment or Remix local browser.
 
 # Example
