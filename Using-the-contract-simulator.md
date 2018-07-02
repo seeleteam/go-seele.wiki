@@ -130,7 +130,7 @@ Copy the content in the Input field
 ```
 0x60fe47b10000000000000000000000000000000000000000000000000000000000000015
 ```
-Then switch back to the contract simulator to execute the contract
+Then switch back to the contract simulator to execute the contract.
 ```
 // Request
 vm call -c 0x7729861639f2a54efa89b0e4095303bb464b0012 -i 0x60fe47b10000000000000000000000000000000000000000000000000000000000000015
@@ -138,7 +138,7 @@ vm call -c 0x7729861639f2a54efa89b0e4095303bb464b0012 -i 0x60fe47b10000000000000
 // Response
 Succeed to call contract!
 ```
-The string Succeed to call contract! Indicates function call successful. 
+The string "Succeed to call contract!" indicates function call successful. 
 ### 6. Test get Function
 Similar to set function, click on the get button.
 ![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/10.png)
