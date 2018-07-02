@@ -17,9 +17,9 @@ Default port:
 
 | Client | Type | Address |
 |-------|-------|:------------|
-| Go | jsonrpc-2.0 |http://localhost:55027 |
-| Go | http |http://localhost:65027 |
-| Go | websocket |http://localhost:8080 |
+| Go | jsonrpc-2.0 |http://localhost:8027 |
+| Go | http |http://localhost:8037 |
+| Go | websocket |http://localhost:8047 |
 
 ## JSON-RPC Example
 Currently three measures are supported for access: directly calling methods in go, client access, and HTTP access.
@@ -27,14 +27,14 @@ Currently three measures are supported for access: directly calling methods in g
 - Client call
 ```bash
 //On Windows:
-.\client.exe getinfo -a 127.0.0.1:55027
+.\client.exe getinfo -a 127.0.0.1:8027
 
 //On Linux & Mac:
-./client getinfo -a 127.0.0.1:55027
+./client getinfo -a 127.0.0.1:8027
 ```
 - RPC call
 ```bash
-curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetInfo","params":[],"id":1}' localhost:65027
+curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetInfo","params":[],"id":1}' localhost:8037
 ```
 
 ## JSON-RPC List
