@@ -86,7 +86,7 @@ contract SimpleStorage {
     }
 }
 ```
-And copy the smart contract source codes to the text area.
+And copy the smart contract source code to the text area.
 ![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/1.png)
 Click the Start to compile on the right to start compile.
 ![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/2.png)
