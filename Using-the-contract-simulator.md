@@ -20,9 +20,11 @@ pragma solidity ^0.4.0;
 
 contract SimpleStorage {
     uint storedData;
+    
     function set(uint x) {
         storedData=x;
     }
+
     function get() constant returns(uint) {
         return storedData;
     }
@@ -69,14 +71,16 @@ Remix-IDE is a browser based IDE for solidity development, you could use the onl
 The following demonstration is done using the online version.
 ### 2. Compile Contract
 Prepare the smart contract source codes: 
-```solidity
+```solidity 
 pragma solidity ^0.4.0;
 
 contract SimpleStorage {
     uint storedData;
+    
     function set(uint x) {
         storedData=x;
     }
+
     function get() constant returns(uint) {
         return storedData;
     }
