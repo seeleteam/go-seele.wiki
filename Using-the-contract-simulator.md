@@ -70,7 +70,7 @@ Remix-IDE is a browser based IDE for solidity development, you could use the onl
  
 The following demonstration is done using the online version.
 ### 2. Compile Contract
-Prepare the smart contract source codes: 
+Prepare the smart contract source code: 
 ```solidity 
 pragma solidity ^0.4.0;
 
