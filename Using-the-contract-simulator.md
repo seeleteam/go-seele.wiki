@@ -161,4 +161,4 @@ Result (raw): [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 21]
 Result (hex): 0x0000000000000000000000000000000000000000000000000000000000000015
 Result (big): 21
 ```
-When the string Succeed to call contract! Is shown and the result is 21, then the function is running correctly!
+When the string "Succeed to call contract!" is shown and the result is 21, then the function is running correctly!
