@@ -14,7 +14,7 @@ Copy the solc compiler to this path, and copy the solidity file in it too.
 
 ## A simple smart contract example
 ### Smart contract source code: 
-Simple_Storage.sol:
+SimpleStorage.sol:
 ```solidity 
 pragma solidity ^0.4.0;
 
