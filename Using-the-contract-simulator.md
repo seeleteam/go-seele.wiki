@@ -65,7 +65,7 @@ Result (big): 21
 ```
 
 ## A simple smart contract example that relies on Remix
-### 1. PreparingRemix
+### 1. Preparing Remix
 Remix-IDE is a browser based IDE for solidity development, you could use the online version at http://remix.ethereum.org/, or download it from https://github.com/ethereum/remix-ide to install locally.
  
 The following demonstration is done using the online version.
