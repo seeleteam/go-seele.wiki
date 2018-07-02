@@ -122,7 +122,7 @@ vm create -c 0x608060405234801561001057600080fd5b5060df8061001f6000396000f300608
 Succeed to create contract!
 Contract address: 0x7729861639f2a54efa89b0e4095303bb464b0012
 ```
-Succeed to create contract! Means creation successful, the deployment address might be different from the address above but that will not affect anything.
+The string "Succeed to call contract!" means creation successful, the deployment address might be different from the address above but that will not affect anything.
 ### 5. Test Set Function
 Pick a random number such as 21 for testing.  You could pick any number that you like.  Enter the number at the right side in the Set field.
 ![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/7.png)
