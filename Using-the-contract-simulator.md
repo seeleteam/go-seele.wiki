@@ -150,7 +150,7 @@ If the log shows up in the log field then means the function call is successful.
 ![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/11.png)
 Click on the log line item for detail.
 ![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/12.png)
-Copy the content from the input field
+Copy the content from the input field.
 ```
 0x6d4ce63c
 ```
