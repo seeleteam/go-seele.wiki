@@ -63,9 +63,13 @@ Result (big): 21
 ```
 
 ## A simple smart contract example that relies on Remix
-### Smart contract source code: 
-simpleStorage.sol
-```solidity 
+### 1. PreparingRemix
+Remix-IDE is a browser based IDE for solidity development, you could use the online version at http://remix.ethereum.org/, or download it from https://github.com/ethereum/remix-ide to install locally.
+ 
+The following demonstration is done using the online version.
+### 2. Compile Contract
+Prepare the smart contract source codes: 
+```solidity
 pragma solidity ^0.4.0;
 
 contract SimpleStorage {
@@ -78,16 +82,34 @@ contract SimpleStorage {
     }
 }
 ```
+And copy the smart contract source codes to the text area.
+![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/1.png)
+Click the Start to compile on the right to start compile.
+![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/2.png)
+Ignore the yellow warnings, due to the source code version difference, the compiler will issue warnings.
+### 3. Deploy Contract
+Select Run on the right, as shown in the picture with an arrow point to it.
+![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/3.png)
+Click the Deploy button at the middle section of the page at the right.
 
-### Create the contract in the simulator
+![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/4.png)
 
-Use Remix to compile the solidity file and create the compiled contract and get the Remix details' input.
+After successful deployment as shown in picture.
+![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/5.png)
+Open the log detail section for log deatils, click on [vm] for details.
+![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/6.png)
+Copy the content in the Input section, as below
 
 ```
 0x608060405234801561001057600080fd5b5060df8061001f6000396000f3006080604052600436106049576000357c0100000000000000000000000000000000000000000000000000000000900463ffffffff16806360fe47b114604e5780636d4ce63c146078575b600080fd5b348015605957600080fd5b5060766004803603810190808035906020019092919050505060a0565b005b348015608357600080fd5b50608a60aa565b6040518082815260200191505060405180910390f35b8060008190555050565b600080549050905600a165627a7a723058206fcb4357785ff859d73db0a765f50b1529e2887953c7ccb14034e6ac7c0871670029
 ```
-
-Use the input hex string to create in simulator.
+### 4. Create and deploy contract in contract simulator
+Run the following commands to change into go-seele/cmd/vm directory, then run the command go build.
+```
+cd go-seele/cmd/vm
+go build
+```
+Create and deploy contract using the input hex string acquired from step three.
 ```
 // Request
 vm create -c 0x608060405234801561001057600080fd5b5060df8061001f6000396000f3006080604052600436106049576000357c0100000000000000000000000000000000000000000000000000000000900463ffffffff16806360fe47b114604e5780636d4ce63c146078575b600080fd5b348015605957600080fd5b5060766004803603810190808035906020019092919050505060a0565b005b348015608357600080fd5b50608a60aa565b6040518082815260200191505060405180910390f35b8060008190555050565b600080549050905600a165627a7a723058206fcb4357785ff859d73db0a765f50b1529e2887953c7ccb14034e6ac7c0871670029
@@ -96,15 +118,19 @@ vm create -c 0x608060405234801561001057600080fd5b5060df8061001f6000396000f300608
 Succeed to create contract!
 Contract address: 0x7729861639f2a54efa89b0e4095303bb464b0012
 ```
-
-### Call the contract in simulator
-
-Use Remix to call the contract set function, the number is 21 and get the Remix details' input.
+Succeed to create contract! Means creation successful, the deployment address might be different from the address above but that will not affect anything.
+### 5. Test Set Function
+Pick a random number such as 21 for testing.  You could pick any number that you like.  Enter the number at the right side in the Set field.
+![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/7.png)
+The execution log will show up in the area marked grey.
+![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/8.png)
+Click on this log line item for detail.
+![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/9.png)
+Copy the content in the Input field
 ```
 0x60fe47b10000000000000000000000000000000000000000000000000000000000000015
 ```
-
-Use the create contract returns address and the input hex string to call set(21).
+Then switch back to the contract simulator to execute the contract
 ```
 // Request
 vm call -c 0x7729861639f2a54efa89b0e4095303bb464b0012 -i 0x60fe47b10000000000000000000000000000000000000000000000000000000000000015
@@ -112,13 +138,19 @@ vm call -c 0x7729861639f2a54efa89b0e4095303bb464b0012 -i 0x60fe47b10000000000000
 // Response
 Succeed to call contract!
 ```
-
-Use Remix to call the contract get function and get the Remix details' input.
+The string Succeed to call contract! Indicates function call successful. 
+### 6. Test get Function
+Similar to set function, click on the get button.
+![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/10.png)
+If the log shows up in the log field then means the function call is successful.
+![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/11.png)
+Click on the log line item for detail.
+![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/12.png)
+Copy the content from the input field
 ```
 0x6d4ce63c
 ```
-
-Verify the set function.
+Switch to contract simulator, then call the get function.
 ```
 // Request
 vm call -c 0x7729861639f2a54efa89b0e4095303bb464b0012 -i 0x6d4ce63c
@@ -129,4 +161,4 @@ Result (raw): [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 21]
 Result (hex): 0x0000000000000000000000000000000000000000000000000000000000000015
 Result (big): 21
 ```
-
+When the string Succeed to call contract! Is shown and the result is 21, then the function is running correctly!
