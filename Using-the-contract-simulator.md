@@ -130,7 +130,7 @@ The execution log will show up in the area marked grey.
 ![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/8.png)
 Click on this log line item for detail.
 ![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/9.png)
-Copy the content in the Input field
+Copy the content in the Input field.
 ```
 0x60fe47b10000000000000000000000000000000000000000000000000000000000000015
 ```
