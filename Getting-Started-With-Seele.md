@@ -176,7 +176,7 @@
 - Help:
 <a name="help1">
 
-	To run：`node -h`
+	To run：node -h
 
 	use "node help [<command>]" for detailed usage
 
@@ -215,7 +215,7 @@
 - Help:
 <a name="help">
 
-	To run：`client -h`
+	To run：client -h
 
 	rpc client to interact with node process
 
