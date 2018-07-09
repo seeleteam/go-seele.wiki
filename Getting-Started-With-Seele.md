@@ -7,7 +7,7 @@
 - Running a Node: 
   - On Windows:
     - Running a Singular Node：
-      - In the cmd window, run: `node start -c [.\config\node1.json](#node1)`
+      - In the cmd window, run: `node start -c` [.\config\node1.json](#node1)
       - By default this will start the miner, not metrics. You can add flags -m "stop" to not start the miner, or -t true to [start metrics](#metrics).
     - Running Multiple Nodes：
       - In one cmd window, run: `node start -c .\config\node1.json`
@@ -176,7 +176,7 @@
 - Help:
 <a name="help1">
 
-	To run：node -h
+	To run：`node -h`
 
 	use "node help [<command>]" for detailed usage
 
@@ -215,7 +215,7 @@
 - Help:
 <a name="help">
 
-	To run：client -h
+	To run：`client -h`
 
 	rpc client to interact with node process
 
