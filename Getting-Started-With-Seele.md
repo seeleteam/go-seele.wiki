@@ -3,7 +3,7 @@
 - Preparations: 
   - Install Go v1.7 or higher and the [C compiler](https://gcc.gnu.org/). 
   - Clone the go-seele repository to the src\github.com folder in the [GOPATH](https://github.com/golang/go/wiki/SettingGOPATH) directory.
-  - In seeleteam\go-seele\cmd\node, run: go build; if you are running this for the first time a node executable object will appear. 
+  - In seeleteam\go-seele\cmd\node, run: `go build`; if you are running this for the first time a node executable object will appear. 
 - Running a Node: 
   - On Windows:
     - Running a Singular Node：
@@ -204,13 +204,13 @@
 		
 - Preparations:
   - Install go v1.7 or higher and the C compiler. 
-  - In seeleteam\go-seele\cmd\client, run: go build. If you are running this for the first time, a client executable object will appear.
+  - In seeleteam\go-seele\cmd\client, run: `go build`. If you are running this for the first time, a client executable object will appear.
 
 - Running a Client Node:
   - On Windows:
-    - In the command window, run: client
+    - In the command window, run: `client`
   - On Mac & Linux:
-    - In the command window, run: ./client  
+    - In the command window, run: `./client`  
 
 - Help:
 <a name="help">
@@ -254,6 +254,3 @@
 
 	Use "client [command] --help" for more information about a command.
 </a>
-
-| [中文(简体)](https://github.com/seeleteam/go-seele/wiki/seele%E5%90%AF%E5%8A%A8%E8%AF%B4%E6%98%8E%E6%96%87%E6%A1%A3)
-| [English](https://github.com/seeleteam/go-seele/wiki/Getting-Started-With-Seele)
