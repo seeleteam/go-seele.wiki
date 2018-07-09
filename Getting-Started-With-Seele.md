@@ -7,7 +7,7 @@
 - Running a Node: 
   - On Windows:
     - Running a Singular Node：
-      - In the cmd window, run: `node start -c` [.\config\node1.json](#node1)
+      - In the cmd window, run: `node start -c [.\config\node1.json](#node1)`
       - By default this will start the miner, not metrics. You can add flags -m "stop" to not start the miner, or -t true to [start metrics](#metrics).
     - Running Multiple Nodes：
       - In one cmd window, run: `node start -c .\config\node1.json`
