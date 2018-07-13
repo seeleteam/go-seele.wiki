@@ -57,6 +57,7 @@ Currently, there are several RPCs with different namespaces：
 | [GetBlockByHash](#getblockbyhash) | [GetReceiptByTxHash](#getreceiptbytxhash) |  |  | [SetThreads](#setthreads) |  |
 | [SaveKey](#savekey) |  |  |  |  |  |
 | [GetAccountShardNum](#getaccountshardnum) |  |  |  |  |  |
+| [Call](#call) |  |  |  |  |  |
 ### seele
 RPC collection provided for public for blockchain node and transaction manipulation.
 
@@ -299,43 +300,88 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetAccountNonce","params":
 }
 ```
 ***
+#### GetAccountNonce
 
-#### GetBlockHeight
-
-This method is used to obtain the latest block height.
+This method is used to obtain the nonce of the address.
 
 | Type | Template|
 |-------|-------|
-| Console | `client.exe getblockheight -a <rpc address>` |
-| RPC | `{"jsonrpc":"2.0","method":"seele.GetBlockHeight","params":[],"id":1}` |
+| Console | `client.exe getnonce -a <rpc address> -t 0x<public address>` |
+| RPC | `{"jsonrpc":"2.0","method":"seele.GetAccountNonce","params":[string],"id":1}` |
 
 ##### Parameters
 
-none
+- `account`:`string` - wallet address
 
 ##### Returns
 
-- `result`:`uint64` - latest block height
+- `result`:`uint64` - nonce
 
 ##### Example
 ```js
 Type:Console
 // Request
-client.exe getblockheight
+client.exe getnonce -t 0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21
 
 // Result
-12
+got account: 0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21 nonce: 0
 
 Type:RPC
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetBlockHeight","params":[],"id":1}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetAccountNonce","params":["0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"],"id":1}' url
 
 // Result
 {
     "jsonrpc": "2.0",
     "id": 1,
-    "result": 12
+    "result": 0
 }
+```
+***
+#### Call
+
+This Method is to execute a given transaction on a statedb of a given block height. It does not affect this statedb and blockchain and is useful for executing and retrieve values. However, the height currently does not support optional
+
+| Type | Template|
+|-------|-------|
+| Console | `client.exe call -a <rpc address> -t 0x<public address> -f keyfile --payload 0x<abi bytecode>` |
+| RPC | `{"jsonrpc":"2.0","method":"seele.Call ","params":[CallRequest],"id":1}` |
+
+##### Parameters
+
+- `request`:`CallRequest` - parameter struct
+- `Tx`:`types.Transaction` - transaction struct
+- `Height`:`int64` - block height
+
+##### Returns
+
+- `result`:`string` - transaction result
+- `poststate`:`string` - state trie root hash after transaction execution
+- `txhash`:`string` - transaction hash
+- `contract`:`string` - contract address
+
+##### Example
+```js
+Type:Console
+// Request
+client.exe call --payload 0x6d4ce63c -t 0xce694f74851c4e3eb5deb75ae841fa9b770300d2 -f ./keyfile/shard1-0x0a57a2714e193b7ac50475ce625f2dcfb483d741 
+
+// Result
+succeeded in calling a contract
+{
+        "contract": "0x",
+        "poststate": "0xd542aaf551475a85732710ad75d5a09e0f39437deea96d30da4add9114c58aa0",
+        "result": "0x0000000000000000000000000000000000000000000000000000000000000017",
+        "txhash": "0xeed1286ac36b3172082e92b5d7038aeac2f593be17184c24cf8e731554596fab"
+}
+
+Type:RPC
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"seele.Call","params":[{"Tx":{"Data":{"From":"0x0a57a2714e193b7ac50475ce625f2dcfb483d741","To":"0xce694f74851c4e3eb5deb75ae841fa9b770300d2","Amount":0,"AccountNonce":1,"Fee":0}},"Height":-1}],"id":1}' 127.0.0.1:8037
+
+// Result
+{"jsonrpc":"2.0","id":1,"result":{"contract":"0x","poststate":"0x1daa78785f066d077a67997300dc29f9525aa38600a9577516e87e04f157a580","result":"0x65766d3a20657865637574696f6e207265766572746564","txhash":"0x0000000000000000000000000000000000000000000000000000000000000000"}}
+
 ```
 ***
 
