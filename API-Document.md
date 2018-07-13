@@ -340,7 +340,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetAccountNonce","params":
 ***
 #### Call
 
-This Method is to execute a given transaction on a statedb of a given block height. It does not affect this statedb and blockchain and is useful for executing and retrieve values. However, the height currently does not support optional
+This Method is to execute a given transaction on a statedb of a given block height. It does not affect this statedb and blockchain and is useful for executing and retrieve values. However, the height currently does not support optional and will remove the from parameter in the next version or more.
 
 | Type | Template|
 |-------|-------|
