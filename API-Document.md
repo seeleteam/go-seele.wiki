@@ -361,6 +361,23 @@ This Method is to execute a given transaction on a statedb of a given block heig
 - `contract`:`string` - contract address
 
 ##### Example
+When using the example below, the contract must be deployed first. The solidity code file:
+```solidity
+pragma solidity ^0.4.0;
+
+contract SimpleStorage {
+    uint storedData=23;
+
+    function set(uint x) {
+        storedData=x;
+    }
+    
+    function get() constant returns(uint) {
+        return storedData;
+    }
+}
+```
+As you can see, the example is testing the get function.
 ```js
 Type:Console
 // Request
@@ -377,10 +394,10 @@ succeeded in calling a contract
 
 Type:RPC
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"seele.Call","params":[{"Tx":{"Data":{"From":"0x0a57a2714e193b7ac50475ce625f2dcfb483d741","To":"0xce694f74851c4e3eb5deb75ae841fa9b770300d2","Amount":0,"AccountNonce":1,"Fee":0}},"Height":-1}],"id":1}' 127.0.0.1:8037
+curl -X POST --data '{"jsonrpc":"2.0","method":"seele.Call","params":[{"Tx":{"Data":{"From":"0x0a57a2714e193b7ac50475ce625f2dcfb483d741","To":"0xce694f74851c4e3eb5deb75ae841fa9b770300d2","Payload":"bUzmPA==","Amount":0,"AccountNonce":1,"Fee":0}},"Height":-1}],"id":1}' 127.0.0.1:8037
 
 // Result
-{"jsonrpc":"2.0","id":1,"result":{"contract":"0x","poststate":"0x1daa78785f066d077a67997300dc29f9525aa38600a9577516e87e04f157a580","result":"0x65766d3a20657865637574696f6e207265766572746564","txhash":"0x0000000000000000000000000000000000000000000000000000000000000000"}}
+{"jsonrpc":"2.0","id":1,"result":{"contract":"0x","poststate":"0xd13575c405a9c39509535e1af4ffeec7099291f361b8c8080e2351677adeb531","result":"0x0000000000000000000000000000000000000000000000000000000000000017","txhash":"0x0000000000000000000000000000000000000000000000000000000000000000"}}
 
 ```
 ***
