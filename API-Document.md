@@ -58,6 +58,7 @@ Currently, there are several RPCs with different namespaces：
 | [SaveKey](#savekey) |  |  |  |  |  |
 | [GetAccountShardNum](#getaccountshardnum) |  |  |  |  |  |
 | [Call](#call) |  |  |  |  |  |
+| [GetLogs](#getlogs) |  |  |  |  |  |
 ### seele
 RPC collection provided for public for blockchain node and transaction manipulation.
 
@@ -401,7 +402,66 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.Call","params":[{"Tx":{"Da
 
 ```
 ***
+#### GetLogs
 
+This Method is to get the event logs by the block height and the contract address and event name.
+
+| Type | Template|
+|-------|-------|
+| RPC | `{"jsonrpc":"2.0","method":"seele.GetLogs ","params":[GetLogsRequest],"id":1}` |
+
+##### Parameters
+
+- `request`:`GetLogsRequest` - parameter struct
+- `Height`:`int64` - block height
+- `ContractAddress`:`string` - contract address
+- `Topic`:`string` - event name
+
+
+##### Returns
+
+- `address`:`string` - contract address
+- `Topic`:`string` - event name
+- `data`:`slice` - event logs
+
+##### Example
+When using the example below, the contract must be deployed first. The solidity code file:
+```solidity
+pragma solidity ^0.4.0;
+
+contract simple_storage_1 {
+    uint storedData=23;
+    
+    event getLog(address addr, string message);
+    event getLog1(string message);
+    event getLog2(string message);
+
+    function set(uint x) public{
+        getLog1("set getLog1");
+        getLog2("set getLog2");
+        storedData=x;
+    }
+    
+    function get() constant public returns(uint) {
+        getLog(msg.sender, "get getLog");
+        getLog1("get getLog1");
+        set(16);
+        return storedData;
+    }
+}
+```
+As you can see, the example is testing the get function. By the way, the height is the block height of the block containing the get transaction.
+```js
+Type:RPC
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetLogs","params":[{"Height":299, "ContractAddress":"0x40bdd5ab58a26cf761607684bd0230b1ea8200f2","Topics":"0x978acaf30839c63aff19afed19ff8f3a430103773a67e3890aa1639af9a71bc4"}],"id":1}' 127.0.0.1:8037
+
+
+// Result
+{"jsonrpc":"2.0","id":1,"result":[{"address":"0x40bdd5ab58a26cf761607684bd0230b1ea8200f2","data":["0x0000000000000000000000000a57a2714e193b7ac50475ce625f2dcfb483d741","0x0000000000000000000000000000000000000000000000000000000000000040","0x000000000000000000000000000000000000000000000000000000000000000a","0x676574206765744c6f6700000000000000000000000000000000000000000000"],"topic":"0x978acaf30839c63aff19afed19ff8f3a430103773a67e3890aa1639af9a71bc4"}]}
+
+```
+***
 #### GetBlockByHeight
 
 This method is used to obtain the block content based on block height.
