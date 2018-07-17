@@ -412,7 +412,6 @@ This Method is to get the event logs by the block height and the contract addres
 
 ##### Parameters
 
-- `request`:`GetLogsRequest` - parameter struct
 - `Height`:`int64` - block height
 - `ContractAddress`:`string` - contract address
 - `Topic`:`string` - event name
@@ -421,7 +420,7 @@ This Method is to get the event logs by the block height and the contract addres
 ##### Returns
 
 - `address`:`string` - contract address
-- `Topic`:`string` - event name
+- `topic`:`string` - event name
 - `data`:`slice` - event logs
 
 ##### Example
