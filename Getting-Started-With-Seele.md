@@ -1,7 +1,7 @@
 ## Setting Up a Node
 
 - Preparations: 
-  - Install [Go v1.7](https://golang.org/doc/install) or higher and the [C compiler](https://gcc.gnu.org/). 
+  - Install [Go v1.7](https://golang.org/doc/install) or higher and the [C compiler](#gcc). 
   - Clone the go-seele repository to the [GOPATH](https://github.com/golang/go/wiki/SettingGOPATH) directory :
 `
 go get -u -v github.com/seeleteam/go-seele...
@@ -257,3 +257,11 @@ go get -u -v github.com/seeleteam/go-seele...
 
 	Use "client [command] --help" for more information about a command.
 </a>
+
+## [GCC](https://gcc.gnu.org/) install newbie guide
+
+Install Document: https://gcc.gnu.org/install/
+
+Download Link: https://gcc.gnu.org/install/binaries.html
+
+Or you can go directly to the [website](https://sourceforge.net/projects/mingw-w64/files/mingw-w64/mingw-w64-release/) to download the release installer.
