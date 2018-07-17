@@ -264,4 +264,4 @@ Install Document: https://gcc.gnu.org/install/
 
 Download Link: https://gcc.gnu.org/install/binaries.html
 
-Or you can go directly to the [website](https://sourceforge.net/projects/mingw-w64/files/mingw-w64/mingw-w64-release/) to download the release installer.
+Or you can go directly to the [website](https://sourceforge.net/projects/mingw-w64/files/mingw-w64/mingw-w64-release/) to download the release installer. (Recommend)
