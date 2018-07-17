@@ -11,7 +11,7 @@ go get -u -v github.com/seeleteam/go-seele...
   - On Windows:
     - Running a Singular Node：
       - In the cmd window, run: `node start -c` [.\config\node1.json](#node1)
-      - By default this will start the miner, not metrics. You can add flags -m "stop" to not start the miner, or -t true to [start metrics](#metrics).
+      - By default this will start the miner, not metrics. You can add flags -m "stop" to not start the miner, or -t true to start metrics.
     - Running Multiple Nodes：
       - In one cmd window, run: `node start -c .\config\node1.json`
       - In a second cmd window, run: `node start -c .\config\node2.json`
