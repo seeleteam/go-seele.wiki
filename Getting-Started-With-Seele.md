@@ -1,7 +1,7 @@
 ## Setting Up a Node
 
 - Preparations: 
-  - Install [Go v1.7](https://golang.org/doc/install) or higher and the [C compiler](#gcc). 
+  - Install [Go v1.7](https://golang.org/doc/install) or higher and the [C compiler](#gcc-install-newbie-guide). 
   - Clone the go-seele repository to the [GOPATH](https://github.com/golang/go/wiki/SettingGOPATH) directory :
 `
 go get -u -v github.com/seeleteam/go-seele...
