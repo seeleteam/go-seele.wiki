@@ -4,7 +4,7 @@
   - Install [Go v1.7](https://golang.org/doc/install) or higher and [Git](https://git-scm.com/downloads) and the [C compiler](#gcc-install-newbie-guide). 
   - Clone the go-seele repository to the [GOPATH](https://github.com/golang/go/wiki/SettingGOPATH) directory :
 `
-go get -u -v github.com/seeleteam/go-seele...
+go get -u -v github.com/seeleteam/go-seele/...
 `
   - In seeleteam\go-seele\cmd\node, run: `go build`; if you are running this for the first time a node executable object will appear. 
 - Running a Node: 
