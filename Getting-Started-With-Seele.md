@@ -271,3 +271,28 @@ Or you can go directly to the [website](https://sourceforge.net/projects/mingw-w
 If you want to start the metrics, it is necessary to install InfluxDB first.
 
 Download Link: https://portal.influxdata.com/downloads
+
+After downloading Influxdb, go to the Influxdb folder and update Influxdb.conf:
+```
+[http]
+  # Determines whether HTTP endpoint is enabled.
+  # enabled = true
+
+  # The bind address used by the HTTP service.
+  # bind-address = ":8086"
+  bind-address = ":8087"
+```
+
+Then, start the influxdb with influxdb.conf.
+```
+influxd run -config influxdb.conf
+```
+
+And in another cmd window, use the influxdb client to create the database "influxdb".
+```
+influx -port 8087
+create database influxdb
+exit
+```
+
+Finally, start the node with -t true.
