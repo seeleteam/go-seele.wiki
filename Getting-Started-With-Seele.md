@@ -11,7 +11,7 @@ go get -u -v github.com/seeleteam/go-seele/...
   - On Windows:
     - Running a Singular Node：
       - In the cmd window, run: `node start -c` [.\config\node1.json](#node1)
-      - By default this will start the miner, not metrics. You can add flags -m "stop" to not start the miner, or -t true to start metrics.
+      - By default this will start the miner, not metrics. You can add flags -m "stop" to not start the miner, or -t true to [start metrics](#start-metrics).
     - Running Multiple Nodes：
       - In one cmd window, run: `node start -c .\config\node1.json`
       - In a second cmd window, run: `node start -c .\config\node2.json`
@@ -19,7 +19,7 @@ go get -u -v github.com/seeleteam/go-seele/...
   - On Linux & Mac:
     - Running a Singular Node：
       - On terminal, run: `./node start -c ./config/node1.json`
-      - By default this will start the miner, not metrics. You can add flags -m "stop" to not start the miner, or -t true to start metrics.
+      - By default this will start the miner, not metrics. You can add flags -m "stop" to not start the miner, or -t true to [start metrics](#start-metrics).
 
      Note: in the config file under the seeleteam\go-seele\cmd\node path, there are 4 different module configurations that you can choose from to start your node. 
 
@@ -265,3 +265,9 @@ Install Document: https://gcc.gnu.org/install/
 Download Link: https://gcc.gnu.org/install/binaries.html
 
 Or you can go directly to the [website](https://sourceforge.net/projects/mingw-w64/files/mingw-w64/mingw-w64-release/) to download the release installer. (Recommend)
+
+## Start Metrics
+
+If you want to start the metrics, it is necessary to install InfluxDB first.
+
+Download Link: https://portal.influxdata.com/downloads
