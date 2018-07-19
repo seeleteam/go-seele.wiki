@@ -408,20 +408,21 @@ This Method is to get the event logs by the block height and the contract addres
 
 | Type | Template|
 |-------|-------|
+| Console | `client.exe getlogs --height <block height> --address 0x<contract address> --topic 0x<event name hash>` |
 | RPC | `{"jsonrpc":"2.0","method":"seele.GetLogs ","params":[GetLogsRequest],"id":1}` |
 
 ##### Parameters
-
+- `request`:`GetLogsRequest` - request parameter struct 
 - `Height`:`int64` - block height
 - `ContractAddress`:`string` - contract address
 - `Topic`:`string` - event name
 
-
 ##### Returns
 
-- `address`:`string` - contract address
-- `topic`:`string` - event name
-- `data`:`slice` - event logs
+- `response`:`GetLogsResponse` - response parameter struct
+- `Txhash`:`string` - transaction hash
+- `LogIndex`:`uint` - log index in receipt's logs 
+- `Log`:`string` - log json
 
 ##### Example
 When using the example below, the contract must be deployed first. The solidity code file:
@@ -451,13 +452,34 @@ contract simple_storage_1 {
 ```
 As you can see, the example is testing the get function. By the way, the height is the block height of the block containing the get transaction.
 ```js
+Type:Console
+// Request
+client.exe getlogs --height 299 --address 0x40bdd5ab58a26cf761607684bd0230b1ea8200f2 --topic 0x978acaf30839c63aff19afed19ff8f3a430103773a67e3890aa1639af9a71bc4
+
+// Result
+[
+        {
+                "Log": {
+                        "address": "0x40bdd5ab58a26cf761607684bd0230b1ea8200f2",
+                        "blockNumber": 299,
+                        "data": "AAAAAAAAAAAAAAAACleicU4ZO3rFBHXOYl8tz7SD10EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKZ2V0IGdldExvZwAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+                        "topics": [
+                                "0x978acaf30839c63aff19afed19ff8f3a430103773a67e3890aa1639af9a71bc4"
+                        ],
+                        "transactionIndex": 1
+                },
+                "LogIndex": 0,
+                "Txhash": "0x2a06accc3739845451d50c74bc28a66c6152e9e536e263c3549a404abe8259fc"
+        }
+]
+
 Type:RPC
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetLogs","params":[{"Height":299, "ContractAddress":"0x40bdd5ab58a26cf761607684bd0230b1ea8200f2","Topics":"0x978acaf30839c63aff19afed19ff8f3a430103773a67e3890aa1639af9a71bc4"}],"id":1}' 127.0.0.1:8037
 
 
 // Result
-{"jsonrpc":"2.0","id":1,"result":[{"address":"0x40bdd5ab58a26cf761607684bd0230b1ea8200f2","data":["0x0000000000000000000000000a57a2714e193b7ac50475ce625f2dcfb483d741","0x0000000000000000000000000000000000000000000000000000000000000040","0x000000000000000000000000000000000000000000000000000000000000000a","0x676574206765744c6f6700000000000000000000000000000000000000000000"],"topic":"0x978acaf30839c63aff19afed19ff8f3a430103773a67e3890aa1639af9a71bc4"}]}
+{"jsonrpc":"2.0","id":1,"result":[{"Txhash":"0x2a06accc3739845451d50c74bc28a66c6152e9e536e263c3549a404abe8259fc","LogIndex":0,"Log":{"address":"0x40bdd5ab58a26cf761607684bd0230b1ea8200f2","topics":["0x978acaf30839c63aff19afed19ff8f3a430103773a67e3890aa1639af9a71bc4"],"data":"AAAAAAAAAAAAAAAACleicU4ZO3rFBHXOYl8tz7SD10EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKZ2V0IGdldExvZwAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=","blockNumber":299,"transactionIndex":1}}]}
 
 ```
 ***
