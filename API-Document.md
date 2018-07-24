@@ -46,19 +46,50 @@ Currently, there are several RPCs with different namespaces：
 - `miner`:miner manipulation
 - `debug`:node debugging
 
-| [seele](#seele) | [txpool](#txpool) | [download](#download) | [network](#network) | [miner](#miner) | [debug](#debug) |
-|:-------|:-------|:-------|:-------|:-------|:-------|
-| [GetInfo](#getinfo) | [GetBlockTransactionCountByHeight](#getblocktransactioncountbyheight) | [GetStatus](#getstatus) | [GetPeersInfo](#getpeersinfo) | [Start](#start) | [GetBlockRlp](#getblockrlp) |
-| [GetBalance](#getbalance) | [GetBlockTransactionCountByHash](#getblocktransactioncountbyhash) |  | [GetPeerCount](#getpeercount) | [Stop](#stop) | [PrintBlock](#printblock) |
-| [AddTx](#addtx) | [GetTransactionByBlockHeightAndIndex](#gettransactionbyblockheightandindex) |  | [GetNetworkVersion](#getnetworkversion) | [Hashrate](#hashrate) | [GetTxPoolContent](#gettxpoolcontent) |
-| [GetAccountNonce](#getaccountnonce) | [GetTransactionByBlockHashAndIndex](#gettransactionbyblockhashandindex) |  | [GetProtocolVersion](#getprotocolversion) | [GetCoinbase](#getcoinbase) | [GetTxPoolTxCount](#gettxpooltxcount) |
-| [GetBlockHeight](#getblockheight) | [GetTransactionByHash](#gettransactionbyhash) |  |  | [GetThreads](#getthreads) | [Key](#key) |
-| [GetBlockByHeight](#getblockbyheight) | [GetPendingTransactions](#getpendingtransactions) |  |  | [SetCoinbase](#setcoinbase) | [Sign](#sign) |
-| [GetBlockByHash](#getblockbyhash) | [GetReceiptByTxHash](#getreceiptbytxhash) |  |  | [SetThreads](#setthreads) |  |
-| [SaveKey](#savekey) |  |  |  |  |  |
-| [GetAccountShardNum](#getaccountshardnum) |  |  |  |  |  |
-| [Call](#call) |  |  |  |  |  |
-| [GetLogs](#getlogs) |  |  |  |  |  |
+## JSON-RPC Contents
+- [Base API](#seele)
+  - [GetInfo](#getinfo)
+  - [GetBalance](#getbalance)
+  - [AddTx](#addtx)
+  - [GetAccountNonce](#getaccountnonce)
+  - [GetBlockHeight](#getblockheight)
+  - [GetBlockByHeight](#getblockbyheight)
+  - [GetBlockByHash](#getblockbyhash)
+  - [SaveKey](#savekey)
+  - [GetAccountShardNum](#getaccountshardnum)
+  - [Call](#call)
+  - [GetLogs](#getlogs)
+- [txpool](#txpool)
+  - [GetBlockTransactionCountByHeight](#getblocktransactioncountbyheight)
+  - [GetBlockTransactionCountByHash](#getblocktransactioncountbyhash)
+  - [GetTransactionByBlockHeightAndIndex](#gettransactionbyblockheightandindex)
+  - [GetTransactionByBlockHashAndIndex](#gettransactionbyblockhashandindex)
+  - [GetTransactionByHash](#gettransactionbyhash)
+  - [GetPendingTransactions](#getpendingtransactions)
+  - [GetReceiptByTxHash](#getreceiptbytxhash)
+- [download](#download)
+  - [GetStatus](#getstatus)
+- [network](#network)
+  - [GetPeersInfo](#getpeersinfo)
+  - [GetPeerCount](#getpeercount)
+  - [GetNetworkVersion](#getnetworkversion)
+  - [GetProtocolVersion](#getprotocolversion)
+- [miner](#miner)
+  - [Start](#start)
+  - [Stop](#stop)
+  - [Hashrate](#hashrate)
+  - [GetCoinbase](#getcoinbase)
+  - [GetThreads](#getthreads)
+  - [SetCoinbase](#setcoinbase)
+  - [SetThreads](#setthreads)
+- [debug](#debug)
+  - [GetBlockRlp](#getblockrlp)
+  - [PrintBlock](#printblock) 
+  - [GetTxPoolContent](#gettxpoolcontent)
+  - [GetTxPoolTxCount](#gettxpooltxcount)
+  - [Key](#key)
+  - [Sign](#sign)
+
 ### seele
 RPC collection provided for public for blockchain node and transaction manipulation.
 
