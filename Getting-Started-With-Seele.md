@@ -30,7 +30,7 @@ go get -u -v github.com/seeleteam/go-seele/...
 - Custom Configurations:
   
    You can choose your own custom module configurations and not use the default module configurations to start your node. The custom configurations are below:
-   (Notes: you can follow [Join Seele Network](https://github.com/seeleteam/go-seele/wiki/Join-Seele-Network) to join Seele Network)
+   (`Notes: you can follow` [Join Seele Network](https://github.com/seeleteam/go-seele/wiki/Join-Seele-Network) `to join Seele Network`)
 <a name="node1">
 
 	{
