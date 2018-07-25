@@ -5,3 +5,4 @@
 * [Scan Monitor Dashboard Setup](https://github.com/seeleteam/go-seele/wiki/Scan-Monitor-Dashboard-Setup)
 * [Seele Test-net Performance Introduction](https://github.com/seeleteam/go-seele/wiki/Seele-Test-net-Performance-Introduction)
 * [Using the Contract Simulator](https://github.com/seeleteam/go-seele/wiki/Using-the-contract-simulator)
+* [Join Seele Network](https://github.com/seeleteam/go-seele/wiki/Join-Seele-Network)
