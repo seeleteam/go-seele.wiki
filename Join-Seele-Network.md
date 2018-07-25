@@ -1,6 +1,6 @@
-Steps to join seele-network  
-Visit http://seelemonitor.net and choose any shard number to pick an IP address from the list seele_node_ip. Change the staticNodes field in node1.json, which can be found in go-seele\cmd\node\config, with this new IP address. You can have 1 or more nodes as connection points. Each IP address in staticNodes should follow the format "ip:port", and for many addresses, should follow the format ["ip:port1","ip:port2"…] (see images below for examples). 
-After editing is complete, you can start seele and immediately join seele-network. 
+## Steps to join Seele Network  
+Visit http://seelemonitor.net and choose any shard number to pick an IP address from the list seele_node_ip. Change the staticNodes field in node1.json, which can be found in `go-seele\cmd\node\config\`, with this new IP address. You can have 1 or more nodes as connection points. Each IP address in staticNodes should follow the format "ip:port", and for many addresses, should follow the format ["ip:port1","ip:port2"…] (see images below for examples). 
+After editing is complete, you can [Getting Started With Seele](https://github.com/seeleteam/go-seele/wiki/Getting-Started-With-Seele) and immediately join Seele Network. 
 
 
   
