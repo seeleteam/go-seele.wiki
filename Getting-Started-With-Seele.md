@@ -8,6 +8,9 @@ go get -u -v github.com/seeleteam/go-seele/...
 `
   - In seeleteam\go-seele\cmd\node, run: `go build`; if you are running this for the first time a node executable object will appear. 
 - Running a Node: 
+
+> If you run into the error related to "genesis block hash mismatch", the solution as follow [here](#genesis-block-hash-mismatch).
+
   - On Windows:
     - Running a Singular Node：
       - In the cmd window, run: `node start -c` [.\config\node1.json](#node1)
@@ -20,6 +23,7 @@ go get -u -v github.com/seeleteam/go-seele/...
     - Running a Singular Node：
       - On terminal, run: `./node start -c ./config/node1.json`
       - By default this will start the miner, not metrics. You can add flags -m "stop" to not start the miner, or -t true to [start metrics](#start-metrics).
+
 
      Note: in the config file under the seeleteam\go-seele\cmd\node path, there are 4 different module configurations that you can choose from to start your node. 
 
@@ -296,3 +300,26 @@ exit
 ```
 
 Finally, start the node with -t true.
+
+## Q&A
+### genesis block hash mismatch
+
+The logs looks like as follow:
+- Windows:
+```
+data folder: C:\Users\seele\.seele\node1
+INFO[0000] NewSeeleService BlockChain datadir is C:\Users\seele\.seele\node1\db\blockchain  caller="seeleservice.go:62" module=seele
+INFO[0000] NewSeeleService account state datadir is C:\Users\seele\.seele\node1\db\accountState  caller="seeleservice.go:72" module=seele
+ERRO[0000] NewSeeleService genesis.Initialize err. genesis block hash mismatch  caller="seeleservice.go:88" module=seele
+genesis block hash mismatch
+```
+- Linux:
+```
+log folder: /var/folders/dq/mcz24sr571g48wrbjvdbpndw0000gn/T/seeleTemp/log
+data folder: /Home/seele/.seele/node1
+INFO[0000] NewSeeleService BlockChain datadir is /Home/seele/.seele/node1/db/blockchain  caller="seeleservice.go:62" module=seele
+INFO[0000] NewSeeleService account state datadir is /Home/seele/.seele/node1/db/accountState  caller="seeleservice.go:72" module=seele
+ERRO[0000] NewSeeleService genesis.Initialize err. genesis block hash mismatch  caller="seeleservice.go:88" module=seele
+genesis block hash mismatch
+```
+You can just delete the .seele/node1 folder and restart. The absolute path to the .seele folder is in the logs printed above. 
