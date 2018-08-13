@@ -1,7 +1,7 @@
 # JSON RPC API
 JSON is a lightweight data exchange format. It can represent numbers, strings, ordered value sequences and key-value pairs.
 
-JSON-RPC is a stateless, lightweight Remote Procedure Call(RPC) protocol. It defines several data structures and the relevant rules to handle them. JSON-RPC is transmission-agnostic, because it can be used in situations like process, socket, HTTP or different message transmission environment. It uses JSON(RFC 4627) as data format.
+JSON-RPC is a stateless, lightweight Remote Procedure Call (RPC) protocol. It defines several data structures and the relevant rules to handle them. JSON-RPC is transmission-agnostic, because it can be used in situations like process, socket, HTTP, or different message transmission environments. It uses JSON(RFC 4627) as the data format.
 
 ## JSON-RPC Support
 | Type | Supported? |
@@ -22,7 +22,7 @@ Default port:
 | Go | websocket |http://localhost:8047 |
 
 ## JSON-RPC Example
-Currently three measures are supported for access: directly calling methods in go, client access, and HTTP access.
+Currently three measures are supported for access: directly calling methods in Go, client access, and HTTP access.
 
 - Client call
 ```bash
@@ -96,7 +96,7 @@ RPC collection provided for public for blockchain node and transaction manipulat
 ***
 
 #### GetInfo
-The method returns information such as basic account address and current block height of the miner.
+This method returns information such as basic account address and current block height of the miner.
 
 | Type | Template|
 |-------|-------|
@@ -143,7 +143,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetInfo","params":[],"id":
 ***
 
 #### GetAccountShardNum
-The method is used to get account shard number with specified account.
+This method is used to get the account shard number with the specified account.
 
 | Type | Template|
 |-------|-------|
@@ -372,7 +372,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetAccountNonce","params":
 ***
 #### Call
 
-This Method is to execute a given transaction on a statedb of a given block height. It does not affect this statedb and blockchain and is useful for executing and retrieve values. However, the height currently does not support optional and will remove the from parameter in the next version or more.
+This method is used to execute a given transaction on a statedb of a given block height. It does not affect the statedb or blockchain and is useful for executing and retrieving values. However, the height currently does not support optional and will remove the from parameter in the next version or more.
 
 | Type | Template|
 |-------|-------|
@@ -435,7 +435,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele.Call","params":[{"Tx":{"Da
 ***
 #### GetLogs
 
-This Method is to get the event logs by the block height and the contract address and event name.
+This method gets the event logs by block height, the contract address, and the event name.
 
 | Type | Template|
 |-------|-------|
@@ -481,7 +481,7 @@ contract simple_storage_1 {
     }
 }
 ```
-As you can see, the example is testing the get function. By the way, the height is the block height of the block containing the get transaction.
+As you can see, this example is testing the get function. In this situation, the height is the block height of the block containing the get transaction.
 ```js
 Type:Console
 // Request
@@ -1116,7 +1116,7 @@ none
 ##### Returns
 
 - `Status`:`string` - synchronization state
-- `Duration`:`string` - synchronization duration(second)
+- `Duration`:`string` - synchronization duration (seconds)
 - `StartNum`:`uint64` - synchronization initial block height
 - `Amount`:`uint64` - synchronization value
 - `Downloaded`:`uint64` - Synchronization number of times
@@ -1162,7 +1162,7 @@ RPC collection provided for internal inquiry of network node information.
 
 #### GetPeersInfo
 
-This method returns the peer node information.
+This method returns the information of peer nodes.
 
 | Type | Template|
 |-------|-------|
@@ -1247,7 +1247,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"network.GetPeersInfo","params":[
 
 #### GetPeerCount
 
-This method returns number of peer nodes.
+This method returns the number of peer nodes.
 
 | Type | Template|
 |-------|-------|
@@ -1797,7 +1797,7 @@ none
 
 ##### Returns
 
-- `result`:`map` - map collection in which address as key, transaction as value.
+- `result`:`map` - map collection in which address is the key and transaction is the value.
 - `accountNonce`:`unit64` - account nonce
 - `amount`:`Int` - transaction amount
 - `from`:`string` - transaction provider
@@ -1877,7 +1877,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"debug.GetTxPoolTxCount","params"
 
 #### Key
 
-This method is used to generate a key pair and print them with hex values.
+This method is used to generate a public/private key pair and print them with hex values.
 
 | Type | Template|
 |-------|-------|
