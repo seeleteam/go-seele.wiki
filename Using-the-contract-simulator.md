@@ -1,4 +1,4 @@
-* We recommend that you should prepare a [solc compiler](https://solidity.readthedocs.io/en/develop/installing-solidity.html)  before using the contract simulator.
+* We recommend that you prepare a [solc compiler](https://solidity.readthedocs.io/en/develop/installing-solidity.html) before using the contract simulator.
 * If you do not want to prepare the solc compiler, it is necessary to prepare a Remix [online](http://remix.ethereum.org/) environment or Remix local browser.
 
 # Example
@@ -66,7 +66,7 @@ Result (big): 21
 
 ## A simple smart contract example that relies on Remix
 ### 1. Prepare Remix
-Remix-IDE is a browser based IDE for solidity development, you could use the online version at http://remix.ethereum.org/, or download it from https://github.com/ethereum/remix-ide to install locally.
+Remix-IDE is a browser based IDE for solidity development, you can use the online version at http://remix.ethereum.org/, or download it from https://github.com/ethereum/remix-ide to install it locally.
  
 The following demonstration is done using the online version.
 ### 2. Compile Contract
@@ -100,7 +100,7 @@ Click the Deploy button at the middle section of the page at the right.
 
 After successful deployment as shown in picture.
 ![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/5.png)
-Open the log detail section for log deatils, click on [vm] for details.
+Open the log detail section for log details, click on [vm] for details.
 ![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/6.png)
 Copy the content in the Input section, as below
 
@@ -122,7 +122,7 @@ vm create -c 0x608060405234801561001057600080fd5b5060df8061001f6000396000f300608
 Succeed to create contract!
 Contract address: 0x7729861639f2a54efa89b0e4095303bb464b0012
 ```
-The string "Succeed to create contract!" means creation successful, the deployment address might be different from the address above but that will not affect anything.
+The string "Succeed to create contract!" means creation is successful, the deployment address might be different from the address above but that will not affect anything.
 ### 5. Test Set Function
 Pick a random number such as 21 for testing.  You could pick any number that you like.  Enter the number at the right side in the Set field.
 ![](https://github.com/wangff15386/seele-photo/blob/master/photo/simulator%20remix/7.png)
