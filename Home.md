@@ -1,6 +1,6 @@
 # Welcome to Seele Wiki
 
-This is the Wiki for the official Seele golang implementation. For generic Seele-related information (Start, Scan/Monitor/Dashboard Setup, Test-net Introduction and Contract Simulator, etc) see the Seele main Wiki.
+This is the Wiki for the official Seele Golang implementation. For generic Seele-related information (Start, Scan/Monitor/Dashboard Setup, Test-net Introduction and Contract Simulator, etc), see the Seele main Wiki.
 
 
 **Main entry points:**
