@@ -1,7 +1,7 @@
 ## Setting Up a Node
 
 - Preparations: 
-  - Install [Go v1.10](https://golang.org/doc/install) or higher and [Git](https://git-scm.com/downloads) and the [C compiler](#gcc-install-newbie-guide). 
+  - Install [Go v1.10](https://golang.org/doc/install) or higher, [Git](https://git-scm.com/downloads), and the [C compiler](#gcc-install-newbie-guide). 
   - Clone the go-seele repository to the [GOPATH](https://github.com/golang/go/wiki/SettingGOPATH) directory :
 `
 go get -u -v github.com/seeleteam/go-seele/...
@@ -9,7 +9,7 @@ go get -u -v github.com/seeleteam/go-seele/...
   - In seeleteam\go-seele\cmd\node, run: `go build`; if you are running this for the first time a node executable object will appear. 
 - Running a Node: 
 
-> If you run into the error related to "genesis block hash mismatch", the solution as follow [here](#genesis-block-hash-mismatch).
+> If you run into the error related to "genesis block hash mismatch", follow the solution located [here](#genesis-block-hash-mismatch).
 
   - On Windows:
     - Running a Singular Node：
@@ -224,7 +224,7 @@ go get -u -v github.com/seeleteam/go-seele/...
 
 	To run：client -h
 
-	rpc client to interact with node process
+	rpc client to interact with node processes
 
 	Usage:
 	  client [command]
@@ -279,7 +279,7 @@ Download Link: https://portal.influxdata.com/downloads
 After downloading Influxdb, go to the Influxdb folder and update Influxdb.conf:
 ```
 [http]
-  # Determines whether HTTP endpoint is enabled.
+  # Determines whether the HTTP endpoint is enabled.
   # enabled = true
 
   # The bind address used by the HTTP service.
@@ -304,7 +304,7 @@ Finally, start the node with -t true.
 ## Q&A
 ### genesis block hash mismatch
 
-The logs looks like as follow:
+If the log looks like the following:
 - Windows:
 ```
 data folder: C:\Users\seele\.seele\node1
