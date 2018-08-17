@@ -83,7 +83,6 @@ Currently, there are several RPCs with different namespaces：
   - [SetCoinbase](#setcoinbase)
   - [SetThreads](#setthreads)
 - [debug](#debug)
-  - [GetBlockRlp](#getblockrlp)
   - [PrintBlock](#printblock) 
   - [GetTxPoolContent](#gettxpoolcontent)
   - [GetTxPoolTxCount](#gettxpooltxcount)
@@ -1638,46 +1637,6 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"miner.SetThreads","params":[2],"
 ***
 ### debug
 RPC collection provided for internal debugging.
-***
-
-#### GetBlockRlp
-
-This method is used to obtain the rlp value of block information based on block height.
-
-| Type | Template|
-|-------|-------|
-| Console | `client.exe getblockrlp --height -1 -a <rpc address>` |
-| RPC | `{"jsonrpc":"2.0","method":"debug.GetBlockRlp","params":[int64],"id":2}` |
-
-##### Parameters
-
-- `height`:`int64` - block height
-
-##### Returns
-
-- `result`:`string` - rlp value of block information
-
-##### Example
-```js
-Type:Console
-// Request
-client.exe getblockrlp heigut 1
-
-// Result
-"0xf90131a0000001dad19a48ef0e5d71ea9005298fd333d99e82eb4cf2a13754fc4cb54db0f8afa00000023574f7fc53071d3ea6248dfd14a439c070797c489db06afaea5ad7d290944c10f2cd2159bb432094e3be7e17904c2b4aeb21a0b090559d324b15f0c5ac3d141afcfe89d9a1b5a365908321c451a7ada57b444da0bf573acd9097953c26f3a0a66c8220387ca304f62a945d733a2d099dc871f9cca06f69cf142dc10f626bfb3a3397f2adb5bee6c2868d1a9ea32d8da4d05de173cb8370eec0820185845b331d1e8873dd62f8b938b5ad80f85df85ba0aaeb285ded14751fdbefbcab5d4633b18c4d43551e68daa9ba15ad231d00cd6bf7940000000000000000000000000000000000000000944c10f2cd2159bb432094e3be7e17904c2b4aeb218408f0d1808080845b331d1e80c180"
-block size: 308 byte
-
-Type:RPC
-// Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"debug.GetBlockRlp","params":[-1],"id":2}' url
-
-// Result
-{
-    "jsonrpc": "2.0",
-    "id": 2,
-    "result": "0xf9012fa00000014b43369148eaa0b4b030bb337cb3c5e3d80a6b4bf4da0729cbb9707bc1f8ada0e31733183a3146570d88b7dd335274b08d7b1771739f2d0382d4c751f364b8b3944c10f2cd2159bb432094e3be7e17904c2b4aeb21a025a65f399885aa83ac0767e3dd862addb44fbcafa5bd8c5595e52e4ffee4f04ba0a54e2ac0bc8be6da9e0a00dcd32361c7893da7c88caa432272374496c545d565a0eb53139585dcbc22fe03e9fc574dc538e1257f44ac80dcad915c5193c59af41b837a120001845b33019e88b7562a6c745070c980f85df85ba0ee50a7800c737874fd743844eed0330ba6a2f8521c9093432ecd200da1ed684ef7940000000000000000000000000000000000000000944c10f2cd2159bb432094e3be7e17904c2b4aeb218408f0d1808080845b33019e80c180"
-}
-```
 ***
 
 #### PrintBlock
