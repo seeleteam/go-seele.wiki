@@ -171,7 +171,7 @@ shard number: 1
 ***
 #### GetBalance
 
-This method returns the account balance. If it is null, the node address balance is returned.
+This method returns the account balance. If the account flag is null, the node address balance is returned.
 
 | Type | Template|
 |-------|-------|
