@@ -5,4 +5,4 @@ This is the Wiki for the official Seele Golang implementation. For generic Seele
 
 **Main entry points:**
 
-- [Hash Time Lock Contract](https://github.com/seeleteam/labs/wiki/Hash-Time-Lock-Contract)
+- [Hash Time Lock Contract](https://github.com/seeleteam/labs/wiki)
