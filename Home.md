@@ -12,3 +12,4 @@ This is the Wiki for the official Seele Golang implementation. For generic Seele
 - [Scan Monitor Dashboard Setup](https://github.com/seeleteam/go-seele/wiki/Scan-Monitor-Dashboard-Setup)
 - [Seele Test-net Performance Introduction](https://github.com/seeleteam/go-seele/wiki/Seele-Test-net-Performance-Introduction)
 - [Using the Contract Simulator](https://github.com/seeleteam/go-seele/wiki/Using-the-contract-simulator)
+- [Hash Time Lock contract](https://github.com/seeleteam/labs/wiki)
