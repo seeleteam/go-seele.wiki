@@ -262,6 +262,90 @@ go get -u -v github.com/seeleteam/go-seele/...
 	Use "client [command] --help" for more information about a command.
 </a>
 
+## Three common scene commands:
+
+- Prepare:
+  - The commands mentioned next, if you don't know how to use it, please check the [wiki](https://github.com/seeleteam/go-seele/wiki/API-Document) in detail.
+  - A, B two accounts, for convenience, A is From address, B is To addres, both A and B are on shard 1.
+
+    generate A account:
+    ```
+    // Request
+    node key --shard 1
+
+    // Response
+    public key:  0xb4153ca4090a11af1984cdf20b0d0cbed5ff97a1
+    private key: 0x28f74ba46964f6bd09be55654d58eacea72b57449d5636a8c347c15a9104fbc3
+    ```
+
+    generate B account:
+    ```
+    // Request
+    node key --shard 1
+
+    // Response
+    public key:  0x8265c349202766606d222882dbcaf6d8292d7761
+    private key: 0xca0f172479226027cef3e763423d398da7a9b2df0bae944e8c26ae5e4a63f6cc
+    ```
+
+    Sometimes you may need to generate the from address keyfile, command:
+    ```
+    // Request
+    client savekey --privatekey 0x28f74ba46964f6bd09be55654d58eacea72b57449d5636a8c347c15a9104fbc3 --file .keystore-shard1
+
+    // Response
+    Password:
+    Repeat password:
+    store key successful
+    ```
+
+  - Tranfer
+    - Of course, you need to transfer some money(10 Fan) to the From address.
+    > Use the following example need to add the `--accounts` parameter when you need to start the node, command:
+    > `node start -c ./config/node1.json --accounts ./config/accounts.json`
+    ```
+    // Request
+    client sendtx --amount 10 --fee 1 --from ./keyfile/shard1-0x0a57a2714e193b7ac50475ce625f2dcfb483d741 --to 0xb4153ca4090a11af1984cdf20b0d0cbed5ff97a1
+
+    // Response
+    Please input your key file password:
+    account 0x0a57a2714e193b7ac50475ce625f2dcfb483d741 current nonce: 3, sending nonce: 3
+    transaction sent successfully
+    {
+        "Hash": "0x548d7cf43e099b90293b8cc973f39fb2a627f32fe8d6337bcd2fb43125ea7ba2",
+        "Data": {
+                "From": "0x0a57a2714e193b7ac50475ce625f2dcfb483d741",
+                "To": "0xb4153ca4090a11af1984cdf20b0d0cbed5ff97a1",
+                "Amount": 10,
+                "AccountNonce": 3,
+                "Fee": 1,
+                "Timestamp": 0,
+                "Payload": ""
+        },
+        "Signature": {
+                "Sig": "EmaBZqm/4sH+VzAfjpB8EpyhMesFyqU0qtr6MfcPyfsHK1Yk7SCisurT+feSxTk6uVzC26rylklLR12vwXrTuwA="
+        }
+    }
+    ```
+
+    - Query the transfer result with the tx `Hash`:
+    ```
+    // Request
+    client getreceipt --hash 0x548d7cf43e099b90293b8cc973f39fb2a627f32fe8d6337bcd2fb43125ea7ba2
+
+    // Resposne
+    {
+        "contract": "0xb4153ca4090a11af1984cdf20b0d0cbed5ff97a1",
+        "failed": false,
+        "poststate": "0x1c175931b6a54e0ceaa8f6a2bd792e19178aa312e575bd9b40033689d9eae19d",
+        "result": "0x",
+        "totalFee": 1,
+        "txhash": "0x548d7cf43e099b90293b8cc973f39fb2a627f32fe8d6337bcd2fb43125ea7ba2",
+        "usedGas": 0
+    }
+    ```
+    The "failed" field of the result is `false`, which means the transfer was successful.
+
 ## [GCC](https://gcc.gnu.org/) install newbie guide
 
 Install Document: https://gcc.gnu.org/install/
