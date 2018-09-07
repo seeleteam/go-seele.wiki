@@ -448,6 +448,22 @@ The result of `"contract": "0xc3e7b32db87dd5b8d70a78666518c6395d0f0092"` row is 
 
   - `call` the contract, the `call` command is separate from the blockchain and is suitable for querying data without changing the state.
 
+  ```golang
+  // Request
+  client.exe call --payload 0x6d4ce63c --to 0xdb9519e8fa96bf81eb89dd06e0aeb2d94b510072
+
+  // Response
+  {
+        "contract": "0x",
+        "failed": false,
+        "poststate": "0x1e923694343b0ecbc505866896711df1d47236a7cb34f23d238c74adc36c2afa",
+        "result": "0x0000000000000000000000000000000000000000000000000000000000000005",
+        "totalFee": 1,
+        "txhash": "0xe1e9e1c304dafaa3fbe15ccec498d3b53d802cbd26379a80d2544a8fb938d83c",
+        "usedGas": 0
+  }
+  ```
+
 
 ## [GCC](https://gcc.gnu.org/) install newbie guide
 
