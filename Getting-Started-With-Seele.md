@@ -450,17 +450,17 @@ The result of `"contract": "0xc3e7b32db87dd5b8d70a78666518c6395d0f0092"` row is 
 
   ```golang
   // Request
-  client.exe call --payload 0x6d4ce63c --to 0xdb9519e8fa96bf81eb89dd06e0aeb2d94b510072
+  client.exe call --payload 0x6d4ce63c --to 0xdb9519e8fa96bf81eb89dd06e0aeb2d94b510072 --height -1
 
   // Response
   {
         "contract": "0x",
         "failed": false,
-        "poststate": "0x1e923694343b0ecbc505866896711df1d47236a7cb34f23d238c74adc36c2afa",
+        "poststate": "0x0d2252065b943d1e1bf77b55ba55d4039868a3db6bac773bb06d28f5e53193aa",
         "result": "0x0000000000000000000000000000000000000000000000000000000000000005",
-        "totalFee": 1,
-        "txhash": "0xe1e9e1c304dafaa3fbe15ccec498d3b53d802cbd26379a80d2544a8fb938d83c",
-        "usedGas": 0
+        "totalFee": 101,
+        "txhash": "0x0d7a432efaffdca72ef41ea3717c3d2d4adefd63cd9fa6067b361ea2ba988345",
+        "usedGas": 424
   }
   ```
 
