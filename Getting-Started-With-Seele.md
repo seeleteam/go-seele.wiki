@@ -269,49 +269,49 @@ go get -u -v github.com/seeleteam/go-seele/...
   - A, B two accounts, for convenience, A is From address, B is To addres, both A and B are on shard 1.
 
     generate A account:
-    ```
-    // Request
-    node key --shard 1
+  ```
+  // Request
+  node key --shard 1
 
-    // Response
-    public key:  0xb4153ca4090a11af1984cdf20b0d0cbed5ff97a1
-    private key: 0x28f74ba46964f6bd09be55654d58eacea72b57449d5636a8c347c15a9104fbc3
-    ```
+  // Response
+  public key:  0xb4153ca4090a11af1984cdf20b0d0cbed5ff97a1
+  private key: 0x28f74ba46964f6bd09be55654d58eacea72b57449d5636a8c347c15a9104fbc3
+  ```
 
     generate B account:
-    ```
-    // Request
-    node key --shard 1
+  ```
+  // Request
+  node key --shard 1
 
-    // Response
-    public key:  0x8265c349202766606d222882dbcaf6d8292d7761
-    private key: 0xca0f172479226027cef3e763423d398da7a9b2df0bae944e8c26ae5e4a63f6cc
-    ```
+  // Response
+  public key:  0x8265c349202766606d222882dbcaf6d8292d7761
+  private key: 0xca0f172479226027cef3e763423d398da7a9b2df0bae944e8c26ae5e4a63f6cc
+  ```
 
     Sometimes you may need to generate the from address keyfile, command:
-    ```
-    // Request
-    client savekey --privatekey 0x28f74ba46964f6bd09be55654d58eacea72b57449d5636a8c347c15a9104fbc3 --file .keystore-shard1
+  ```
+  // Request
+  client savekey --privatekey 0x28f74ba46964f6bd09be55654d58eacea72b57449d5636a8c347c15a9104fbc3 --file .keystore-shard1
 
-    // Response
-    Password:
-    Repeat password:
-    store key successful
-    ```
+  // Response
+  Password:
+  Repeat password:
+  store key successful
+  ```
 
-  - Tranfer
-    - Of course, you need to transfer some money(10 Fan) to the From address.
+### 1. Tranfer
+  - Of course, you need a rich account to transfer money (for example, 10 fans) to A.    
     > Use the following example need to add the `--accounts` parameter when you need to start the node, command:
     > `node start -c ./config/node1.json --accounts ./config/accounts.json`
-    ```
-    // Request
-    client sendtx --amount 10 --fee 1 --from ./keyfile/shard1-0x0a57a2714e193b7ac50475ce625f2dcfb483d741 --to 0xb4153ca4090a11af1984cdf20b0d0cbed5ff97a1
+  ```
+  // Request
+  client sendtx --amount 10 --fee 1 --from ./keyfile/shard1-0x0a57a2714e193b7ac50475ce625f2dcfb483d741 --to 0xb4153ca4090a11af1984cdf20b0d0cbed5ff97a1
 
-    // Response
-    Please input your key file password:
-    account 0x0a57a2714e193b7ac50475ce625f2dcfb483d741 current nonce: 3, sending nonce: 3
-    transaction sent successfully
-    {
+  // Response
+  Please input your key file password:
+  account 0x0a57a2714e193b7ac50475ce625f2dcfb483d741 current nonce: 3, sending nonce: 3
+  transaction sent successfully
+  {
         "Hash": "0x548d7cf43e099b90293b8cc973f39fb2a627f32fe8d6337bcd2fb43125ea7ba2",
         "Data": {
                 "From": "0x0a57a2714e193b7ac50475ce625f2dcfb483d741",
@@ -325,26 +325,89 @@ go get -u -v github.com/seeleteam/go-seele/...
         "Signature": {
                 "Sig": "EmaBZqm/4sH+VzAfjpB8EpyhMesFyqU0qtr6MfcPyfsHK1Yk7SCisurT+feSxTk6uVzC26rylklLR12vwXrTuwA="
         }
-    }
-    ```
+  }
+  ```
 
-    - Query the transfer result with the tx `Hash`:
-    ```
-    // Request
-    client getreceipt --hash 0x548d7cf43e099b90293b8cc973f39fb2a627f32fe8d6337bcd2fb43125ea7ba2
+  - Query the transfer result with the tx `Hash`.
+  ```json
+  // Request
+  client getreceipt --hash 0x548d7cf43e099b90293b8cc973f39fb2a627f32fe8d6337bcd2fb43125ea7ba2
 
-    // Resposne
-    {
-        "contract": "0xb4153ca4090a11af1984cdf20b0d0cbed5ff97a1",
+  // Resposne
+{
+        "contract": "0x",
         "failed": false,
-        "poststate": "0x1c175931b6a54e0ceaa8f6a2bd792e19178aa312e575bd9b40033689d9eae19d",
+        "poststate": "0x3ff9308feb7d9b568bda9d862c16ac25f46a2fbe2490fe3b23988c94788afd0f",
         "result": "0x",
         "totalFee": 1,
-        "txhash": "0x548d7cf43e099b90293b8cc973f39fb2a627f32fe8d6337bcd2fb43125ea7ba2",
+        "txhash": "0x24e669798fe287683526c1fe431a3706a85a9f2230dfeac449de340d603712bc",
         "usedGas": 0
-    }
-    ```
-    The "failed" field of the result is `false`, which means the transfer was successful.
+}
+  ```
+The result of `"failure": false`row, indicating that the transfer was successful.
+By the way, if tx is not packed by the miner or the miner is packing, you may see`get error when call rpc leveldb: not found`. Don't worry, just wait for servals seconds, or you can use `client gettxbyhash` to query tx `status`.
+
+  - Confirm the A balance.
+  ```
+  // Request
+  client getbalance --account 0xb4153ca4090a11af1984cdf20b0d0cbed5ff97a1
+
+  // Response
+  {
+        "Account": "0xb4153ca4090a11af1984cdf20b0d0cbed5ff97a1",
+        "Balance": 10
+  }
+  ```
+
+### 2. Deploy contract
+  - For the sake of convenience, use A deploy the `simple_storage.sol` contract.
+  ```golang
+  // Request
+client.exe sendtx --amount 0 --fee 123 --from .keystore-shard1 --payload 0x6080604052601760005534801561001557600080fd5b506102c7806100256000396000f30060806040526004361061004c576000357c0100000000000000000000000000000000000000000000000000000000900463ffffffff16806360fe47b1146100515780636d4ce63c1461007e575b600080fd5b34801561005d57600080fd5b5061007c600480360381019080803590602001909291905050506100a9565b005b34801561008a57600080fd5b50610093610183565b6040518082815260200191505060405180910390f35b7f523b2fb716b59c8e374bb3ea0f14ce672f9ac295b25470c403ad377306abb10260405180806020018281038252600b8152602001807f736574206765744c6f673100000000000000000000000000000000000000000081525060200191505060405180910390a17fe84bb31d4e9adbff26e80edeecb6cf8f3a95d1ba519cf60a08a6e6f8d62d810060405180806020018281038252600b8152602001807f736574206765744c6f673200000000000000000000000000000000000000000081525060200191505060405180910390a18060008190555050565b60007f978acaf30839c63aff19afed19ff8f3a430103773a67e3890aa1639af9a71bc433604051808273ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001806020018281038252600a8152602001807f676574206765744c6f67000000000000000000000000000000000000000000008152506020019250505060405180910390a17f523b2fb716b59c8e374bb3ea0f14ce672f9ac295b25470c403ad377306abb10260405180806020018281038252600b8152602001807f676574206765744c6f673100000000000000000000000000000000000000000081525060200191505060405180910390a161029360106100a9565b6000549050905600a165627a7a72305820f0c2329708a3b95a24b787f96c52da84d772a95a6198e8446c48d951689c282f0029
+
+  // Response
+Please input your key file password:
+account 0xb4153ca4090a11af1984cdf20b0d0cbed5ff97a1 current nonce: 0, sending nonce: 0
+transaction sent successfully
+{
+        "Hash": "0x2dc7c0875d3bd8dbb5cedc4332af1d759f07ed59b1190c62d70ffbe85a055750",
+        "Data": {
+                "From": "0xb4153ca4090a11af1984cdf20b0d0cbed5ff97a1",
+                "To": "0x0000000000000000000000000000000000000000",
+                "Amount": 0,
+                "AccountNonce": 0,
+                "Fee": 123,
+                "Timestamp": 0,
+                "Payload": "0x6080604052601760005534801561001557600080fd5b506102c7806100256000396000f30060806040526004361061004c576000357c0100000000000000000000000000000000000000000000000000000000900463ffffffff16806360fe47b1146100515780636d4ce63c1461007e575b600080fd5b34801561005d57600080fd5b5061007c600480360381019080803590602001909291905050506100a9565b005b34801561008a57600080fd5b50610093610183565b6040518082815260200191505060405180910390f35b7f523b2fb716b59c8e374bb3ea0f14ce672f9ac295b25470c403ad377306abb10260405180806020018281038252600b8152602001807f736574206765744c6f673100000000000000000000000000000000000000000081525060200191505060405180910390a17fe84bb31d4e9adbff26e80edeecb6cf8f3a95d1ba519cf60a08a6e6f8d62d810060405180806020018281038252600b8152602001807f736574206765744c6f673200000000000000000000000000000000000000000081525060200191505060405180910390a18060008190555050565b60007f978acaf30839c63aff19afed19ff8f3a430103773a67e3890aa1639af9a71bc433604051808273ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001806020018281038252600a8152602001807f676574206765744c6f67000000000000000000000000000000000000000000008152506020019250505060405180910390a17f523b2fb716b59c8e374bb3ea0f14ce672f9ac295b25470c403ad377306abb10260405180806020018281038252600b8152602001807f676574206765744c6f673100000000000000000000000000000000000000000081525060200191505060405180910390a161029360106100a9565b6000549050905600a165627a7a72305820f0c2329708a3b95a24b787f96c52da84d772a95a6198e8446c48d951689c282f0029"
+        },
+        "Signature": {
+                "Sig": "NLD095dp1mGE8nUCFQRZs+4Hchtj4oDrl2pN2cqfNH1h+ruKtuBbrR+RoWkZ7XNqjaoA9qlIYC4zDRP6XJK4ZAE="
+        }
+}
+  ```
+If you display `get error when call rpc balance is not enough, account:0xb4153ca4090a11af1984cdf20b0d0cbed5ff97a1, balance:10, amount:0, fee:123`, that's right, I deliberately, quickly fill the money. 
+
+  - Query the contract address
+  ```golang
+// Request
+client getreceipt --hash 0x2dc7c0875d3bd8dbb5cedc4332af1d759f07ed59b1190c62d70ffbe85a055750
+
+// Response
+{        
+        "contract": "0xc3e7b32db87dd5b8d70a78666518c6395d0f0092",        
+        "failed": false,        
+        "poststate": "0x95aba1a84082de5b83f3f2bac4c5d71f21725d1228435b0af7a55ca807056a9b",        
+        "result": "0x60806040526004361061004c576000357c0100000000000000000000000000000000000000000000000000000000900463ffffffff16806360fe47b1146100515780636d4ce63c1461007e575b600080fd5b34801561005d57600080fd5b5061007c600480360381019080803590602001909291905050506100a9565b005b34801561008a57600080fd5b50610093610183565b6040518082815260200191505060405180910390f35b7f523b2fb716b59c8e374bb3ea0f14ce672f9ac295b25470c403ad377306abb10260405180806020018281038252600b8152602001807f736574206765744c6f673100000000000000000000000000000000000000000081525060200191505060405180910390a17fe84bb31d4e9adbff26e80edeecb6cf8f3a95d1ba519cf60a08a6e6f8d62d810060405180806020018281038252600b8152602001807f736574206765744c6f673200000000000000000000000000000000000000000081525060200191505060405180910390a18060008190555050565b60007f978acaf30839c63aff19afed19ff8f3a430103773a67e3890aa1639af9a71bc433604051808273ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001806020018281038252600a8152602001807f676574206765744c6f67000000000000000000000000000000000000000000008152506020019250505060405180910390a17f523b2fb716b59c8e374bb3ea0f14ce672f9ac295b25470c403ad377306abb10260405180806020018281038252600b8152602001807f676574206765744c6f673100000000000000000000000000000000000000000081525060200191505060405180910390a161029360106100a9565b6000549050905600a165627a7a72305820f0c2329708a3b95a24b787f96c52da84d772a95a6198e8446c48d951689c282f0029",
+        "totalFee": 100123,
+        "txhash": "0x2dc7c0875d3bd8dbb5cedc4332af1d759f07ed59b1190c62d70ffbe85a055750",
+        "usedGas": 162396
+}
+  ```
+The result of `"failure": false`row, which indicates the deploy contract was successful.
+The result of `"contract": "0xc3e7b32db87dd5b8d70a78666518c6395d0f0092"` row is the contract address.
+
+### 3. Call contract
+
 
 ## [GCC](https://gcc.gnu.org/) install newbie guide
 
