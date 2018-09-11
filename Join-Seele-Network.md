@@ -38,3 +38,8 @@ node1.json:
   }
 ```
 After editing is complete, you can [Getting Started With Seele](https://github.com/seeleteam/go-seele/wiki/Getting-Started-With-Seele) and immediately join Seele Network. 
+
+_Notes: you should use the testnet1.1 branch for joining testNet. you need to use the flag -c and --accounts to start seele node in command.(see below for example)_
+- _`git checkout testnet1.1`_
+- _`node start -c .\config\node1.json --accounts .\config\accounts.json`_
+
