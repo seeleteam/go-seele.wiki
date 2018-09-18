@@ -13,6 +13,7 @@
 * [Hash Time Lock Contract](https://github.com/seeleteam/labs/wiki/Hash-Time-Lock-Contract)
 
 ###### Interface Documentation
+* [Command Line Options](https://github.com/seeleteam/go-seele/wiki/Command-Line-Options)
 * [API Document](https://github.com/seeleteam/go-seele/wiki/API-Document)
 
 ###### Test Network Reference
