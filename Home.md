@@ -13,3 +13,4 @@ This is the Wiki for the official Seele Golang implementation. For generic Seele
 - [Seele Test-net Performance Introduction](https://github.com/seeleteam/go-seele/wiki/Seele-Test-net-Performance-Introduction)
 - [Using the Contract Simulator](https://github.com/seeleteam/go-seele/wiki/Using-the-contract-simulator)
 - [Hash Time Lock Contract](https://github.com/seeleteam/labs/wiki/Hash-Time-Lock-Contract)
+- [Hash Time Lock System Contract](https://github.com/seeleteam/go-seele/wiki/Hash-Time-Lock-System-Contract)
