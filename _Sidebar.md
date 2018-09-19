@@ -18,7 +18,7 @@
 * [API Document](https://github.com/seeleteam/go-seele/wiki/API-Document)
 
 ###### Test Network Reference
-* [Join Seele Network](https://github.com/seeleteam/go-seele/wiki/Join-Seele-TestNet)
+* [Join Seele TestNet](https://github.com/seeleteam/go-seele/wiki/Join-Seele-TestNet)
 * [Seele Test-net Performance Introduction](https://github.com/seeleteam/go-seele/wiki/Seele-Test-net-Performance-Introduction)
 
 ###### Issues
