@@ -11,6 +11,7 @@
 ###### Usage and Precomplied Contracts
 * [Using the Contract Simulator](https://github.com/seeleteam/go-seele/wiki/Using-the-contract-simulator)
 * [Hash Time Lock Contract](https://github.com/seeleteam/labs/wiki/Hash-Time-Lock-Contract)
+* [Hash Time Lock System Contract](https://github.com/seeleteam/go-seele/wiki/Hash-Time-Lock-System-Contract)
 
 ###### Interface Documentation
 * [Command Line Options](https://github.com/seeleteam/go-seele/wiki/Command-Line-Options)
