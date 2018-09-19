@@ -1,18 +1,29 @@
-## Steps to join Seele Network  
-- **1.** Visit http://seelemonitor.net and choose any shard number to pick an IP address from the list seele_node_ip. Change the staticNodes field in node1.json, which can be found in `go-seele\cmd\node\config\`, with this new IP address. You can have 1 or more nodes as connection points. Each IP address in staticNodes should follow the format "ip:port", and for many addresses, should follow the format ["ip:port1","ip:port2"…] (see below for examples). 
-All you have to do is change this line **_"staticNodes": ["ip:8057","ip1:8057"]_**.
+## Steps to join Seele Test Network  
+_Notes: you should use the testnet1.1 branch for joining testNet.  `git checkout testnet1.1`_
 
-node1.json:
+### 1. Pick some seele test network nodes
+Go to http://seelemonitor.net and select any Shard number in the left sidebar, then select any IP address from the NodeName (form: seele_node_ip) list. Replace the staticNodes field in node1.json with the new IP address. The file node1.json is located in `/go-seele/cmd/node/config/`
+
+node1.json Fragment:
 ```json
+··· ···
   "p2p": {
     "privateKey":"0xf65e40c6809643b25ce4df33153da2f3338876f181f83d2281c6ac4a987b1479",
     "staticNodes": ["ip:8057","ip1:8057"],
     "address": "0.0.0.0:8057",
     "networkID": 1
   }
-
+··· ···
 ```
-- **2.** change the accounts.json which can be found in `go-seele\cmd\node\config\` to the following
+
+Each ip address in staticNodes should follow the "ip:port" format. If it is not just one, the format ["ip:port1", "ip:port2"...] should be followed.
+
+In this step, all you have to do is change this line **_"staticNodes": ["ip:8057","ip1:8057"]_**.
+
+### 2. Change the accounts.json
+The file accounts.json is also located in `/go-seele/cmd/node/config/`
+
+accounts.json:
 ```json
 {
     "0x7c00f5a4312a6a3e458a07c2d650ce13c76b68b1": 3500000000000000,
@@ -37,9 +48,11 @@ node1.json:
     "0x878d923de66edbf93416532cd54392eeb20a5d71": 3500000000000000
   }
 ```
-After editing is complete, you can [Getting Started With Seele](https://github.com/seeleteam/go-seele/wiki/Getting-Started-With-Seele) and immediately join Seele Network. 
 
-_Notes: you should use the testnet1.1 branch for joining testNet. you need to use the flag -c and --accounts to start seele node in command.(see below for example)_
-- _`git checkout testnet1.1`_
-- _`node start -c .\config\node1.json --accounts .\config\accounts.json`_
+In this step, you must replace accounts.json with all of the above.
 
+### 3. Join to Seele Test Network
+After editing is complete, you need to use the flag -c and --accounts to start seele node in command.
+`node start -c .\config\node1.json --accounts .\config\accounts.json`
+
+For detailed usage, please see [Getting Started with Seele](https://github.com/seeleteam/go-seele/wiki/Getting-Started-With-Seele).
