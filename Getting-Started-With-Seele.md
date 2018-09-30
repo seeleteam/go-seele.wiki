@@ -9,8 +9,11 @@ go get -u -v github.com/seeleteam/go-seele/...
   - In seeleteam\go-seele\cmd\node, run: `go build`; if you are running this for the first time a node executable object will appear. 
 - Running a Node: 
 
-> If you run into the error related to "genesis block hash mismatch", follow the solution located [here](#genesis-block-hash-mismatch).
+> 1. If you run into the error related to "genesis block hash mismatch", follow the solution located [here](#genesis-block-hash-mismatch).
+> 2. If you want to run a light node, just replace node1.json with light_node1.json. Of course, don't forget to start a full node before you do this.
+> 3. Unless otherwise stated, the nodes mentioned below refer to the full node.
 
+- commonds:
   - On Windows:
     - Running a Singular Node：
       - In the cmd window, run: `node start -c` [.\config\node1.json](#node1)
@@ -207,60 +210,116 @@ go get -u -v github.com/seeleteam/go-seele/...
   - To create a public and private key, run in the command window: node key
   - To create a public key based on the private key,run in the command window: node validatekey -k PRIVATEKEY
 
-## Create a Client Node:
+## Create a Full Node Client:
 		
 - Preparations:
-  - Install go v1.7 or higher and the C compiler. 
+  - Install go v1.10 or higher and the C compiler. 
   - In seeleteam\go-seele\cmd\client, run: `go build`. If you are running this for the first time, a client executable object will appear.
 
-- Running a Client Node:
+- Running a Full Node Client:
   - On Windows:
     - In the command window, run: `client`
   - On Mac & Linux:
     - In the command window, run: `./client`  
 
 - Help:
-<a name="help">
 
-	To run：client -h
+```cli
+To run：client -h
 
-	rpc client to interact with node processes
+NAME:
+   client.exe - interact with a full node process
 
-	Usage:
-	  client [command]
+USAGE:
+   client.exe [global options] command [command options] [arguments...]
 
-	Available Commands:
-	  getbalance              get the balance of an account
-	  getblockbyhash          get block info by block hash
-	  getblockbyheight        get block info by block height
-	  getblockheight          get block height of the chain head
-	  getblockrlp             get block rlp hex by block height
-	  getblocktxcountbyhash   get block transaction count by hash
-	  getblocktxcountbyheight get block transaction count by height
-	  getinfo                 get the miner info
-	  getnetworkversion       get current network version
-	  getpeercount            get count of connected peers
-	  getpeersinfo            get seele peers info
-	  getprotocolversion      get seele protocol version
-	  gettransactionbyhash    get transaction count by hash
-	  gettxbyhashandindex     get transaction by hash and index
-	  gettxbyheightandindex   get transaction by block height and index
-	  gettxpoolcontent        get content of the tx pool
-	  gettxpooltxcount        get the number of all processable transactions contained within the transaction pool
-	  help                    Help about any command
-	  key                     generate a key pair with specified shard number
-	  miner                   miner actions
-	  printblock              get block pretty printed form by block height
-	  savekey                 save the key
-	  sendtx                  send a tx to the miner
+AUTHOR:
+   seeleteam <dev@seelenet.com>
 
-	Flags:
-	  -a, --addr string     rpc address (default "127.0.0.1:55027")
-	  -h, --help            help for client
-	  -w, --wsaddr string   websocket rpc address (default "ws://127.0.0.1:8080/ws")
+COMMANDS:
+     call              call contract
+     domain            system domain name commands
+     dumpheap          dump heap for profiling, return the file path
+     getbalance        get balance info
+     getblock          get block by height or hash
+     getblockheight    get block height
+     getblocktxcount   get block transaction count by block height or block hash
+     getdebtbyhash     get debt by debt hash
+     getdebts          get pending debts
+     getinfo           get node info
+     getlogs           get logs
+     getnonce          get account nonce
+     getpendingtxs     get pending transactions
+     getreceipt        get receipt by transaction hash
+     getshardnum       get account shard number
+     gettxbyhash       get transaction by transaction hash
+     gettxinblock      get transaction by block height or block hash with index of the transaction in the block
+     gettxpoolcontent  get transaction pool contents
+     gettxpoolcount    get transaction pool transaction count
+     htlc              Hash time lock contract commands
+     key               generate key with or without shard number
+     miner             miner commands
+     p2p               p2p commands
+     payload           generate the payload according to the abi file and method name and args
+     savekey           save private key to a keystore file
+     sendtx            send transaction to node
+     sign              generate a signed transaction and print it out
+     subchain          system sub chain commands
+     help, h           Shows a list of commands or help for one command
 
-	Use "client [command] --help" for more information about a command.
-</a>
+GLOBAL OPTIONS:
+   --help, -h  show help
+```
+
+## Create a Light Node Client:
+		
+- Preparations:
+  - Install go v1.10 or higher and the C compiler. 
+  - In seeleteam\go-seele\cmd\client\light, run: `go build`. If you are running this for the first time, a client executable object will appear.
+
+- Running a Light Node Client:
+  - On Windows:
+    - In the command window, run: `light`
+  - On Mac & Linux:
+    - In the command window, run: `./light`  
+
+- Help:
+```cli
+To run：light -h
+
+NAME:
+   light.exe - interact with a light node process
+
+USAGE:
+   light.exe [global options] command [command options] [arguments...]
+
+AUTHOR:
+   seeleteam <dev@seelenet.com>
+
+COMMANDS:
+     getbalance        get balance info
+     getblock          get block by height or hash
+     getblockheight    get block height
+     getblocktxcount   get block transaction count by block height or block hash
+     getnonce          get account nonce
+     getpendingtxs     get pending transactions
+     getreceipt        get receipt by transaction hash
+     getshardnum       get account shard number
+     gettxbyhash       get transaction by transaction hash
+     gettxinblock      get transaction by block height or block hash with index of the transaction in the block
+     gettxpoolcontent  get transaction pool contents
+     gettxpoolcount    get transaction pool transaction count
+     key               generate key with or without shard number
+     p2p               p2p commands
+     payload           generate the payload according to the abi file and method name and args
+     savekey           save private key to a keystore file
+     sendtx            send transaction to node
+     sign              generate a signed transaction and print it out
+     help, h           Shows a list of commands or help for one command
+
+GLOBAL OPTIONS:
+   --help, -h  show help
+```
 
 ## Three common scene commands:
 
