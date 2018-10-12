@@ -5,7 +5,7 @@ This is the Wiki for the official Seele Golang implementation. For generic Seele
 
 **Main entry points:**
 
-- [API Document](https://github.com/seeleteam/go-seele/wiki/API-Document)
+- [Seele RPC Document](https://github.com/seeleteam/go-seele/wiki/Seele-RPC)
 - [Getting Started With Seele](https://github.com/seeleteam/go-seele/wiki/Getting-Started-With-Seele)
 - [Join Seele TestNet](https://github.com/seeleteam/go-seele/wiki/Join-Seele-TestNet)
 - [How to build your own seele network](https://github.com/seeleteam/go-seele/wiki/How-to-build-your-own-seele-network)
