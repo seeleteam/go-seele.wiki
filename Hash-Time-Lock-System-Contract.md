@@ -719,7 +719,7 @@ client getreceipt --hash 0x218560f2433bc28dd9bf4fc37ae87df78550dee5a51ef17d2c5d7
 
 - 13.Already refund, refund again will fail (refer to step 12)
 - 14.The lock time has not passed, refund will fail (refer to step 12)
-- 14.Already withdraw, withdraw again will fail (refer to step 10)
-- 15.Provide a fake private key, withdraw will fail (refer to step 10)
-- 16.Fake recipient initiate a withdraw will fail (refer to step 10)
-- 17.Withdraw after lock time expired will fail (refer to step 10)
+- 15.Already withdraw, withdraw again will fail (refer to step 10)
+- 16.Provide a fake private key, withdraw will fail (refer to step 10)
+- 17.Fake recipient initiate a withdraw will fail (refer to step 10)
+- 18.Withdraw after lock time expired will fail (refer to step 10)
