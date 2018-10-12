@@ -24,7 +24,7 @@
 * [Seele Test-net Performance Introduction](https://github.com/seeleteam/go-seele/wiki/Seele-Test-net-Performance-Introduction)
 
 ###### Issues
-* FAQ(Being Written)
+* [FAQ](https://github.com/seeleteam/go-seele/wiki/FAQ)
 
 ###### Developers
 * DApp Development(Being Written)
