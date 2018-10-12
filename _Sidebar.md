@@ -1,5 +1,6 @@
 ###### Home
 * [Home](https://github.com/seeleteam/go-seele/wiki)
+* [Seele Guide](https://seeleteam.github.io/seele-guide/)
 
 ###### Getting Started
 * [Getting Started With Seele](https://github.com/seeleteam/go-seele/wiki/Getting-Started-With-Seele)
@@ -15,7 +16,7 @@
 
 ###### Interface Documentation
 * [Command Line Options](https://github.com/seeleteam/go-seele/wiki/Command-Line-Options)
-* [API Document](https://github.com/seeleteam/go-seele/wiki/API-Document)
+* [Seele Client](https://github.com/seeleteam/go-seele/wiki/Seele-Client)
 
 ###### Test Network Reference
 * [Join Seele TestNet](https://github.com/seeleteam/go-seele/wiki/Join-Seele-TestNet)
