@@ -17,6 +17,7 @@
 ###### Interface Documentation
 * [Command Line Options](https://github.com/seeleteam/go-seele/wiki/Command-Line-Options)
 * [Seele Client](https://github.com/seeleteam/go-seele/wiki/Seele-Client)
+* [Seele RPC Document](https://github.com/seeleteam/go-seele/wiki/Seele-RPC)
 
 ###### Test Network Reference
 * [Join Seele TestNet](https://github.com/seeleteam/go-seele/wiki/Join-Seele-TestNet)
