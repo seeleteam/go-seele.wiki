@@ -12,7 +12,7 @@ Default port:
 
 | Client | Type | Address |
 |-------|-------|:------------|
-| Go | jsonrpc-2.0 |http://localhost:8027 |
+| Go | jsonrpc-2.0 |localhost:8027 |
 
 ## Client Command List
 
@@ -25,7 +25,7 @@ Default port:
 - [SaveKey](#savekey)
 - [GetAccountShardNum](#getaccountshardnum)
 - [Call](#call)
-- [GetLogs](#getlogs)
+- [GetLogs]((Being Written))
 - [GetBlockTransactionCount](#getblocktransactioncount)
 - [GetTransactionByBlockIndex](#gettransactionbyblockindex)
 - [GetTransactionByHash](#gettransactionbyhash)
@@ -60,14 +60,14 @@ Default port:
 - [WithdrawFromHTLC](#withdrawfromhtlc)
 - [RegisterDomainName](#registerdomainname)
 - [GetDomainNameOwner](#getdomainnameowner)
-- [GenSubChainCfgFile](#gensubchaincfgfile)
-- [QuerySubChain](#querysubchain)
-- [RegisterSubChain](#registersubchain)
+- [GenSubChainCfgFile](Being Written)
+- [QuerySubChain](Being Written)
+- [RegisterSubChain](Being Written)
 
 
 
 ### GetInfo
-This method returns information such as basic account address and current block height of the miner.
+This method returns node information.
 
 | Type | Template|
 |-------|-------|
@@ -1987,41 +1987,16 @@ This method is used to generate sub chain config file.
 
 #### Returns
 
-- `Hash`:`string` transaction hash
-- `Data`:`struct` transaction data
-- `From`:`string`  transaction provider
-- `To`:`string` transaction receiver
-- `Amount`:`uint64` public address of the receiver
-- `AccountNonce`:`unit64`  account nonce
-- `Fee`:`unit64` transaction fee
-- `Timestamp`:`unit64` transaction timestamp
-- `Payload`:`string` transaction payload
-- `Signature`:`string` transaction signature
-- `Sig`:`string` transaction sig
+TODO
 
 #### Example
 ```js
 // Request
-client domain owner --from .keystore-shard1-0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21 --fee 1 --name test1
+TODO
 
 // Result
-Please input your key file password:
-account 0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21 current nonce: 8, sending nonce: 8
-{
-        "Hash": "0xb468f33fe8bfb0558aef0bd123cd086a51d4fd0bd224398d6394ef2998009a1a",
-        "Data": {
-                "From": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21",
-                "To": "0x0000000000000000000000000000000000000101",
-                "Amount": 0,
-                "AccountNonce": 8,
-                "Fee": 1,
-                "Timestamp": 0,
-                "Payload": "0x017465737431"
-        },
-        "Signature": {
-                "Sig": "3uEYGubuV/qCpad4reomXRNq3QyKNVG9c302C7u4WZoK7YZYiBd7mxCFq/vQwbU2opt9Rnp6NUHrU608Y/5VIQE="
-        }
-}
+TODO
+
 ```
 ***
 
@@ -2042,40 +2017,14 @@ This method is used to query sub chain.
 
 #### Returns
 
-- `Hash`:`string` transaction hash
-- `Data`:`struct` transaction data
-- `From`:`string`  transaction provider
-- `To`:`string` transaction receiver
-- `Amount`:`uint64` public address of the receiver
-- `AccountNonce`:`unit64`  account nonce
-- `Fee`:`unit64` transaction fee
-- `Timestamp`:`unit64` transaction timestamp
-- `Payload`:`string` transaction payload
-- `Signature`:`string` transaction signature
-- `Sig`:`string` transaction sig
+TODO
 
 #### Example
 ```js
 // Request
-client domain owner --from .keystore-shard1-0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21 --fee 1 --name test1
+TODO
 
 // Result
-Please input your key file password:
-account 0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21 current nonce: 8, sending nonce: 8
-{
-        "Hash": "0xb468f33fe8bfb0558aef0bd123cd086a51d4fd0bd224398d6394ef2998009a1a",
-        "Data": {
-                "From": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21",
-                "To": "0x0000000000000000000000000000000000000101",
-                "Amount": 0,
-                "AccountNonce": 8,
-                "Fee": 1,
-                "Timestamp": 0,
-                "Payload": "0x017465737431"
-        },
-        "Signature": {
-                "Sig": "3uEYGubuV/qCpad4reomXRNq3QyKNVG9c302C7u4WZoK7YZYiBd7mxCFq/vQwbU2opt9Rnp6NUHrU608Y/5VIQE="
-        }
-}
+TODO
 ```
 ***
