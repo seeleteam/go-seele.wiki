@@ -40,7 +40,9 @@ Currently, there are several RPCs with different namespaces：
   - [GetBlockByHash](#getblockbyhash)
   - [GetBlockByHeight](#getblockbyheight)
   - [Call](#call)
-  - [GetLogs](#getlogs)
+  - [GetLogs](Being Written)
+  - [GeneratePayload](Being Written)
+  - [GetABI](Being Written)
 - [txpool](#txpool)
   - [GetBlockTransactionCount](#getblocktransactioncount)
   - [GetTransactionByBlockIndex](#gettransactionbyblockindex)
@@ -78,7 +80,8 @@ RPC collection provided for public for blockchain node and transaction manipulat
 ***
 
 #### GetInfo
-This method returns information such as basic account address and current block height of the miner.
+
+This method returns the node information.
 
 | Type | Template|
 |-------|-------|
@@ -94,12 +97,12 @@ none
 - `CurrentBlockHeight`:`uint64` - current block height
 - `HeaderHash`:`string` - block hash
 - `MinerStatus`:`string` - miner status
-- `Shard`:`uint64` - shard number
+- `Shard`:`int` - shard number
 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"seele_getInfo","params":[],"id":1}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"seele_getInfo","params":[],"id":1}' localhost:8037
 
 // Result
 {
@@ -118,7 +121,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"seele_getInfo","params":[],"id":
 
 #### GetBalance
 
-This method returns the account balance. If the account flag is null, the node address balance is returned.
+This method returns the account balance.
 
 | Type | Template|
 |-------|-------|
@@ -126,7 +129,7 @@ This method returns the account balance. If the account flag is null, the node a
 
 ##### Parameters
 
-none
+- `Account`:`string` - account
 
 ##### Returns
 
@@ -136,7 +139,7 @@ none
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"seele_getBalance","params":["0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"],"id":1}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"seele_getBalance","params":["0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"],"id":1}' localhost:8037
 
 // Result
 {
@@ -156,34 +159,27 @@ This method submits a transaction to the node.
 
 | Type | Template|
 |-------|-------|
-| RPC | `{"jsonrpc":"2.0","method":"seele_addTx","params":[types.Transaction],"id":1}` |
+| RPC | `{"jsonrpc":"2.0","method":"seele_addTx","params":[string],"id":1}` |
 
 ##### Parameters
 
-- `from`:`types.Transaction.Data.From` - transaction 'from' address
-- `to`:`types.Transaction.Data.To` - transaction 'to' address
-- `amount`:`types.Transaction.Data.Amount` - transaction amount
-- `fee`:`types.Transaction.Data.Fee` - transaction fee
-- `payload`:`types.Transaction.Data.Payload` - transaction payload
-- `nonce`:`types.Transaction.Data.AccountNonce` - transaction nonce
-
+- `Hash`:`string` - transaction hash
+- `Data`:`json` - transaction data
+- `From`:`string` - transaction sender
+- `To`:`string` - transaction receiver
+- `Amount`:`uint64` - amount value, unit is fan
+- `Fee`:`uint64` - transaction fee
+- `Payload`:`string` - transaction payload
+- `AccountNonce`:`uint64` - transaction nonce
 
 ##### Returns
 
-- `Hash`:`string` - transaction hash
-- `From`:`types.Transaction.Data.From` - transaction 'from' address
-- `To`:`types.Transaction.Data.To` - transaction 'to' address
-- `Amount`:`types.Transaction.Data.Amount` - transaction amount
-- `AccountNonce`:`types.Transaction.Data.AccountNonce` - transaction nonce
-- `Fee`:`types.Transaction.Data.Fee` - transaction fee
-- `Timestamp`:`int` - Time stamp
-- `Payload`:`types.Transaction.Data.Payload` - transaction payload
-- `Sig`:`string` - transaction signature
+- `result`:`bool` - transaction send result
 
 ##### Example
 ```js
 // Request
-curl -X POST --data'{"jsonrpc":"2.0","method":"seele_addTx","params":[{"Hash": "0xe2648efdfe6eb6a1d4beb2461e2dff3ee9584fb14bc3ae15b38f612c617e12ae","Data": {"From": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21","To":"0x0ea2a45ab5a909c309439b0e004c61b7b2a3e831","Amount": 20000,"AccountNonce":21,"Fee": 1,"Timestamp": 0,"Payload": ""},"Signature":{"Sig":"RnlFViK1RAUs9UB5WCesa6W5f9qmuFvqnM7W+9W1iUwsPIguyUI1S0fm8ysrJ4ZeL/Hx/GFEq5FGn1guvySVPQE="}}],"id":1}'
+curl -X POST --data'{"jsonrpc":"2.0","method":"seele_addTx","params":[{"Hash": "0xe2648efdfe6eb6a1d4beb2461e2dff3ee9584fb14bc3ae15b38f612c617e12ae","Data": {"From": "0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21","To":"0x0ea2a45ab5a909c309439b0e004c61b7b2a3e831","Amount": 20000,"AccountNonce":21,"Fee": 1,"Timestamp": 0,"Payload": ""},"Signature":{"Sig":"RnlFViK1RAUs9UB5WCesa6W5f9qmuFvqnM7W+9W1iUwsPIguyUI1S0fm8ysrJ4ZeL/Hx/GFEq5FGn1guvySVPQE="}}],"id":1}' localhost:8037
 
 // Result
 {
@@ -196,7 +192,7 @@ curl -X POST --data'{"jsonrpc":"2.0","method":"seele_addTx","params":[{"Hash": "
 
 #### GetAccountNonce
 
-This method is used to obtain the nonce of the address.
+This method is used to obtain the account nonce.
 
 | Type | Template|
 |-------|-------|
@@ -208,12 +204,12 @@ This method is used to obtain the nonce of the address.
 
 ##### Returns
 
-- `result`:`uint64` - nonce
+- `result`:`uint64` - account nonce
 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"seele_getAccountNonce","params":["0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"],"id":1}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"seele_getAccountNonce","params":["0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"],"id":1}' localhost:8037
 
 // Result
 {
@@ -238,12 +234,12 @@ none
 
 ##### Returns
 
-- `result`:`uint64` - nonce
+- `result`:`uint64` - block height
 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"seele_getBlockHeight","params":[],"id":1}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"seele_getBlockHeight","params":[],"id":1}' localhost:8037
 
 // Result
 {
@@ -266,7 +262,7 @@ This method is used to obtain the block content based on block height or block h
 
 - `hash`:`string` - block hash
 - `height`:`string` - block height
-- `fulltx, f`:`boll` - whether to include detailed transaction information 
+- `fulltx, f`:`bool` - whether to include detailed transaction information 
 
 ##### Returns
 
@@ -316,7 +312,7 @@ This method is used to obtain the block content based on block height or block h
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"seele_getBlock","params":["",10368,true],"id":1}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"seele_getBlock","params":["",10368,true],"id":1}' localhost:8037
 
 // Result
 {
@@ -403,8 +399,7 @@ This method is used to obtain the block content based on block hash.
 ##### Parameters
 
 - `hash`:`string` - block hash
-- `height`:`string` - block height
-- `fulltx, f`:`boll` - whether to include detailed transaction information 
+- `fulltx, f`:`bool` - whether to include detailed transaction information 
 
 ##### Returns
 
@@ -454,7 +449,7 @@ This method is used to obtain the block content based on block hash.
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"seele_getBlockByHash","params":["0x000002069d9de64bad509239e2a121afbf7de183576457a1d1fb077d19fa3e8c",true],"id":1}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"seele_getBlockByHash","params":["0x000002069d9de64bad509239e2a121afbf7de183576457a1d1fb077d19fa3e8c",true],"id":1}' localhost:8037
 
 // Result
 {
@@ -540,7 +535,6 @@ This method is used to obtain the block content based on block height.
 
 ##### Parameters
 
-- `hash`:`string` - block hash
 - `height`:`string` - block height
 - `fulltx, f`:`boll` - whether to include detailed transaction information 
 
@@ -592,7 +586,7 @@ This method is used to obtain the block content based on block height.
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"seele_getBlockByHeight","params":[10368,true],"id":1}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"seele_getBlockByHeight","params":[10368,true],"id":1}' localhost:8037
 
 // Result
 {
@@ -678,9 +672,9 @@ This method is used to execute a given transaction on a statedb of a given block
 
 ##### Parameters
 
-- `Height`:`int64` - block height (default: -1)
-- `payload`:`string` - transaction payload info
 - `to`:`string` - to address
+- `payload`:`string` - transaction payload info
+- `Height`:`int64` - block height (default: -1)
 
 ##### Returns
 
@@ -737,7 +731,7 @@ This method gets the event logs by block height, the contract address, and the e
 
 | Type | Template|
 |-------|-------|
-| RPC | `{"jsonrpc":"2.0","method":"seele.GetLogs ","params":[GetLogsRequest],"id":1}` |
+| RPC | `{"jsonrpc":"2.0","method":"seele_getLogs ","params":[GetLogsRequest],"id":1}` |
 
 ##### Parameters
 
@@ -747,10 +741,7 @@ This method gets the event logs by block height, the contract address, and the e
 
 ##### Returns
 
-- `response`:`GetLogsResponse` - response parameter struct
-- `Txhash`:`string` - transaction hash
-- `LogIndex`:`uint` - log index in receipt's logs 
-- `Log`:`string` - log json
+TODO
 
 ##### Example
 When using the example below, the contract must be deployed first. The solidity code file:
@@ -781,11 +772,10 @@ contract simple_storage_1 {
 As you can see, this example is testing the get function. In this situation, the height is the block height of the block containing the get transaction.
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"seele.GetLogs","params":[{"Height":299, "ContractAddress":"0x40bdd5ab58a26cf761607684bd0230b1ea8200f2","Topics":"0x978acaf30839c63aff19afed19ff8f3a430103773a67e3890aa1639af9a71bc4"}],"id":1}' 127.0.0.1:8037
-
+TODO
 
 // Result
-{"jsonrpc":"2.0","id":1,"result":[{"Txhash":"0x2a06accc3739845451d50c74bc28a66c6152e9e536e263c3549a404abe8259fc","LogIndex":0,"Log":{"address":"0x40bdd5ab58a26cf761607684bd0230b1ea8200f2","topics":["0x978acaf30839c63aff19afed19ff8f3a430103773a67e3890aa1639af9a71bc4"],"data":"AAAAAAAAAAAAAAAACleicU4ZO3rFBHXOYl8tz7SD10EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKZ2V0IGdldExvZwAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=","blockNumber":299,"transactionIndex":1}}]}
+TODO
 
 ```
 ***
@@ -809,12 +799,12 @@ This method is used to obtain the number of transactions in the transaction pool
 
 ##### Returns
 
-- `result`:`int` - number of transaction
+- `result`:`int` - transactions number
 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"txpool_getBlockTransactionCount","params":["0x0000015592fab87d6efa10e63d7722f6f359d90a1aff9e70930b291931c34922",-1],"id":1}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"txpool_getBlockTransactionCount","params":["0x0000015592fab87d6efa10e63d7722f6f359d90a1aff9e70930b291931c34922",-1],"id":1}' localhost:8037
 
 // Result
 {
@@ -853,7 +843,7 @@ This method is used to obtain the transaction content based on block height or h
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"txpool_getTransactionByBlockIndex","params":["0x0000015592fab87d6efa10e63d7722f6f359d90a1aff9e70930b291931c34922", -1, 1],"id":1}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"txpool_getTransactionByBlockIndex","params":["0x0000015592fab87d6efa10e63d7722f6f359d90a1aff9e70930b291931c34922", -1, 1],"id":1}' localhost:8037
 
 // Result
 {
@@ -900,7 +890,7 @@ This method is used to obtain the transaction content based on block height and 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"txpool_getTransactionByBlockHeightAndIndex","params":[4202, 1],"id":1}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"txpool_getTransactionByBlockHeightAndIndex","params":[4202, 1],"id":1}' localhost:8037
 
 // Result
 {
@@ -922,7 +912,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool_getTransactionByBlockHeig
 
 #### GetTransactionByBlockHashAndIndex
 
-This method is used to obtain the transaction content based on block height and transaction index.
+This method is used to obtain the transaction content based on block hash and transaction index.
 
 | Type | Template|
 |-------|-------|
@@ -947,7 +937,7 @@ This method is used to obtain the transaction content based on block height and 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"txpool_getTransactionByBlockHashAndIndex","params":["0x0000015592fab87d6efa10e63d7722f6f359d90a1aff9e70930b291931c34922", 1],"id":1}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"txpool_getTransactionByBlockHashAndIndex","params":["0x0000015592fab87d6efa10e63d7722f6f359d90a1aff9e70930b291931c34922", 1],"id":1}' localhost:8037
 
 // Result
 {
@@ -968,7 +958,8 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool_getTransactionByBlockHash
 ***
 
 #### GetTransactionByHash
-This method returns tx information by hash.
+
+This method returns transaction information by hash.
 
 | Type | Template|
 |-------|-------|
@@ -996,7 +987,7 @@ This method returns tx information by hash.
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"txpool_getTransactionByHash","params":[0xbd2ca4f9869c714e589ad6a3b16731c8cb066de40d0e27e220cc1e014577baff],"id":1}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"txpool_getTransactionByHash","params":[0xbd2ca4f9869c714e589ad6a3b16731c8cb066de40d0e27e220cc1e014577baff],"id":1}' localhost:8037
 
 // Result
 {
@@ -1023,6 +1014,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool_getTransactionByHash","pa
 ***
 
 #### GetReceiptByTxHash
+
 This method is used to obtain the receipt contents based on transaction hash.
 
 | Type | Template|
@@ -1046,7 +1038,7 @@ This method is used to obtain the receipt contents based on transaction hash.
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"txpool_getReceiptByTxHash","params":["0xbd2ca4f9869c714e589ad6a3b16731c8cb066de40d0e27e220cc1e014577baff"],"id":1}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"txpool_getReceiptByTxHash","params":["0xbd2ca4f9869c714e589ad6a3b16731c8cb066de40d0e27e220cc1e014577baff"],"id":1}' localhost:8037
 
 // Result
 {
@@ -1066,6 +1058,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool_getReceiptByTxHash","para
 ***
 
 #### GetDebtByHash
+
 This method is used to obtain the receipt contents based on transaction hash.
 
 | Type | Template|
@@ -1097,7 +1090,7 @@ This method is used to obtain the receipt contents based on transaction hash.
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"txpool_getDebtByHash","params":[0x0da1ed893e7f0ca2558c193b3b82ed20575a6978bea5b14f282309c69fee368e],"id":1}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"txpool_getDebtByHash","params":[0x0da1ed893e7f0ca2558c193b3b82ed20575a6978bea5b14f282309c69fee368e],"id":1}' localhost:8037
 
 // Result
 {
@@ -1128,6 +1121,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"txpool_getDebtByHash","params":[
 ***
 
 ### network
+
 RPC collection provided for internal inquiry of network node information.
 
 ***
@@ -1159,7 +1153,7 @@ none
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"network_getPeersInfo","params":[],"id":2}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"network_getPeersInfo","params":[],"id":2}' localhost:8037
 
 // Result
 {
@@ -1201,12 +1195,12 @@ none
 
 ##### Returns
 
-- `result`:`int` - Peer note quantity
+- `result`:`int` - peer number of node
 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"network_getPeerCount","params":[],"id":2}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"network_getPeerCount","params":[],"id":2}' localhost:8037
 
 // Result
 {
@@ -1231,12 +1225,12 @@ none
 
 ##### Returns
 
-- `result`:`uint64` - version number
+- `result`:`float64` - version number
 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"network_getNetVersion","params":[],"id":2}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"network_getNetVersion","params":[],"id":2}' localhost:8037
 
 // Result
 {
@@ -1261,12 +1255,12 @@ none
 
 ##### Returns
 
-- `result`:`uint64` - version number
+- `result`:`int` - version number
 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"network_getProtocolVersion","params":[],"id":2}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"network_getProtocolVersion","params":[],"id":2}' localhost:8037
 
 // Result
 {
@@ -1296,13 +1290,13 @@ none
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"network_getNetworkID","params":[],"id":2}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"network_getNetworkID","params":[],"id":2}' localhost:8037
 
 // Result
 {
     "jsonrpc": "2.0",
     "id": 2,
-    "result": seele
+    "result": "seele"
 }
 ```
 ***
@@ -1325,12 +1319,12 @@ This method starts the miner with an input number of threads.
 
 ##### Returns
 
-- `result`:`bool` - true or false
+- `result`:`bool` - start result
 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"miner_start","params":[2],"id":2}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"miner_start","params":[2],"id":2}' localhost:8037
 
 // Result
 {
@@ -1355,12 +1349,12 @@ none
 
 ##### Returns
 
-- `result`:`bool` - true or false
+- `result`:`bool` - stop result
 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"miner_stop","params":[],"id":2}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"miner_stop","params":[],"id":2}' localhost:8037
 
 // Result
 {
@@ -1373,7 +1367,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"miner_stop","params":[],"id":2}'
 
 #### Status
 
-This method returns the miner's status.
+This method returns the miner status.
 
 | Type | Template|
 |-------|-------|
@@ -1390,20 +1384,20 @@ none
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"miner_status","params":[],"id":2}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"miner_status","params":[],"id":2}' localhost:8037
 
 // Result
 {
     "jsonrpc": "2.0",
     "id": 2,
-    "result": running
+    "result": "running"
 }
 ```
 ***
 
 #### GetCoinbase
 
-This method is used to obtain the coinbase of miner consensus.
+This method is used to obtain the node coinbase.
 
 | Type | Template|
 |-------|-------|
@@ -1419,7 +1413,7 @@ none
 
 ##### Example
 ```js
-curl -X POST --data '{"jsonrpc":"2.0","method":"miner.GetCoinbase","params":[],"id":2}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"miner.GetCoinbase","params":[],"id":2}' localhost:8037
 
 // Result
 {
@@ -1443,12 +1437,12 @@ This method is used to set the threads of miner consensus.
 
 ##### Returns
 
-- `result`:`bool` - true or false
+- `result`:`bool` - SetThreads result
 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"miner_setThreads","params":[],"id":2}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"miner_setThreads","params":[],"id":2}' localhost:8037
 
 // Result
 {
@@ -1473,12 +1467,12 @@ This method is used to set the coinbase
 
 ##### Returns
 
-- `result`:`bool` - true or false
+- `result`:`bool` - SetCoinbase result
 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"miner_setcoinbase","params":["0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"],"id":2}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"miner_setcoinbase","params":["0x4c10f2cd2159bb432094e3be7e17904c2b4aeb21"],"id":2}' localhost:8037
 
 // Result
 {
@@ -1503,12 +1497,13 @@ none
 
 ##### Returns
 
-none
+- `hashrate`:`float64` - hashrate
+- `threads`:`int` - miner threads
 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"miner_getEngineInfo","params":[],"id":2}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"miner_getEngineInfo","params":[],"id":2}' localhost:8037
 
 // Result
 {
@@ -1575,7 +1570,7 @@ This method is used to print block information in dump format based on block hei
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"debug.PrintBlock","params":[10368],"id":2}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"debug_printBlock","params":[10368],"id":2}' localhost:8037
 
 // Result
 {
@@ -1658,7 +1653,7 @@ none
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"debug_getTxPoolContent","params":[],"id":2}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"debug_getTxPoolContent","params":[],"id":2}' localhost:8037
 
 // Result
 {
@@ -1702,7 +1697,7 @@ none
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"debug_getTxPoolTxCount","params":[],"id":2}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"debug_getTxPoolTxCount","params":[],"id":2}' localhost:8037
 
 // Result
 {
@@ -1739,7 +1734,7 @@ none
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"debug_getPendingTransactions","params":[],"id":2}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"debug_getPendingTransactions","params":[],"id":2}' localhost:8037
 
 // Result
 {
@@ -1787,7 +1782,7 @@ none
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"debug_getPendingDebts","params":[],"id":2}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"debug_getPendingDebts","params":[],"id":2}' localhost:8037
 
 // Result
 [
@@ -1858,7 +1853,7 @@ none
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"debug_dumpHeap","params":[],"id":2}' url
+curl -X POST --data '{"jsonrpc":"2.0","method":"debug_dumpHeap","params":[],"id":2}' localhost:8037
 
 // Result
 {
