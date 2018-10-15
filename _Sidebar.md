@@ -1,4 +1,4 @@
-[Seele Guide](https://seeleteam.github.io/seele-guide/)
+[Seele documentation](https://seeleteam.github.io/seele-doc/)
 
 ###### Getting Started
 * [Getting Started With Seele](https://github.com/seeleteam/go-seele/wiki/Getting-Started-With-Seele)
